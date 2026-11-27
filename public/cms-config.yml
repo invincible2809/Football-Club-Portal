@@ -1,16 +1,16 @@
 # Decap CMS – lets committee members edit the website in a browser at /admin/.
 # Committee members log in with their GitHub account (they need write access to the repo).
-# Login is handled by app/api/auth + app/api/callback on Vercel. See README → "Admin login".
+# Login is handled by app/api/auth + app/api/callback. See README → "Admin login".
 backend:
   name: github
   repo: invincible2809/Football-Club-Portal
-  branch: main # must match the Vercel production branch
-  base_url: https://castlebromwichlionsfc.vercel.app # change to the live site address
+  branch: main # must match the production branch on the host
+  base_url: https://castlebromwichlionsfc.netlify.app # change to the live site address
   auth_endpoint: api/auth/
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
-site_url: https://castlebromwichlionsfc.vercel.app
+site_url: https://castlebromwichlionsfc.netlify.app
 locale: en
 
 collections:

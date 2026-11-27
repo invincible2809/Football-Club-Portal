@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Hosted on Vercel. Every page is still pre-built as static HTML at build time;
+  // Runs on Netlify or Vercel. Every page is still pre-built as static HTML at build time;
   // the only server code is the small GitHub login used by the /admin/ editor (app/api/).
   trailingSlash: true,
   images: { unoptimized: true },

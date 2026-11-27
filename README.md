@@ -3,7 +3,7 @@
 The official website for **Castle Bromwich Lions FC** (youth), an England Football Accredited (1 Star) club playing in the
 Central Warwickshire Youth Football League (CWYFL). Founded June 2024. Home ground: Arden Hall Playing Fields, B36 9PB.
 
-Built with **Next.js + Tailwind CSS** and hosted on **Vercel**. Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
+Built with **Next.js + Tailwind CSS**. It runs on **Netlify** (current choice) or Vercel. Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
 
 ## What's on the site
 
@@ -57,26 +57,28 @@ The **Import fixtures from FA Full-Time** GitHub Action runs it every morning an
 - Full-Time status codes: `X - X` played (no score – development football), `P - P` postponed, `A - A` abandoned, `C - C` cancelled. Anything else is shown as "Check status" and logged as a warning.
 - Adding a team: add it to `content/teams.json` with its Full-Time team ID (and division-season ID) – fixtures appear after the next import.
 
-## Deploying on Vercel
+## Deploying on Netlify
 
-1. **Production branch.** Merge this work into `main` on GitHub (Vercel deploys the production branch; `public/cms-config.yml` also points the editor at `main`).
-2. **Create the project.** Sign in at vercel.com with GitHub, choose *Add New → Project*, import `invincible2809/Football-Club-Portal`. Vercel detects Next.js – no settings to change. You get an address like `castlebromwichlionsfc.vercel.app`.
-3. **Set the site address** in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url` and `site_url`) to the real address (or the club's own domain, added under *Project → Settings → Domains*).
-4. **Daily redeploy.** In Vercel, *Project → Settings → Git → Deploy Hooks*, create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `VERCEL_DEPLOY_HOOK`. The daily fixture import then always triggers a fresh deploy.
+1. **Production branch.** Merge this work into `main` on GitHub. Netlify deploys that branch, and `public/cms-config.yml` points the editor at `main` too.
+2. **Create the site.** In Netlify: *Add new site → Import an existing project → GitHub*, pick `Football-Club-Portal`, branch `main`. Netlify detects Next.js and reads `netlify.toml`, so leave the build settings as they are. Click *Deploy*. You get an address like `castlebromwichlionsfc.netlify.app` (rename it under *Site configuration → Change site name*).
+3. **Set the site address** in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url` and `site_url`), or add the club's own domain under *Domain management*.
+4. **Daily redeploy.** *Site configuration → Build & deploy → Build hooks → Add build hook* for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `DEPLOY_HOOK_URL`.
 5. **Forms.** Create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+
+### Deploying on Vercel instead
+
+Import the repo at vercel.com (*Add New → Project*); no settings needed. Use a Vercel Deploy Hook (*Settings → Git → Deploy Hooks*) as `DEPLOY_HOOK_URL`, and put the environment variables below under *Settings → Environment Variables*. Vercel's free Hobby plan is for non-commercial use.
 
 ### Admin login (`/admin/`)
 
 Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
 
 1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
-   - Homepage URL: the site address, e.g. `https://castlebromwichlionsfc.vercel.app`
-   - Authorization callback URL: `https://castlebromwichlionsfc.vercel.app/api/callback/`
+   - Homepage URL: the site address, e.g. `https://castlebromwichlionsfc.netlify.app`
+   - Authorization callback URL: `https://castlebromwichlionsfc.netlify.app/api/callback/`
 2. Copy the **Client ID**, generate a **Client secret**.
-3. In Vercel, *Project → Settings → Environment Variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then redeploy.
+3. In Netlify, *Site configuration → Environment variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then redeploy (*Deploys → Trigger deploy*).
 4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
-
-Note: Vercel's free *Hobby* plan is meant for non-commercial use. A volunteer-run club site normally fits, but check Vercel's terms if the site starts selling things.
 
 ## Pending club details (TBD)
 

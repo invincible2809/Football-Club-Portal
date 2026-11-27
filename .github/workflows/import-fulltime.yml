@@ -28,10 +28,11 @@ jobs:
           git commit -m "Update fixtures from FA Full-Time"
           git push
       # Redeploy daily even when fixtures didn't change, so "upcoming" and "played" move over correctly.
-      # Also makes sure the bot's fixture commit is deployed. Create a Deploy Hook in Vercel
-      # (Project → Settings → Git → Deploy Hooks) and save it as the VERCEL_DEPLOY_HOOK secret.
+      # Create a build/deploy hook in your host and save its URL as the DEPLOY_HOOK_URL secret:
+      #   Netlify: Site configuration → Build & deploy → Build hooks
+      #   Vercel:  Project → Settings → Git → Deploy Hooks
       - name: Trigger daily redeploy
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          HOOK: ${{ secrets.DEPLOY_HOOK_URL || secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; else echo "VERCEL_DEPLOY_HOOK not set – skipping"; fi
+          if [ -n "$HOOK" ]; then curl -fsS -X POST -d '{}' "$HOOK"; else echo "DEPLOY_HOOK_URL not set – skipping"; fi

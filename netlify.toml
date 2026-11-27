@@ -1,0 +1,8 @@
+# Netlify detects Next.js automatically and runs it with its Next.js runtime
+# (pages are pre-built; the admin login routes in app/api/ run as Netlify Functions).
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
