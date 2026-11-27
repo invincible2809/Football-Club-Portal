@@ -3,7 +3,7 @@
 The official website for **Castle Bromwich Lions FC** (youth), an England Football Accredited (1 Star) club playing in the
 Central Warwickshire Youth Football League (CWYFL). Founded June 2024. Home ground: Arden Hall Playing Fields, B36 9PB.
 
-Built with **Next.js + Tailwind CSS** as a fully static site, so it can be hosted free on Netlify. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
+Built with **Next.js + Tailwind CSS** and hosted on **Vercel**. Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
 
 ## What's on the site
 
@@ -26,7 +26,8 @@ Built with **Next.js + Tailwind CSS** as a fully static site, so it can be hoste
 npm install
 npm run dev          # http://localhost:3000
 npm test             # Full-Time parser tests
-npm run build        # static site in out/
+npm run build        # production build
+npm start            # run the production build locally
 npm run import:fulltime   # pull latest fixtures from FA Full-Time into content/fixtures.json
 ```
 
@@ -49,20 +50,33 @@ Everything editable is in `content/`. Committee members edit it through `/admin/
 ## Fixtures from FA Full-Time
 
 `scripts/import-fulltime.mjs` reads each team's Full-Time page and merges the fixtures into `content/fixtures.json`.
-The **Import fixtures from FA Full-Time** GitHub Action runs it every morning and commits any changes, which redeploys the site.
+The **Import fixtures from FA Full-Time** GitHub Action runs it every morning and commits any changes, then triggers a Vercel redeploy.
 
 - It never deletes fixtures (Full-Time only shows recent results), and keeps existing data if Full-Time can't be reached.
 - Fixtures edited by hand can be marked `"locked": true` so the import won't overwrite them.
 - Full-Time status codes: `X - X` played (no score – development football), `P - P` postponed, `A - A` abandoned, `C - C` cancelled. Anything else is shown as "Check status" and logged as a warning.
 - Adding a team: add it to `content/teams.json` with its Full-Time team ID (and division-season ID) – fixtures appear after the next import.
 
-## Deploying (Netlify, free)
+## Deploying on Vercel
 
-1. Create a Netlify site from this GitHub repo. `netlify.toml` already sets the build command and the `out` folder.
-2. **Admin login:** in Netlify, enable *Identity*, set registration to *Invite only*, enable *Git Gateway*, then invite committee members by email.
-3. **Daily rebuild:** create a Netlify *build hook* and save it in GitHub as the `NETLIFY_BUILD_HOOK` repository secret.
-4. **Forms:** create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
-5. Set the real web address in `content/club.json` (`siteUrl`) and `public/admin/config.yml` (`site_url`).
+1. **Production branch.** Merge this work into `main` on GitHub (Vercel deploys the production branch; `public/cms-config.yml` also points the editor at `main`).
+2. **Create the project.** Sign in at vercel.com with GitHub, choose *Add New → Project*, import `invincible2809/Football-Club-Portal`. Vercel detects Next.js – no settings to change. You get an address like `castlebromwichlionsfc.vercel.app`.
+3. **Set the site address** in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url` and `site_url`) to the real address (or the club's own domain, added under *Project → Settings → Domains*).
+4. **Daily redeploy.** In Vercel, *Project → Settings → Git → Deploy Hooks*, create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `VERCEL_DEPLOY_HOOK`. The daily fixture import then always triggers a fresh deploy.
+5. **Forms.** Create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+
+### Admin login (`/admin/`)
+
+Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
+
+1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
+   - Homepage URL: the site address, e.g. `https://castlebromwichlionsfc.vercel.app`
+   - Authorization callback URL: `https://castlebromwichlionsfc.vercel.app/api/callback/`
+2. Copy the **Client ID**, generate a **Client secret**.
+3. In Vercel, *Project → Settings → Environment Variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then redeploy.
+4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
+
+Note: Vercel's free *Hobby* plan is meant for non-commercial use. A volunteer-run club site normally fits, but check Vercel's terms if the site starts selling things.
 
 ## Pending club details (TBD)
 
@@ -79,7 +93,7 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Any teams outside U8, with their Full-Time IDs
 - [ ] High-res club crest file
 - [ ] Training times and managers for each team
-- [ ] Real web address (domain)
+- [ ] Real web address (domain) – update `siteUrl` and the admin config
 
 Sample news articles are marked `sample: true` and say "[Sample article – replace or delete]".
 

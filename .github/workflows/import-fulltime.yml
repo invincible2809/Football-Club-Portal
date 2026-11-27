@@ -27,10 +27,11 @@ jobs:
           git add content/fixtures.json
           git commit -m "Update fixtures from FA Full-Time"
           git push
-      # Rebuild the site daily even when fixtures didn't change, so "upcoming" and "played"
-      # move over correctly. Create a build hook in Netlify and save it as the NETLIFY_BUILD_HOOK secret.
-      - name: Trigger daily rebuild
+      # Redeploy daily even when fixtures didn't change, so "upcoming" and "played" move over correctly.
+      # Also makes sure the bot's fixture commit is deployed. Create a Deploy Hook in Vercel
+      # (Project → Settings → Git → Deploy Hooks) and save it as the VERCEL_DEPLOY_HOOK secret.
+      - name: Trigger daily redeploy
         env:
-          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -n "$HOOK" ]; then curl -fsS -X POST -d '{}' "$HOOK"; else echo "NETLIFY_BUILD_HOOK not set – skipping"; fi
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; else echo "VERCEL_DEPLOY_HOOK not set – skipping"; fi

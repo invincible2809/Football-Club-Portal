@@ -4,8 +4,8 @@ You don't need any technical knowledge to update the website. Everything is done
 
 ## Logging in
 
-1. Go to **your-website-address/admin/**.
-2. Log in with the email address the club invited. The first time, you'll set a password from the invitation email.
+1. You need a free **GitHub** account (github.com). Send your GitHub username to whoever looks after the site so they can give you access.
+2. Go to **your-website-address/admin/** and click **Login with GitHub**.
 
 Every change you save goes live on the website within a couple of minutes.
 
@@ -43,7 +43,7 @@ Most urgent: **Club Welfare Officer**. Until it's filled in, the Safeguarding pa
 
 ## Who can do what
 
-Everyone invited to the admin area can edit everything. Only invite committee members, and remove people when they leave a role (Netlify → Identity). If you'd like coaches to have access to their own team only, that needs a different setup – ask whoever looks after the site.
+Everyone invited to the admin area can edit everything. Only give access to committee members, and remove people when they leave a role (GitHub → repository Settings → Collaborators). If you'd like coaches to have access to their own team only, that needs a different setup – ask whoever looks after the site.
 
 ## Help
 

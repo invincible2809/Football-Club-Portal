@@ -1,9 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export: the whole site is plain HTML/CSS/JS in `out/`,
-  // so it can be hosted free on Netlify, Vercel or GitHub Pages.
-  output: 'export',
+  // Hosted on Vercel. Every page is still pre-built as static HTML at build time;
+  // the only server code is the small GitHub login used by the /admin/ editor (app/api/).
   trailingSlash: true,
   images: { unoptimized: true },
+  async headers() {
+    return [{ source: '/calendars/:path*', headers: [{ key: 'Content-Type', value: 'text/calendar; charset=utf-8' }] }];
+  },
 };
 export default nextConfig;
