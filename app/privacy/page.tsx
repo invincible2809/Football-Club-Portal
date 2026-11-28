@@ -40,8 +40,10 @@ export default function PrivacyPage() {
           </ul>
           <h2>Cookies</h2>
           <p>
-            This website does not use analytics or advertising cookies. The Facebook feed on the News page only loads, and only sets Facebook
-            cookies, if you click &ldquo;Load Facebook posts&rdquo;. Maps open on Google Maps.
+            This website does not use advertising cookies. We use Vercel Web Analytics to count page visits so we know which pages families
+            find useful. It doesn&apos;t use cookies, doesn&apos;t track you across other websites and doesn&apos;t identify you. The Facebook
+            feed on the News page only loads, and only sets Facebook cookies, if you click &ldquo;Load Facebook posts&rdquo;. Maps open on
+            Google Maps.
           </p>
           <h2>Your rights</h2>
           <p>

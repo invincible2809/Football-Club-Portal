@@ -4,6 +4,7 @@ import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { club, teams } from '@/lib/data';
@@ -57,6 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Vercel Web Analytics: cookie-free, anonymous page-view counts. Only active when hosted on Vercel. */}
+        <Analytics />
       </body>
     </html>
   );

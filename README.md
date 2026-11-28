@@ -69,6 +69,12 @@ The **Import fixtures from FA Full-Time** GitHub Action runs it every morning an
 
 Import the repo at vercel.com (*Add New → Project*); no settings needed. Use a Vercel Deploy Hook (*Settings → Git → Deploy Hooks*) as `DEPLOY_HOOK_URL`, and put the environment variables below under *Settings → Environment Variables*. Vercel's free Hobby plan is for non-commercial use.
 
+### Visitor analytics
+
+The site includes **Vercel Web Analytics** (`<Analytics />` in `app/layout.tsx`). It only works when the site is hosted on Vercel:
+open the project in Vercel → **Analytics** tab → **Enable**, then redeploy. Visitor and page-view numbers appear in that tab.
+It's cookie-free, so no cookie banner is needed. On Netlify the component does nothing.
+
 ### Admin login (`/admin/`)
 
 Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
@@ -104,6 +110,6 @@ Sample news articles are marked `sample: true` and say "[Sample article – repl
 - No squad lists or children's surnames anywhere on the site (matching Full-Time's own policy).
 - Gallery photos only with recorded parental consent; children are never named.
 - Team managers' phone numbers aren't published; enquiries go through the club.
-- No analytics or advertising cookies. The Facebook feed only loads when a visitor clicks to load it.
+- No advertising cookies. Visitor numbers come from **Vercel Web Analytics**, which is cookie-free and anonymous. The Facebook feed only loads when a visitor clicks to load it.
 
 See [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md) for the volunteer guide.
