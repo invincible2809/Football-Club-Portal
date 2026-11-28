@@ -5,12 +5,12 @@ backend:
   name: github
   repo: invincible2809/Football-Club-Portal
   branch: main # must match the production branch on the host
-  base_url: https://castlebromwichlionsfc.netlify.app # change to the live site address
+  base_url: https://castlebromwichlionsfc.vercel.app # the live site address
   auth_endpoint: api/auth/
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
-site_url: https://castlebromwichlionsfc.netlify.app
+site_url: https://castlebromwichlionsfc.vercel.app
 locale: en
 
 collections:

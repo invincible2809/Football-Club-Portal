@@ -3,7 +3,7 @@
 The official website for **Castle Bromwich Lions FC** (youth), an England Football Accredited (1 Star) club playing in the
 Central Warwickshire Youth Football League (CWYFL). Founded June 2024. Home ground: Arden Hall Playing Fields, B36 9PB.
 
-Built with **Next.js + Tailwind CSS**. It runs on **Netlify** (current choice) or Vercel. Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
+Built with **Next.js + Tailwind CSS**. Live at **https://castlebromwichlionsfc.vercel.app**, hosted on Vercel (it also runs on Netlify). Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
 
 ## What's on the site
 
@@ -57,17 +57,21 @@ The **Import fixtures from FA Full-Time** GitHub Action runs it every morning an
 - Full-Time status codes: `X - X` played (no score – development football), `P - P` postponed, `A - A` abandoned, `C - C` cancelled. Anything else is shown as "Check status" and logged as a warning.
 - Adding a team: add it to `content/teams.json` with its Full-Time team ID (and division-season ID) – fixtures appear after the next import.
 
-## Deploying on Netlify
+## Hosting on Vercel
 
-1. **Production branch.** Merge this work into `main` on GitHub. Netlify deploys that branch, and `public/cms-config.yml` points the editor at `main` too.
-2. **Create the site.** In Netlify: *Add new site → Import an existing project → GitHub*, pick `Football-Club-Portal`, branch `main`. Netlify detects Next.js and reads `netlify.toml`, so leave the build settings as they are. Click *Deploy*. You get an address like `castlebromwichlionsfc.netlify.app` (rename it under *Site configuration → Change site name*).
-3. **Set the site address** in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url` and `site_url`), or add the club's own domain under *Domain management*.
-4. **Daily redeploy.** *Site configuration → Build & deploy → Build hooks → Add build hook* for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `DEPLOY_HOOK_URL`.
-5. **Forms.** Create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+The site is live at **https://castlebromwichlionsfc.vercel.app**. Vercel deploys the `main` branch automatically on every push.
 
-### Deploying on Vercel instead
+1. **Production branch:** `main` (Vercel → *Settings → Git*). `public/cms-config.yml` points the editor at `main` too.
+2. **Site address:** set in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url`, `site_url`). Change all three if the club adds its own domain (Vercel → *Settings → Domains*).
+3. **Daily redeploy:** Vercel → *Settings → Git → Deploy Hooks* → create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `DEPLOY_HOOK_URL`. The daily fixture import then always triggers a fresh deploy.
+4. **Forms:** create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+5. **GitHub default branch:** set it to `main` (GitHub → *Settings → General*), otherwise the daily import workflow won't run.
 
-Import the repo at vercel.com (*Add New → Project*); no settings needed. Use a Vercel Deploy Hook (*Settings → Git → Deploy Hooks*) as `DEPLOY_HOOK_URL`, and put the environment variables below under *Settings → Environment Variables*. Vercel's free Hobby plan is for non-commercial use.
+Vercel's free Hobby plan is meant for non-commercial use; a volunteer-run club site normally fits.
+
+### Hosting on Netlify instead
+
+`netlify.toml` is included. Import the repo in Netlify (*Add new site → Import an existing project*), branch `main`, and use a Netlify build hook as `DEPLOY_HOOK_URL`. Vercel Web Analytics won't work there.
 
 ### Visitor analytics
 
@@ -80,10 +84,10 @@ It's cookie-free, so no cookie banner is needed. On Netlify the component does n
 Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
 
 1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
-   - Homepage URL: the site address, e.g. `https://castlebromwichlionsfc.netlify.app`
-   - Authorization callback URL: `https://castlebromwichlionsfc.netlify.app/api/callback/`
+   - Homepage URL: `https://castlebromwichlionsfc.vercel.app`
+   - Authorization callback URL: `https://castlebromwichlionsfc.vercel.app/api/callback/`
 2. Copy the **Client ID**, generate a **Client secret**.
-3. In Netlify, *Site configuration → Environment variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then redeploy (*Deploys → Trigger deploy*).
+3. In Vercel, *Settings → Environment Variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` (Production), then redeploy (*Deployments → ⋯ → Redeploy*).
 4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
 
 ## Pending club details (TBD)
@@ -101,7 +105,7 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Any teams outside U8, with their Full-Time IDs
 - [ ] High-res club crest file
 - [ ] Training times and managers for each team
-- [ ] Real web address (domain) – update `siteUrl` and the admin config
+- [ ] Club's own domain (optional) – currently castlebromwichlionsfc.vercel.app
 
 Sample news articles are marked `sample: true` and say "[Sample article – replace or delete]".
 
