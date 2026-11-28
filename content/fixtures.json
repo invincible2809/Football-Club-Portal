@@ -1,7 +1,7 @@
 {
   "fixtures": [
     {
-      "id": "seed-u8-cubs-2026-09-06",
+      "id": "ft-30633864",
       "teamSlug": "u8-cubs",
       "date": "2026-09-06",
       "time": "09:30",
@@ -13,8 +13,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30633864"
     },
     {
       "id": "ft-30633863",
@@ -33,7 +33,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30633863"
     },
     {
-      "id": "seed-u8-colts-2026-09-06",
+      "id": "ft-30633927",
       "teamSlug": "u8-colts",
       "date": "2026-09-06",
       "time": "10:00",
@@ -45,11 +45,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30633927"
     },
     {
-      "id": "seed-u8-lions-2026-09-06",
+      "id": "ft-30633964",
       "teamSlug": "u8-lions",
       "date": "2026-09-06",
       "time": "11:15",
@@ -61,11 +61,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30633964"
     },
     {
-      "id": "seed-u8-colts-2026-09-13",
+      "id": "ft-30635726",
       "teamSlug": "u8-colts",
       "date": "2026-09-13",
       "time": "09:30",
@@ -77,11 +77,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30635726"
     },
     {
-      "id": "seed-u8-cubs-2026-09-13",
+      "id": "ft-30635806",
       "teamSlug": "u8-cubs",
       "date": "2026-09-13",
       "time": "10:30",
@@ -93,8 +93,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30635806"
     },
     {
       "id": "ft-30635805",
@@ -113,7 +113,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30635805"
     },
     {
-      "id": "seed-u8-lions-2026-09-13",
+      "id": "ft-30635787",
       "teamSlug": "u8-lions",
       "date": "2026-09-13",
       "time": "12:30",
@@ -125,11 +125,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30635787"
     },
     {
-      "id": "seed-u8-cubs-2026-09-20",
+      "id": "ft-30851190",
       "teamSlug": "u8-cubs",
       "date": "2026-09-20",
       "time": "10:00",
@@ -141,8 +141,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30851190"
     },
     {
       "id": "ft-30851156",
@@ -161,7 +161,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30851156"
     },
     {
-      "id": "seed-u8-lions-2026-09-20",
+      "id": "ft-30851409",
       "teamSlug": "u8-lions",
       "date": "2026-09-20",
       "time": "11:15",
@@ -173,11 +173,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30851409"
     },
     {
-      "id": "seed-u8-colts-2026-09-20",
+      "id": "ft-30851411",
       "teamSlug": "u8-colts",
       "date": "2026-09-20",
       "time": "11:30",
@@ -189,11 +189,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30851411"
     },
     {
-      "id": "seed-u8-cubs-2026-09-27",
+      "id": "ft-30903014",
       "teamSlug": "u8-cubs",
       "date": "2026-09-27",
       "time": "09:30",
@@ -205,8 +205,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30903014"
     },
     {
       "id": "ft-30903103",
@@ -225,7 +225,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30903103"
     },
     {
-      "id": "seed-u8-colts-2026-09-27",
+      "id": "ft-30903116",
       "teamSlug": "u8-colts",
       "date": "2026-09-27",
       "time": "10:00",
@@ -237,11 +237,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30903116"
     },
     {
-      "id": "seed-u8-lions-2026-09-27",
+      "id": "ft-30903380",
       "teamSlug": "u8-lions",
       "date": "2026-09-27",
       "time": "11:15",
@@ -253,11 +253,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30903380"
     },
     {
-      "id": "seed-u8-cubs-2026-10-04",
+      "id": "ft-30942506",
       "teamSlug": "u8-cubs",
       "date": "2026-10-04",
       "time": "09:30",
@@ -269,11 +269,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30942506"
     },
     {
-      "id": "seed-u8-colts-2026-10-04",
+      "id": "ft-30942526",
       "teamSlug": "u8-colts",
       "date": "2026-10-04",
       "time": "10:00",
@@ -285,11 +285,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30942526"
     },
     {
-      "id": "seed-u8-lions-2026-10-04",
+      "id": "ft-30942538",
       "teamSlug": "u8-lions",
       "date": "2026-10-04",
       "time": "10:30",
@@ -301,8 +301,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30942538"
     },
     {
       "id": "ft-30942545",
@@ -321,7 +321,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30942545"
     },
     {
-      "id": "seed-u8-lions-2026-10-11",
+      "id": "ft-30977398",
       "teamSlug": "u8-lions",
       "date": "2026-10-11",
       "time": "09:30",
@@ -333,11 +333,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30977398"
     },
     {
-      "id": "seed-u8-colts-2026-10-11",
+      "id": "ft-30977430",
       "teamSlug": "u8-colts",
       "date": "2026-10-11",
       "time": "10:00",
@@ -349,11 +349,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30977430"
     },
     {
-      "id": "seed-u8-cubs-2026-10-11",
+      "id": "ft-30977437",
       "teamSlug": "u8-cubs",
       "date": "2026-10-11",
       "time": "10:30",
@@ -365,8 +365,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30977437"
     },
     {
       "id": "ft-30977439",
@@ -385,7 +385,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30977439"
     },
     {
-      "id": "seed-u8-lions-2026-10-18",
+      "id": "ft-31008952",
       "teamSlug": "u8-lions",
       "date": "2026-10-18",
       "time": "09:30",
@@ -397,11 +397,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31008952"
     },
     {
-      "id": "seed-u8-cubs-2026-10-18",
+      "id": "ft-31009043",
       "teamSlug": "u8-cubs",
       "date": "2026-10-18",
       "time": "10:30",
@@ -413,8 +413,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31009043"
     },
     {
       "id": "ft-31009049",
@@ -433,7 +433,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31009049"
     },
     {
-      "id": "seed-u8-colts-2026-10-18",
+      "id": "ft-31009057",
       "teamSlug": "u8-colts",
       "date": "2026-10-18",
       "time": "11:00",
@@ -445,8 +445,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31009057"
     },
     {
       "id": "ft-31049008",
@@ -465,7 +465,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31049008"
     },
     {
-      "id": "seed-u8-lions-2026-10-25",
+      "id": "ft-31049037",
       "teamSlug": "u8-lions",
       "date": "2026-10-25",
       "time": "11:15",
@@ -477,11 +477,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31049037"
     },
     {
-      "id": "seed-u8-colts-2026-10-25",
+      "id": "ft-31049043",
       "teamSlug": "u8-colts",
       "date": "2026-10-25",
       "time": "11:30",
@@ -493,8 +493,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31049043"
     },
     {
       "id": "ft-31074324",
@@ -513,7 +513,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31074324"
     },
     {
-      "id": "seed-u8-cubs-2026-11-01",
+      "id": "ft-31074345",
       "teamSlug": "u8-cubs",
       "date": "2026-11-01",
       "time": "10:30",
@@ -525,11 +525,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31074345"
     },
     {
-      "id": "seed-u8-lions-2026-11-01",
+      "id": "ft-31074356",
       "teamSlug": "u8-lions",
       "date": "2026-11-01",
       "time": "11:15",
@@ -541,11 +541,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31074356"
     },
     {
-      "id": "seed-u8-colts-2026-11-01",
+      "id": "ft-31074369",
       "teamSlug": "u8-colts",
       "date": "2026-11-01",
       "time": "12:00",
@@ -557,11 +557,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31074369"
     },
     {
-      "id": "seed-u8-colts-2026-11-08",
+      "id": "ft-31110513",
       "teamSlug": "u8-colts",
       "date": "2026-11-08",
       "time": "10:00",
@@ -573,11 +573,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31110513"
     },
     {
-      "id": "seed-u8-cubs-2026-11-08",
+      "id": "ft-31110579",
       "teamSlug": "u8-cubs",
       "date": "2026-11-08",
       "time": "10:30",
@@ -589,8 +589,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31110579"
     },
     {
       "id": "ft-31110597",
@@ -609,7 +609,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31110597"
     },
     {
-      "id": "seed-u8-lions-2026-11-08",
+      "id": "ft-31110600",
       "teamSlug": "u8-lions",
       "date": "2026-11-08",
       "time": "11:15",
@@ -621,8 +621,8 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31110600"
     },
     {
       "id": "ft-31164620",
@@ -641,7 +641,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31164620"
     },
     {
-      "id": "seed-u8-colts-2026-11-15",
+      "id": "ft-31164628",
       "teamSlug": "u8-colts",
       "date": "2026-11-15",
       "time": "10:00",
@@ -653,11 +653,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31164628"
     },
     {
-      "id": "seed-u8-cubs-2026-11-15",
+      "id": "ft-31164652",
       "teamSlug": "u8-cubs",
       "date": "2026-11-15",
       "time": "11:00",
@@ -669,11 +669,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31164652"
     },
     {
-      "id": "seed-u8-lions-2026-11-22",
+      "id": "ft-31198440",
       "teamSlug": "u8-lions",
       "date": "2026-11-22",
       "time": "09:30",
@@ -681,15 +681,15 @@
       "home": "Vision U8 BHAM DD",
       "away": "Castle Bromwich Lions U8 Lions",
       "isHome": false,
-      "status": "upcoming",
+      "status": "played",
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "CASTLE VALE FOOTBALL STADIUM CV1C",
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31198440"
     },
     {
-      "id": "seed-u8-colts-2026-11-22",
+      "id": "ft-31198464",
       "teamSlug": "u8-colts",
       "date": "2026-11-22",
       "time": "10:00",
@@ -697,12 +697,12 @@
       "home": "Castle Bromwich Lions U8 Colts",
       "away": "Arden Forest U8 Yellow",
       "isHome": true,
-      "status": "upcoming",
+      "status": "played",
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 1A",
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31198464"
     },
     {
       "id": "ft-31198475",
@@ -713,7 +713,7 @@
       "home": "Castle Bromwich Lions U8 Spitfires",
       "away": "Hampton U8 Reds AOB",
       "isHome": true,
-      "status": "upcoming",
+      "status": "played",
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 3",
@@ -721,7 +721,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31198475"
     },
     {
-      "id": "seed-u8-cubs-2026-11-22",
+      "id": "ft-31198500",
       "teamSlug": "u8-cubs",
       "date": "2026-11-22",
       "time": "12:00",
@@ -729,15 +729,15 @@
       "home": "Wychall Wanderers Juniors U8 Tigers",
       "away": "Castle Bromwich Lions U8 Cubs",
       "isHome": false,
-      "status": "upcoming",
+      "status": "played",
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "WYCHALL WANDERERS FOOTBALL CLUB Pitch 2",
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31198500"
     },
     {
-      "id": "seed-u8-colts-2026-11-29",
+      "id": "ft-31218712",
       "teamSlug": "u8-colts",
       "date": "2026-11-29",
       "time": "09:30",
@@ -749,11 +749,11 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "ARDEN GARAGES STADIUM 3G Pitch 1A",
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31218712"
     },
     {
-      "id": "seed-u8-cubs-2026-11-29",
+      "id": "ft-31218743",
       "teamSlug": "u8-cubs",
       "date": "2026-11-29",
       "time": "10:30",
@@ -761,12 +761,12 @@
       "home": "Castle Bromwich Lions U8 Cubs",
       "away": "Baller Boys U8",
       "isHome": true,
-      "status": "cancelled",
+      "status": "upcoming",
       "homeScore": null,
       "awayScore": null,
-      "venueRaw": null,
-      "source": "seed",
-      "sourceUrl": null
+      "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 1B",
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31218743"
     },
     {
       "id": "ft-31218745",
@@ -785,7 +785,7 @@
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31218745"
     },
     {
-      "id": "seed-u8-lions-2026-11-29",
+      "id": "ft-31218750",
       "teamSlug": "u8-lions",
       "date": "2026-11-29",
       "time": "11:00",
@@ -797,8 +797,72 @@
       "homeScore": null,
       "awayScore": null,
       "venueRaw": "NORTH WARWICKSHIRE AND SOUTH LEICESTERSHIRE COLLEGE (NUNEATON) Pitch 3",
-      "source": "seed",
-      "sourceUrl": null
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31218750"
+    },
+    {
+      "id": "ft-31239022",
+      "teamSlug": "u8-colts",
+      "date": "2026-12-06",
+      "time": "10:00",
+      "type": "DEVP",
+      "home": "North Solihull U8",
+      "away": "Castle Bromwich Lions U8 Colts",
+      "isHome": false,
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "venueRaw": "CHELMSLEY TOWN FOOTBALL CLUB Pitch 3",
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31239022"
+    },
+    {
+      "id": "ft-31239038",
+      "teamSlug": "u8-cubs",
+      "date": "2026-12-06",
+      "time": "10:30",
+      "type": "DEVP",
+      "home": "Castle Bromwich Lions U8 Cubs",
+      "away": "Hampton U8 Reds",
+      "isHome": true,
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 1B",
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31239038"
+    },
+    {
+      "id": "ft-31239039",
+      "teamSlug": "u8-spitfires",
+      "date": "2026-12-06",
+      "time": "10:30",
+      "type": "DEVP",
+      "home": "Castle Bromwich Lions U8 Spitfires",
+      "away": "Starlight Strikers U9 Supernovas Girls",
+      "isHome": true,
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 3",
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31239039"
+    },
+    {
+      "id": "ft-31239054",
+      "teamSlug": "u8-lions",
+      "date": "2026-12-06",
+      "time": "11:15",
+      "type": "DEVP",
+      "home": "Castle Bromwich Lions U8 Lions",
+      "away": "Birmingham Rangers U8",
+      "isHome": true,
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 1A",
+      "source": "fulltime",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31239054"
     }
   ]
 }
