@@ -3,7 +3,7 @@
 The official website for **Castle Bromwich Lions FC** (youth), an England Football Accredited (1 Star) club playing in the
 Central Warwickshire Youth Football League (CWYFL). Founded June 2024. Home ground: Arden Hall Playing Fields, B36 9PB.
 
-Built with **Next.js + Tailwind CSS**. Live at **https://castlebromwichlionsfc.vercel.app**, hosted on Vercel (it also runs on Netlify). Every page is pre-built at build time; the only server code is the GitHub login for the admin area. The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
+Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (currently also live at https://castlebromwichlionsfc.vercel.app until the move is finished). Every page is pre-built as static HTML into `out/`; the only server code is the GitHub login for the admin area, in `functions/api/` (Cloudflare Pages Functions). The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
 
 ## What's on the site
 
@@ -50,44 +50,49 @@ Everything editable is in `content/`. Committee members edit it through `/admin/
 ## Fixtures from FA Full-Time
 
 `scripts/import-fulltime.mjs` reads each team's Full-Time page and merges the fixtures into `content/fixtures.json`.
-The **Import fixtures from FA Full-Time** GitHub Action runs it every morning and commits any changes, then triggers a Vercel redeploy.
+The **Import fixtures from FA Full-Time** GitHub Action runs it every morning and commits any changes, then triggers a fresh deploy.
 
 - It never deletes fixtures (Full-Time only shows recent results), and keeps existing data if Full-Time can't be reached.
 - Fixtures edited by hand can be marked `"locked": true` so the import won't overwrite them.
 - Full-Time status codes: `X - X` played (no score – development football), `P - P` postponed, `A - A` abandoned, `C - C` cancelled. Anything else is shown as "Check status" and logged as a warning.
 - Adding a team: add it to `content/teams.json` with its Full-Time team ID (and division-season ID) – fixtures appear after the next import.
 
-## Hosting on Vercel
+## Hosting on Cloudflare Pages
 
-The site is live at **https://castlebromwichlionsfc.vercel.app**. Vercel deploys the `main` branch automatically on every push.
+Cloudflare's free plan allows commercial use, has unlimited bandwidth for static pages, and about 500 builds a month –
+plenty for the daily fixture import. (Vercel's free Hobby plan doesn't allow paid maintenance work; Netlify's free plan
+has a hard credit cap that daily rebuilds would use up.)
 
-1. **Production branch:** `main` (Vercel → *Settings → Git*). `public/cms-config.yml` points the editor at `main` too.
-2. **Site address:** set in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url`, `site_url`). Change all three if the club adds its own domain (Vercel → *Settings → Domains*).
-3. **Daily redeploy:** Vercel → *Settings → Git → Deploy Hooks* → create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*, save it as `DEPLOY_HOOK_URL`. The daily fixture import then always triggers a fresh deploy.
-4. **Forms:** create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+1. **Create the project:** Cloudflare dashboard → *Workers & Pages → Create → Pages → Connect to Git* → pick this repo.
+   - Production branch: `main`
+   - Framework preset: *None* · Build command: `npm run build` · Build output directory: `out`
+   - Environment variable: `NODE_VERSION` = `22`
+   Cloudflare then deploys `main` on every push, including the daily fixture commits.
+2. **Site address:** set in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url`, `site_url`). Change all three to the
+   `*.pages.dev` address once the project exists, and again when the club's own domain is added (*Custom domains* tab).
+3. **Daily redeploy:** *Settings → Builds → Deploy hooks* → create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*,
+   save it as `DEPLOY_HOOK_URL`. The daily import then rebuilds even when fixtures didn't change, so "upcoming" and "played" move over.
+4. **Forms:** create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are
+   hidden and visitors see phone/Facebook contact details instead.
 5. **GitHub default branch:** set it to `main` (GitHub → *Settings → General*), otherwise the daily import workflow won't run.
 
-Vercel's free Hobby plan is meant for non-commercial use; a volunteer-run club site normally fits.
-
-### Hosting on Netlify instead
-
-`netlify.toml` is included. Import the repo in Netlify (*Add new site → Import an existing project*), branch `main`, and use a Netlify build hook as `DEPLOY_HOOK_URL`. Vercel Web Analytics won't work there.
+Test locally exactly as Cloudflare serves it: `npm run build && npx wrangler pages dev out`.
 
 ### Visitor analytics
 
-The site includes **Vercel Web Analytics** (`<Analytics />` in `app/layout.tsx`). It only works when the site is hosted on Vercel:
-open the project in Vercel → **Analytics** tab → **Enable**, then redeploy. Visitor and page-view numbers appear in that tab.
-It's cookie-free, so no cookie banner is needed. On Netlify the component does nothing.
+Use **Cloudflare Web Analytics**: Pages project → *Metrics → Web Analytics → Enable*. Cloudflare adds the tracking snippet itself on the
+next deploy – no code change. It's cookie-free and anonymous, so no cookie banner is needed.
 
 ### Admin login (`/admin/`)
 
 Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
 
 1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
-   - Homepage URL: `https://castlebromwichlionsfc.vercel.app`
-   - Authorization callback URL: `https://castlebromwichlionsfc.vercel.app/api/callback/`
+   - Homepage URL: the live site address
+   - Authorization callback URL: `<live site address>/api/callback/`
 2. Copy the **Client ID**, generate a **Client secret**.
-3. In Vercel, *Settings → Environment Variables*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` (Production), then redeploy (*Deployments → ⋯ → Redeploy*).
+3. In Cloudflare, Pages project → *Settings → Variables and Secrets*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`
+   (type *Secret*, Production), then retry the latest deployment.
 4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
 
 ## Pending club details (TBD)
@@ -105,7 +110,7 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Any teams outside U8, with their Full-Time IDs
 - [ ] High-res club crest file
 - [ ] Training times and managers for each team
-- [ ] Club's own domain (optional) – currently castlebromwichlionsfc.vercel.app
+- [ ] Club's own domain (optional) – castlebromwichlionsfc.co.uk planned
 
 Sample news articles are marked `sample: true` and say "[Sample article – replace or delete]".
 
@@ -114,6 +119,6 @@ Sample news articles are marked `sample: true` and say "[Sample article – repl
 - No squad lists or children's surnames anywhere on the site (matching Full-Time's own policy).
 - Gallery photos only with recorded parental consent; children are never named.
 - Team managers' phone numbers aren't published; enquiries go through the club.
-- No advertising cookies. Visitor numbers come from **Vercel Web Analytics**, which is cookie-free and anonymous. The Facebook feed only loads when a visitor clicks to load it.
+- No advertising cookies. Visitor numbers come from **Cloudflare Web Analytics**, which is cookie-free and anonymous. The Facebook feed only loads when a visitor clicks to load it.
 
 See [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md) for the volunteer guide.

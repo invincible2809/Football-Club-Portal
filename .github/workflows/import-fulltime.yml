@@ -29,8 +29,7 @@ jobs:
           git push
       # Redeploy daily even when fixtures didn't change, so "upcoming" and "played" move over correctly.
       # Create a build/deploy hook in your host and save its URL as the DEPLOY_HOOK_URL secret:
-      #   Netlify: Site configuration → Build & deploy → Build hooks
-      #   Vercel:  Project → Settings → Git → Deploy Hooks
+      #   Cloudflare Pages: project → Settings → Builds → Deploy hooks
       - name: Trigger daily redeploy
         env:
           HOOK: ${{ secrets.DEPLOY_HOOK_URL || secrets.VERCEL_DEPLOY_HOOK }}

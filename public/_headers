@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers
+/calendars/*
+  Content-Type: text/calendar; charset=utf-8
+
+/admin/*
+  X-Robots-Tag: noindex
