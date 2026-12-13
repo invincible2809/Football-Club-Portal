@@ -21,7 +21,15 @@ Fixtures and results are copied from **FA Full-Time** every morning. You don't n
 1. Click **News → New Article**.
 2. Fill in the title, date, category and a one-line summary.
 3. Write the article. **Never use children's surnames.**
-4. Click **Publish**.
+4. **Also post on Facebook** is ticked by default: a few minutes after you publish, the title, summary and a link appear on the
+   club's Facebook page. Untick it for website-only news, or fill in **Facebook text** to word the Facebook post differently.
+   Only articles dated in the last 2 weeks are shared, and each one only once – editing it later won't post it again.
+5. Click **Publish**.
+
+Every Friday at about 5pm the club's Facebook page also gets an automatic **"This weekend's fixtures"** post. Both can be
+switched off in **Club settings → Club details → Facebook posting**.
+
+The same rules apply on Facebook as on the website: **no children's surnames, and photos only with parental consent.**
 
 The three starter articles are samples – edit or delete them.
 

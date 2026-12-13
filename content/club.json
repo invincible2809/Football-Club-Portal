@@ -21,8 +21,14 @@
     "parking": null
   },
   "contacts": {
-    "chairman": { "name": "Hassan Saleh", "phone": "07810 015315" },
-    "secretary": { "name": "Luke Sandford", "phone": "07900 561839" },
+    "chairman": {
+      "name": "Hassan Saleh",
+      "phone": "07810 015315"
+    },
+    "secretary": {
+      "name": "Luke Sandford",
+      "phone": "07900 561839"
+    },
     "treasurer": null,
     "welfareOfficer": null
   },
@@ -32,6 +38,10 @@
     "facebookPagePluginUrl": null,
     "instagram": null,
     "tiktok": null
+  },
+  "facebookPosting": {
+    "news": true,
+    "fixtureReminders": true
   },
   "fees": null,
   "paymentUrl": null,
@@ -43,8 +53,20 @@
     "url": "https://fulltime.thefa.com/index.html?league=4385806"
   },
   "timeline": [
-    { "date": "June 2024", "title": "Club founded", "text": "Castle Bromwich Lions FC is formed to give local children a friendly, well-run place to play football." },
-    { "date": null, "title": "FA 1-Star Accreditation", "text": "The club earns England Football Accredited status (1 Star)." },
-    { "date": "September 2026", "title": "Four U8 teams in the CWYFL", "text": "The Colts, Cubs, Lions and Spitfires kick off the 2026/27 season." }
+    {
+      "date": "June 2024",
+      "title": "Club founded",
+      "text": "Castle Bromwich Lions FC is formed to give local children a friendly, well-run place to play football."
+    },
+    {
+      "date": null,
+      "title": "FA 1-Star Accreditation",
+      "text": "The club earns England Football Accredited status (1 Star)."
+    },
+    {
+      "date": "September 2026",
+      "title": "Four U8 teams in the CWYFL",
+      "text": "The Colts, Cubs, Lions and Spitfires kick off the 2026/27 season."
+    }
   ]
 }

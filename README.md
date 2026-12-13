@@ -95,6 +95,37 @@ Committee members log in to the editor with a **GitHub account**, and need write
    (type *Secret*, Production), then retry the latest deployment.
 4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
 
+## Facebook posting
+
+Part of the Matchday plan. The **Post to Facebook** GitHub Action (`.github/workflows/facebook.yml`, script `scripts/post-to-facebook.mjs`):
+
+- **News:** when an article is published in `/admin/` with **Also post on Facebook** ticked, it waits until the article page is live,
+  then posts the title and summary (or the custom *Facebook text*) with a link to the club's Facebook page. Only articles dated in the
+  last 2 weeks are posted, sample articles never are, and articles dated in the future are posted on their date (daily check, ~7:40am).
+- **Fixture reminders:** every Friday at ~5pm it posts "This weekend's fixtures" from `content/fixtures.json` (skipped if there are none).
+- Everything posted is recorded in `content/facebook-log.json`, so nothing is posted twice. Delete an entry there to post it again.
+- Either part can be switched off in *Club settings → Club details → Facebook posting*.
+- Until the two secrets below exist it runs as a dry run and shows in the Action log what it *would* post.
+- Preview locally: `node scripts/post-to-facebook.mjs news --dry-run` (or `fixtures`).
+
+**Setting it up (once):**
+
+1. The club adds the maintainer's Facebook account to the Page with permission to create posts
+   (Page → *Settings → Page access → Add new*, Facebook access). No passwords are shared.
+2. On [developers.facebook.com](https://developers.facebook.com/apps) create an app (*Business* type, use case
+   *Manage everything on your Page*) with the permissions `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`.
+   Fill in the privacy policy URL (`<site>/privacy/`) and switch the app to **Live** – posts from an app in development mode
+   aren't shown to the public.
+3. In the *Graph API Explorer*, pick the app, generate a **User token** with those permissions, then extend it to a long-lived
+   token (*Access Token Debugger → Extend Access Token*).
+4. Call `GET /me/accounts` with the long-lived token. Copy the club page's `id` and `access_token` – a Page token made from a
+   long-lived user token doesn't expire.
+5. In GitHub, *Settings → Secrets and variables → Actions*, add `FB_PAGE_ID` and `FB_PAGE_TOKEN`.
+6. Test: *Actions → Post to Facebook → Run workflow* → `fixtures`.
+
+The Page token stops working if the maintainer's Facebook password changes or their Page access is removed – repeat steps 3–5.
+The API version defaults to v27.0; override with an `FB_GRAPH_VERSION` secret/variable if Meta retires it.
+
 ## Pending club details (TBD)
 
 These are not yet known. They're `null` in `content/club.json`, hidden on the site, and listed as warnings on every build (`npm run check:content`):

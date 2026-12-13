@@ -1,6 +1,6 @@
 # Decap CMS – lets committee members edit the website in a browser at /admin/.
 # Committee members log in with their GitHub account (they need write access to the repo).
-# Login is handled by app/api/auth + app/api/callback. See README → "Admin login".
+# Login is handled by functions/api/auth + functions/api/callback (Cloudflare Pages Functions). See README → "Admin login".
 backend:
   name: github
   repo: invincible2809/Football-Club-Portal
@@ -26,6 +26,8 @@ collections:
       - { label: Category, name: category, widget: select, options: ["Club news", "Match report", "Events"] }
       - { label: Short summary, name: excerpt, widget: text }
       - { label: Sample content (hide from launch checklist), name: sample, widget: boolean, default: false, required: false }
+      - { label: Also post on Facebook, name: facebook, widget: boolean, default: true, required: false, hint: "Shares the title, summary and a link on the club's Facebook page a few minutes after publishing. Only for articles dated in the last 2 weeks." }
+      - { label: Facebook text (optional), name: facebookMessage, widget: text, required: false, hint: "Leave empty to use the title and summary. Never use children's surnames." }
       - { label: Body, name: body, widget: markdown, hint: "Never use children's surnames." }
 
   - name: settings
@@ -78,6 +80,13 @@ collections:
               - { label: Facebook page URL for the news feed (facebook.com/page-name), name: facebookPagePluginUrl, widget: string, required: false }
               - { label: Instagram, name: instagram, widget: string, required: false }
               - { label: TikTok, name: tiktok, widget: string, required: false }
+          - label: Facebook posting
+            name: facebookPosting
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Post ticked news articles to Facebook, name: news, widget: boolean, default: true }
+              - { label: "Post \"This weekend's fixtures\" every Friday", name: fixtureReminders, widget: boolean, default: true }
           - { label: Fees & subs, name: fees, widget: text, required: false }
           - { label: Online payment link, name: paymentUrl, widget: string, required: false }
           - { label: Form endpoint (e.g. Formspree URL), name: formEndpoint, widget: string, required: false }
