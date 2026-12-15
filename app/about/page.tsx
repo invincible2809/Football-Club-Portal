@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader kicker={`Est. ${club.foundedYear}`} title="About the Lions" intro={`Founded in ${club.founded}, ${club.name} has grown into a club with multiple youth teams and FA 1-Star accreditation.`} />
-      <Section title="Our story">
+      <Section title="Our story" action={<MoreLink href="/honours/">Honours &amp; milestones</MoreLink>}>
         <ol className="relative max-w-3xl border-l-4 border-lion-red pl-6">
           {club.timeline.map((t) => (
             <li key={t.title} className="mb-8 last:mb-0">

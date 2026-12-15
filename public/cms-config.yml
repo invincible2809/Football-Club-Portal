@@ -100,6 +100,7 @@ collections:
               - { label: Facebook page URL for the news feed (facebook.com/page-name), name: facebookPagePluginUrl, widget: string, required: false }
               - { label: Instagram, name: instagram, widget: string, required: false }
               - { label: TikTok, name: tiktok, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
           - label: Facebook posting
             name: facebookPosting
             widget: object
@@ -109,6 +110,15 @@ collections:
               - { label: "Post \"This weekend's fixtures\" every Friday", name: fixtureReminders, widget: boolean, default: true }
           - { label: Fees & subs, name: fees, widget: text, required: false }
           - { label: Online payment link, name: paymentUrl, widget: string, required: false }
+          - label: Club shop
+            name: shop
+            widget: object
+            required: false
+            hint: "Link to the club's kit or merchandise shop (e.g. a teamwear supplier's club page). Leave the link empty to hide it."
+            fields:
+              - { label: Shop link, name: url, widget: string, required: false }
+              - { label: Button text (e.g. Club shop at Kitlocker), name: name, widget: string, required: false }
+              - { label: Note for parents (e.g. what kit to buy), name: note, widget: text, required: false }
           - { label: Form endpoint (e.g. Formspree URL), name: formEndpoint, widget: string, required: false }
           - label: League
             name: league
@@ -250,6 +260,22 @@ collections:
               - { label: Question, name: question, widget: string }
               - { label: Answer, name: answer, widget: text }
 
+      - name: honours
+        label: Honours
+        file: content/honours.json
+        fields:
+          - label: Honours
+            name: honours
+            widget: list
+            summary: "{{fields.season}} – {{fields.title}}"
+            hint: "Trophies, tournament wins and awards. Club milestones (founded, accreditation…) live in Club details → Timeline."
+            fields:
+              - { label: Season (e.g. 2026/27), name: season, widget: string }
+              - { label: Title (e.g. Winners – Glades Christmas Tournament), name: title, widget: string }
+              - { label: Team (leave empty for the whole club), name: team, widget: relation, collection: settings, file: teams, search_fields: ["teams.*.nickname"], value_field: "teams.*.slug", display_fields: ["teams.*.ageGroup", "teams.*.nickname"], required: false }
+              - { label: Details, name: detail, widget: text, required: false }
+              - { label: Photo (trophy or team – consent needed), name: image, widget: image, required: false }
+
       - name: academy
         label: Football academy
         file: content/academy.json
@@ -259,6 +285,7 @@ collections:
           - { label: Slogan, name: slogan, widget: string }
           - { label: Introduction, name: intro, widget: text }
           - { label: Ages, name: ages, widget: string }
+          - { label: School years (used by the 'find your team' checker), name: schoolYears, widget: object, fields: [{ label: From year, name: from, widget: number, value_type: int }, { label: To year, name: to, widget: number, value_type: int }] }
           - { label: Who can come, name: who, widget: string }
           - { label: When (day and time), name: when, widget: string }
           - { label: Where, name: where, widget: string }

@@ -4,6 +4,10 @@
   "slogan": "Play. Learn. Belong.",
   "intro": "Castle Lions Football Academy is the development section of Castle Bromwich Lions FC – fun, friendly football training for boys and girls aged 5 to 11.",
   "ages": "5–11 (school years 1–6)",
+  "schoolYears": {
+    "from": 1,
+    "to": 6
+  },
   "who": "All boys and girls welcome – no experience needed",
   "when": "Saturday mornings, 10:00–11:00",
   "where": "Arden Hall Playing Fields",

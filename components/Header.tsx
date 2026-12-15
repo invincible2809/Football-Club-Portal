@@ -67,7 +67,7 @@ export default function Header() {
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="border-t border-white/10 xl:hidden">
           <ul className="mx-auto max-w-6xl px-4 py-2">
-            {[...nav, { href: '/join/', label: 'Join the Lions' }, { href: '/events/', label: 'Events' }, { href: '/volunteer/', label: 'Volunteer' }, { href: '/sponsors/', label: 'Sponsors' }].map((n) => (
+            {[...nav, { href: '/join/', label: 'Join the Lions' }, { href: '/events/', label: 'Events' }, { href: '/honours/', label: 'Honours' }, { href: '/volunteer/', label: 'Volunteer' }, { href: '/sponsors/', label: 'Sponsors' }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} onClick={() => setOpen(false)} className="block rounded px-2 py-3 font-display text-xl uppercase hover:bg-white/10">
                   {n.label}

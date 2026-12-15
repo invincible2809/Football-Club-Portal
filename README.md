@@ -14,7 +14,9 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (curr
 | Academy | Castle Lions Football Academy (development section, ages 5–11): who, when, where, cost, booking by phone/WhatsApp, Instagram, poster. Edit in admin → Club settings → Football academy |
 | Committee | Who does what, with phone/email per role; team managers (no phone numbers) |
 | Documents & policies | FA codes of conduct and safeguarding guidance, plus the club's own policy PDFs uploaded in /admin/ |
-| Teams / team pages | One page per team with fixtures, team events, latest photos, played games, team sponsor (or a 'Sponsor the team' box), calendar subscription and Full-Time link |
+| Teams | "Find your team" pathway (academy → match teams → more age groups) and a date-of-birth checker that gives the school year, age group and the club's options (runs in the browser; nothing is stored). School-year maths in `lib/age.mjs` |
+| Honours | Trophy cabinet (`content/honours.json`) and club milestones (the timeline in `content/club.json`) |
+| Team pages | One page per team with fixtures, team events, latest photos, played games, team sponsor (or a 'Sponsor the team' box), calendar subscription and Full-Time link |
 | Fixtures | Every team's fixtures, filterable by team and upcoming/played |
 | Tables | Explains development football (no tables) and links to Full-Time |
 | News | Articles from `content/news/`, plus an opt-in Facebook feed |

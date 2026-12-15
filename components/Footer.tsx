@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { club, safeguardingContact } from '@/lib/data';
+import academy from '@/content/academy.json';
 import Crest from './Crest';
 import { SocialLinks } from './Social';
 
@@ -46,6 +47,7 @@ export default function Footer() {
               ['/club-documents/', 'Documents & policies'],
               ['/volunteer/', 'Volunteer & coach'],
               ['/sponsors/', 'Sponsors'],
+              ['/honours/', 'Honours'],
               ['/tables/', 'League tables'],
               ['/privacy/', 'Privacy'],
             ].map(([href, label]) => (
@@ -55,6 +57,13 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            {club.shop?.url && (
+              <li>
+                <a className="hover:text-lion-gold hover:underline" href={club.shop.url} target="_blank" rel="noopener noreferrer">
+                  {club.shop.name ?? 'Club shop'} ↗
+                </a>
+              </li>
+            )}
           </ul>
         </div>
         <div>
@@ -67,6 +76,14 @@ export default function Footer() {
           <div className="mt-4">
             <SocialLinks />
           </div>
+          {academy.instagram && (
+            <p className="mt-3 text-sm">
+              Academy on Instagram:{' '}
+              <a className="text-lion-gold underline" href={academy.instagram} target="_blank" rel="noopener noreferrer">
+                @{academy.instagram.replace(/\/+$/, '').split('/').pop()}
+              </a>
+            </p>
+          )}
         </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-xs text-gray-400">

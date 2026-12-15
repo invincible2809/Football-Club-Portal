@@ -45,6 +45,20 @@ Pick the **Team** on an album and it also shows on that team's page (newest albu
 
 **Club settings → Events**: add presentation day, tournaments, fundraisers and socials with a date, optional times, place and details. Pick a team for team-only events (they also show on that team's page). The next three show on the home page, and parents can subscribe to all events in their phone calendar from the Events page. Past events move to "Earlier this season" by themselves.
 
+## Honours
+
+**Club settings → Honours**: add a trophy, tournament win or award with the season (e.g. 2026/27), an optional team and an optional photo. Club milestones (founded, accreditation, new teams) are the **Timeline** in Club details – they show on the About and Honours pages.
+
+## Club shop and social media
+
+**Club settings → Club details → Club shop**: paste the link to the club's kit or merchandise shop. It then appears in the footer and on the Join page. Leave it empty to hide it.
+
+**Social media** (same page): add the club's Instagram, TikTok or YouTube links and their icons appear in the footer and on the Contact page.
+
+## Academy age range
+
+**Club settings → Football academy → School years** sets which children the "find your team" checker on the Teams page sends to the academy (Year 1 to Year 6 today).
+
 ## Sponsors
 
 **Club settings → Sponsors**: add each sponsor with its logo. Pick a **Team** for a team (kit) sponsor – they then appear on that team's page as "Proudly sponsored by". Leave Team empty for a club sponsor.

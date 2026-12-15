@@ -1,14 +1,59 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ageGroups, club, upcomingFixtures, opponent, formatDate } from '@/lib/data';
+import { ageGroups, club, teams, upcomingFixtures, opponent, formatDate } from '@/lib/data';
+import academy from '@/content/academy.json';
+import TeamFinder from '@/components/TeamFinder';
+import { seasonLabel } from '@/lib/age.mjs';
 import { PageHeader, Section, Notice } from '@/components/ui';
 
-export const metadata: Metadata = { title: 'Our Teams', description: `Youth teams at ${club.name}, playing in the ${club.league.name}.` };
+export const metadata: Metadata = {
+  title: 'Our Teams',
+  description: `Find your child's team at ${club.name}: Castle Lions Football Academy for school years 1–6 and our match teams in the ${club.league.name}.`,
+};
 
 export default function TeamsPage() {
   return (
     <>
-      <PageHeader kicker="2026/27 season" title="Our teams" intro={`All our teams play in the ${club.league.name} (${club.league.shortName}).`} />
+      <PageHeader kicker={`${seasonLabel()} season`} title="Our teams" intro={`All our match teams play in the ${club.league.name} (${club.league.shortName}).`} />
+      <Section title="Find your team">
+        <ol className="grid gap-4 md:grid-cols-3">
+          <li className="relative rounded-xl bg-lion-ink p-5 text-white">
+            <p className="font-display text-sm uppercase tracking-widest text-lion-gold">Step 1 · {academy.ages}</p>
+            <h3 className="font-display text-2xl font-bold uppercase">Football academy</h3>
+            <p className="mt-1 text-sm text-gray-300">
+              {academy.when} at {academy.where}. Fun training for boys and girls, no experience needed.
+            </p>
+            <Link className="mt-2 inline-block text-sm font-semibold text-lion-gold underline" href="/academy/">
+              About the academy
+            </Link>
+          </li>
+          <li className="rounded-xl bg-lion-blue p-5 text-white">
+            <p className="font-display text-sm uppercase tracking-widest text-lion-gold">Step 2 · {ageGroups.map((g) => g.age).join(', ')}</p>
+            <h3 className="font-display text-2xl font-bold uppercase">Match teams</h3>
+            <p className="mt-1 text-sm text-blue-100">
+              Sunday morning matches in the {club.league.shortName}, with weekly training. {teams.length} team{teams.length === 1 ? '' : 's'} this season.
+            </p>
+            <a className="mt-2 inline-block text-sm font-semibold text-lion-gold underline" href="#teams">
+              See the teams
+            </a>
+          </li>
+          <li className="rounded-xl border-2 border-dashed border-lion-blue p-5">
+            <p className="font-display text-sm uppercase tracking-widest text-lion-red">Next</p>
+            <h3 className="font-display text-2xl font-bold uppercase text-lion-blueDark dark:text-white">More age groups</h3>
+            <p className="mt-1 text-sm">We add new age groups as our players move up each season. Interested in a different age group? Tell us.</p>
+            <Link className="mt-2 inline-block text-sm font-semibold text-lion-blue underline dark:text-blue-300" href="/join/">
+              Register interest
+            </Link>
+          </li>
+        </ol>
+        <div className="mt-6">
+          <TeamFinder
+            teams={teams.map(({ slug, ageGroup, nickname }) => ({ slug, ageGroup, nickname }))}
+            academy={{ name: academy.name, from: academy.schoolYears.from, to: academy.schoolYears.to, when: academy.when, cost: academy.cost }}
+          />
+        </div>
+      </Section>
+      <div id="teams" className="scroll-mt-24" />
       {ageGroups.map((g) => (
         <Section key={g.age} title={g.age}>
           <ul className="grid gap-4 sm:grid-cols-2">

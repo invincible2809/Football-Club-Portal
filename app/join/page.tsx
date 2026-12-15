@@ -61,6 +61,12 @@ export default function JoinPage() {
             <p className="mt-2 text-sm">
               Try our <Link className="font-semibold underline" href="/academy/">Castle Lions Football Academy</Link> – Saturday training sessions for boys and girls, run by the club.
             </p>
+            <p className="mt-2 text-sm">
+              Not sure which age group?{' '}
+              <Link className="font-semibold underline" href="/teams/">
+                Check your child&apos;s group
+              </Link>
+            </p>
           </Card>
           <Card>
             <h2 className="font-display text-xl uppercase">Fees & subs</h2>
@@ -71,6 +77,15 @@ export default function JoinPage() {
               </a>
             )}
           </Card>
+          {club.shop?.url && (
+            <Card>
+              <h2 className="font-display text-xl uppercase">Kit &amp; club shop</h2>
+              {club.shop.note && <p className="mt-2 text-sm">{club.shop.note}</p>}
+              <a className="mt-3 inline-block rounded-lg bg-lion-blue px-4 py-2 text-white" href={club.shop.url} target="_blank" rel="noopener noreferrer">
+                {club.shop.name ?? 'Visit the club shop'}
+              </a>
+            </Card>
+          )}
           <Card>
             <h2 className="font-display text-xl uppercase">What to expect</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">

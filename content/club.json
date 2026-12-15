@@ -76,7 +76,8 @@
     "facebook": "https://www.facebook.com/share/1DMu8eeUUJ/",
     "facebookPagePluginUrl": null,
     "instagram": null,
-    "tiktok": null
+    "tiktok": null,
+    "youtube": null
   },
   "facebookPosting": {
     "news": true,
@@ -84,6 +85,11 @@
   },
   "fees": null,
   "paymentUrl": null,
+  "shop": {
+    "url": null,
+    "name": null,
+    "note": null
+  },
   "formEndpoint": null,
   "league": {
     "name": "Central Warwickshire Youth Football League",
