@@ -101,6 +101,17 @@ export default function Home() {
             </ul>
           </div>
         ))}
+        <Link
+          href="/academy/"
+          className="mt-6 flex items-center gap-4 rounded-xl border-2 border-lion-gold bg-lion-ink p-4 text-white shadow transition hover:-translate-y-0.5 sm:p-5"
+        >
+          <img src="/images/academy-badge.png" alt="" width={54} height={80} className="h-20 w-auto shrink-0" />
+          <span>
+            <span className="block font-display text-sm uppercase tracking-widest text-lion-gold">Ages 5–11 · Boys &amp; girls</span>
+            <span className="block font-display text-2xl font-bold uppercase sm:text-3xl">Castle Lions Football Academy</span>
+            <span className="block text-sm text-gray-300">Saturday training sessions at Arden Hall – our development section. Find out more →</span>
+          </span>
+        </Link>
       </Section>
 
       <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2">

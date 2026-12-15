@@ -205,6 +205,29 @@ collections:
               - { label: Question, name: question, widget: string }
               - { label: Answer, name: answer, widget: text }
 
+      - name: academy
+        label: Football academy
+        file: content/academy.json
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Badge, name: badge, widget: image }
+          - { label: Slogan, name: slogan, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: Ages, name: ages, widget: string }
+          - { label: Who can come, name: who, widget: string }
+          - { label: When (day and time), name: when, widget: string }
+          - { label: Where, name: where, widget: string }
+          - { label: Cost, name: cost, widget: string, required: false }
+          - { label: Booking note, name: spaces, widget: string, required: false }
+          - { label: Booking phone, name: phone, widget: string, required: false }
+          - { label: Instagram link, name: instagram, widget: string, required: false }
+          - { label: Facebook link, name: facebook, widget: string, required: false }
+          - label: Highlights
+            name: highlights
+            widget: list
+            fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }]
+          - { label: Poster, name: poster, widget: image, required: false }
+
       - name: documents
         label: Documents & policies
         file: content/documents.json

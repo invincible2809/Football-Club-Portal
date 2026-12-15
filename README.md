@@ -10,7 +10,8 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (curr
 | Page | What it does |
 |---|---|
 | Home | Hero, next match with both club badges and countdown, upcoming fixtures, teams, news, parent FAQs, join/volunteer calls to action, sponsors |
-| Getting there | Home ground with map links, pitches used and parking/toilets/accessibility notes; every away ground with map links |
+| Getting there | Home ground with map links, the club's ground map, a pitch guide (sizes, ours highlighted), parking/toilets/AED/notes; every away ground with map links |
+| Academy | Castle Lions Football Academy (development section, ages 5–11): who, when, where, cost, booking by phone/WhatsApp, Instagram, poster. Edit in admin → Club settings → Football academy |
 | Committee | Who does what, with phone/email per role; team managers (no phone numbers) |
 | Documents & policies | FA codes of conduct and safeguarding guidance, plus the club's own policy PDFs uploaded in /admin/ |
 | Teams / team pages | One page per team with fixtures, played games, calendar subscription and Full-Time link |

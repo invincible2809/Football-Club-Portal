@@ -56,6 +56,12 @@ export default function JoinPage() {
           </Form>
         </Section>
         <aside className="space-y-4">
+          <Card className="border-lion-gold">
+            <h2 className="font-display text-xl uppercase">Aged 5–11?</h2>
+            <p className="mt-2 text-sm">
+              Try our <Link className="font-semibold underline" href="/academy/">Castle Lions Football Academy</Link> – Saturday training sessions for boys and girls, run by the club.
+            </p>
+          </Card>
           <Card>
             <h2 className="font-display text-xl uppercase">Fees & subs</h2>
             <p className="mt-2 text-sm">{club.fees ?? 'Our current fees will be confirmed when you register. Ask a committee member for details.'}</p>

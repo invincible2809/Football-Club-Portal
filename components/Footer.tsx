@@ -38,6 +38,7 @@ export default function Footer() {
           <ul className="mt-2 space-y-1 text-sm">
             {[
               ['/join/', 'Join the Lions'],
+              ['/academy/', 'Football academy (ages 5–11)'],
               ['/join/#faq', 'FAQs'],
               ['/getting-there/', 'Getting there'],
               ['/committee/', 'Committee & contacts'],
