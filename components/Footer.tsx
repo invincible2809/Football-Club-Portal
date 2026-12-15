@@ -29,19 +29,22 @@ export default function Footer() {
             <br />
             {club.ground.postcode}
           </p>
-          <a className="mt-2 inline-block text-sm text-lion-gold underline" href={club.ground.mapUrl} target="_blank" rel="noopener noreferrer">
-            Get directions
-          </a>
+          <Link className="mt-2 inline-block text-sm text-lion-gold underline" href="/getting-there/">
+            Directions & pitches
+          </Link>
         </div>
         <div>
           <h2 className="font-display text-lg uppercase text-white">Club</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {[
               ['/join/', 'Join the Lions'],
+              ['/join/#faq', 'FAQs'],
+              ['/getting-there/', 'Getting there'],
+              ['/committee/', 'Committee & contacts'],
+              ['/club-documents/', 'Documents & policies'],
               ['/volunteer/', 'Volunteer & coach'],
               ['/sponsors/', 'Sponsors'],
               ['/tables/', 'League tables'],
-              ['/safeguarding/', 'Safeguarding'],
               ['/privacy/', 'Privacy'],
             ].map(([href, label]) => (
               <li key={href}>

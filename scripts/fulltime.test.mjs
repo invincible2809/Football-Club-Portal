@@ -14,6 +14,8 @@ test('parses fixtures and results from a Full-Time team page', () => {
     { date: upcoming.date, time: upcoming.time, status: upcoming.status, isHome: upcoming.isHome, away: upcoming.away, venueRaw: upcoming.venueRaw, type: upcoming.type },
     { date: '2026-11-22', time: '10:30', status: 'upcoming', isHome: true, away: 'Hampton U8 Reds AOB', venueRaw: 'CASTLE BROMWICH PLAYING FIELDS Pitch 3', type: 'DEVP' },
   );
+  assert.equal(upcoming.homeLogo, null, 'a team without a badge has no logo');
+  assert.equal(upcoming.awayLogo, 'https://resources.thefa.com/images/ftimages/data/league4385806/42428.jpg');
   const dev = f.find((x) => x.id === 'ft-31164620');
   assert.equal(dev.status, 'played');
   assert.equal(dev.homeScore, null);

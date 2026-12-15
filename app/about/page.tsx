@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { club } from '@/lib/data';
-import { PageHeader, Section, Card } from '@/components/ui';
+import { PageHeader, Section, Card, MoreLink } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'About the Club', description: `${club.name} was founded in ${club.founded} and plays in the ${club.league.name}.` };
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
           </p>
         </Card>
       </Section>
-      <Section title="Committee">
+      <Section title="Committee" action={<MoreLink href="/committee/">Who to contact</MoreLink>}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {committee
             .filter(([, p]) => p)

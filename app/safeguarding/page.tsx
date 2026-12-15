@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { club, safeguardingContact } from '@/lib/data';
 import { PageHeader, Section, Card, Prose } from '@/components/ui';
@@ -53,13 +54,10 @@ export default function SafeguardingPage() {
               .
             </p>
             <h2>Our policies</h2>
-            <ul>
-              <li>Safeguarding children policy (FA template)</li>
-              <li>Anti-bullying policy</li>
-              <li>Equality, diversity & inclusion policy</li>
-              <li>Photography & social media policy: children are never named in photos, and photos are only used with parental consent</li>
-            </ul>
-            <p className="text-sm">Full copies of our policies are available from the club secretary.</p>
+            <p>
+              Children are never named in photos, and photos are only used with parental consent. Codes of conduct, FA guidance and our club
+              policies are on the <Link href="/club-documents/">documents & policies</Link> page.
+            </p>
           </Prose>
           <aside>
             <Card className="border-l-4 !border-l-lion-red">

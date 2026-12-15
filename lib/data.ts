@@ -36,6 +36,8 @@ export type Fixture = {
   homeScore: number | null;
   awayScore: number | null;
   venueRaw: string | null;
+  homeLogo?: string | null; // club badge URLs from FA Full-Time
+  awayLogo?: string | null;
   source: string;
   sourceUrl: string | null;
   locked?: boolean;
@@ -46,7 +48,8 @@ export type Venue = { name: string; postcode: string | null; isHome: boolean; ma
 export { club };
 export const teams = teamsData.teams as Team[];
 export const fixtures = (fixturesData.fixtures as Fixture[]).slice().sort((a, b) => fixtureKey(a).localeCompare(fixtureKey(b)));
-export const sponsors = sponsorsData.sponsors;
+export type Sponsor = { name: string; tier: string; url: string | null; logo: string | null; blurb?: string | null; team?: string | null; sample: boolean };
+export const sponsors = sponsorsData.sponsors as Sponsor[];
 export const gallery = galleryData.albums as { title: string; date: string; photos: { src: string; alt: string }[] }[];
 
 const venues = venuesData.venues as { match: string; name: string; postcode: string | null; isHome: boolean }[];
@@ -85,8 +88,10 @@ export function resolveVenue(f: Fixture): Venue | null {
   if (!raw) return null;
   const upper = raw.toUpperCase();
   const known = venues.find((v) => upper.startsWith(v.match));
-  const pitch = known ? raw.slice(known.match.length).trim() || null : null;
-  const name = known?.name ?? titleCase(raw);
+  // Unknown grounds: split a trailing "Pitch 5" off the name so the ground is listed once.
+  const unknownSplit = known ? null : /^(.*?)\s+(pitch\b.*)$/i.exec(raw);
+  const pitch = known ? raw.slice(known.match.length).trim() || null : unknownSplit ? titleCase(unknownSplit[2]) : null;
+  const name = known?.name ?? titleCase(unknownSplit ? unknownSplit[1] : raw);
   const q = known?.postcode ? `${name} ${known.postcode}` : name;
   return {
     name,
@@ -103,6 +108,11 @@ function titleCase(s: string) {
 
 export function opponent(f: Fixture) {
   return f.isHome ? f.away : f.home;
+}
+
+/** The opponent's badge from FA Full-Time (our own side always uses our crest). */
+export function opponentLogo(f: Fixture) {
+  return (f.isHome ? f.awayLogo : f.homeLogo) ?? null;
 }
 
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }) {

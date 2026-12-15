@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { club, teams } from '@/lib/data';
 import { PageHeader, Section, Card } from '@/components/ui';
+import Faq, { FaqJsonLd } from '@/components/Faq';
 import Form, { Field, Check } from '@/components/Form';
 import ContactFallback from '@/components/ContactFallback';
 
@@ -74,6 +75,12 @@ export default function JoinPage() {
             </ul>
           </Card>
         </aside>
+      </div>
+      <div id="faq" className="scroll-mt-24">
+        <Section title="Frequently asked questions">
+          <Faq />
+          <FaqJsonLd />
+        </Section>
       </div>
     </>
   );

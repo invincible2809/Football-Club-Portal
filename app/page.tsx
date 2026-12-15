@@ -1,10 +1,13 @@
 import Link from 'next/link';
-import { club, ageGroups, upcomingFixtures, pastFixtures, getTeam, opponent, resolveVenue, formatDate, sponsors } from '@/lib/data';
+import { club, ageGroups, upcomingFixtures, pastFixtures, getTeam, opponent, opponentLogo, resolveVenue, formatDate, sponsors } from '@/lib/data';
 import { getPosts } from '@/lib/news';
 import Crest from '@/components/Crest';
+import TeamBadge from '@/components/TeamBadge';
+import Faq, { FaqJsonLd } from '@/components/Faq';
 import Countdown from '@/components/Countdown';
 import { FixtureList } from '@/components/Fixture';
 import { ButtonLink, Card, MoreLink, Section } from '@/components/ui';
+import SponsorLogo from '@/components/SponsorLogo';
 
 export default function Home() {
   const upcoming = upcomingFixtures();
@@ -50,7 +53,13 @@ export default function Home() {
       {next && nextTeam && (
         <section aria-labelledby="next-match" className="bg-lion-ink text-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 md:flex-row md:items-center md:justify-between">
-            <div>
+            <div className="flex items-center gap-4">
+              <div className="hidden shrink-0 items-center gap-2 sm:flex" aria-hidden>
+                <Crest size={56} />
+                <span className="font-display text-lg text-gray-400">v</span>
+                <TeamBadge name={opponent(next)} src={opponentLogo(next)} size={48} />
+              </div>
+              <div>
               <h2 id="next-match" className="font-display text-sm uppercase tracking-widest text-lion-gold">
                 Next match
               </h2>
@@ -61,6 +70,7 @@ export default function Home() {
                 {formatDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' })} · {next.time}
                 {nextVenue ? ` · ${nextVenue.name}${nextVenue.pitch ? ` (${nextVenue.pitch})` : ''}` : ''}
               </p>
+              </div>
             </div>
             <Countdown date={next.date} time={next.time} />
           </div>
@@ -119,6 +129,11 @@ export default function Home() {
         </Section>
       </div>
 
+      <Section title="Questions from parents" action={<MoreLink href="/join/#faq">Joining info</MoreLink>}>
+        <Faq limit={5} />
+        <FaqJsonLd />
+      </Section>
+
       {/* Join / volunteer CTA */}
       <Section>
         <div className="grid gap-4 md:grid-cols-2">
@@ -148,12 +163,12 @@ export default function Home() {
 
       {sponsors.some((s) => !s.sample) && (
         <Section title="Our sponsors">
-          <ul className="flex flex-wrap gap-6">
+          <ul className="flex flex-wrap items-center gap-6">
             {sponsors
               .filter((s) => !s.sample)
               .map((s) => (
-                <li key={s.name} className="font-semibold">
-                  {s.name}
+                <li key={s.name}>
+                  <SponsorLogo sponsor={s} />
                 </li>
               ))}
           </ul>

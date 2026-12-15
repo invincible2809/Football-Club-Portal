@@ -3,6 +3,7 @@ import { club, sponsors } from '@/lib/data';
 import { PageHeader, Section, Card } from '@/components/ui';
 import Form, { Field } from '@/components/Form';
 import ContactFallback from '@/components/ContactFallback';
+import SponsorLogo from '@/components/SponsorLogo';
 
 export const metadata: Metadata = { title: 'Sponsors', description: `Sponsor a team at ${club.name} and support grassroots football in Castle Bromwich.` };
 
@@ -13,18 +14,20 @@ export default function SponsorsPage() {
       <PageHeader title="Sponsors" intro="Local businesses help us keep football affordable for every family." />
       {real.length > 0 && (
         <Section title="Thank you to our sponsors">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {real.map((s) => (
               <li key={s.name}>
-                <Card>
-                  <p className="text-xs font-semibold uppercase text-lion-red">{s.tier}</p>
+                <Card className="h-full">
+                  <SponsorLogo sponsor={s} height={72} />
+                  <p className="mt-4 text-xs font-semibold uppercase text-lion-red">{s.tier}</p>
                   {s.url ? (
-                    <a href={s.url} className="text-lg font-semibold underline" target="_blank" rel="noopener noreferrer">
+                    <a href={s.url} className="text-lg font-semibold underline" target="_blank" rel="noopener sponsored">
                       {s.name}
                     </a>
                   ) : (
                     <p className="text-lg font-semibold">{s.name}</p>
                   )}
+                  {s.blurb && <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">{s.blurb}</p>}
                 </Card>
               </li>
             ))}

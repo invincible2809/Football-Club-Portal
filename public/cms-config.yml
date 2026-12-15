@@ -62,15 +62,19 @@ collections:
               - { label: Postcode, name: postcode, widget: string }
               - { label: Map link, name: mapUrl, widget: string }
               - { label: Parking info, name: parking, widget: text, required: false }
+              - { label: Toilets & changing, name: toilets, widget: text, required: false }
+              - { label: Accessibility, name: accessibility, widget: text, required: false }
+              - { label: Good to know (e.g. which entrance to use), name: notes, widget: text, required: false }
+              - { label: what3words (e.g. ///word.word.word), name: what3words, widget: string, required: false }
           - label: Contacts
             name: contacts
             widget: object
             hint: "Leave a role empty if it is TBD – the website hides it."
             fields:
-              - { label: Chairman, name: chairman, widget: object, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string }] }
-              - { label: Secretary, name: secretary, widget: object, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string }] }
-              - { label: Treasurer, name: treasurer, widget: object, required: false, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string, required: false }] }
-              - { label: Club Welfare Officer, name: welfareOfficer, widget: object, required: false, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string, required: false }] }
+              - { label: Chairman, name: chairman, widget: object, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string }, { label: Email, name: email, widget: string, required: false }] }
+              - { label: Secretary, name: secretary, widget: object, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string }, { label: Email, name: email, widget: string, required: false }] }
+              - { label: Treasurer, name: treasurer, widget: object, required: false, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string, required: false }, { label: Email, name: email, widget: string, required: false }] }
+              - { label: Club Welfare Officer, name: welfareOfficer, widget: object, required: false, fields: [{ label: Name, name: name, widget: string }, { label: Phone, name: phone, widget: string, required: false }, { label: Email, name: email, widget: string, required: false }] }
           - { label: Club email, name: email, widget: string, required: false }
           - label: Social media
             name: social
@@ -177,7 +181,38 @@ collections:
               - { label: Tier, name: tier, widget: string }
               - { label: Website, name: url, widget: string, required: false }
               - { label: Logo, name: logo, widget: image, required: false }
+              - { label: Short description, name: blurb, widget: text, required: false }
               - { label: Sample (hidden), name: sample, widget: boolean, default: false }
+
+      - name: faq
+        label: FAQs
+        file: content/faq.json
+        fields:
+          - label: Questions
+            name: faqs
+            widget: list
+            summary: "{{fields.question}}"
+            hint: "The first 5 also show on the home page. Links: [text](/page/)."
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text }
+
+      - name: documents
+        label: Documents & policies
+        file: content/documents.json
+        fields:
+          - label: Documents
+            name: documents
+            widget: list
+            summary: "{{fields.category}}: {{fields.title}}"
+            hint: "Upload the club's own policies as PDFs (or link to an official page). Name them clearly, e.g. 'Safeguarding children policy'."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Category, name: category, widget: select, options: ["Club policies", "Safeguarding", "Codes of conduct", "Forms"] }
+              - { label: Short description, name: description, widget: text, required: false }
+              - { label: PDF file, name: file, widget: file, required: false, media_folder: /public/documents, public_folder: /documents }
+              - { label: Or a link, name: url, widget: string, required: false }
+              - { label: Source (if not the club), name: source, widget: string, required: false }
 
       - name: gallery
         label: Gallery

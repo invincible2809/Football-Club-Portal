@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { type Fixture, getTeam, resolveVenue, formatDate, statusLabel, opponent } from '@/lib/data';
+import { type Fixture, getTeam, resolveVenue, formatDate, statusLabel, opponent, opponentLogo } from '@/lib/data';
+import TeamBadge from './TeamBadge';
 
 const badge: Record<string, string> = {
   upcoming: 'bg-lion-blue text-white',
@@ -40,15 +41,23 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
               {team.ageGroup} {team.nickname}
             </Link>
           )}
-          <span className="text-gray-600 dark:text-gray-400">{f.isHome ? 'v' : '@'}</span> {opponent(f)}
+          <span className="text-gray-600 dark:text-gray-400">{f.isHome ? 'v' : '@'}</span>{' '}
+          <TeamBadge name={opponent(f)} src={opponentLogo(f)} size={22} className="mr-1" /> {opponent(f)}
           <span className="ml-2 rounded bg-gray-100 px-1.5 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-300">{f.isHome ? 'H' : 'A'}</span>
         </p>
         {venue && (
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            <a href={venue.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-              {venue.name}
-              {venue.pitch ? ` · ${venue.pitch}` : ''}
-            </a>
+            {venue.isHome ? (
+              <Link href="/getting-there/" className="hover:underline">
+                {venue.name}
+                {venue.pitch ? ` · ${venue.pitch}` : ''}
+              </Link>
+            ) : (
+              <a href={venue.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {venue.name}
+                {venue.pitch ? ` · ${venue.pitch}` : ''}
+              </a>
+            )}
           </p>
         )}
       </div>

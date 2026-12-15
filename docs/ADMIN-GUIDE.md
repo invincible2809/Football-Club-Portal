@@ -43,6 +43,14 @@ Use **Club settings → Gallery**. Only upload photos where **every child pictur
 
 Most urgent: **Club Welfare Officer**. Until it's filled in, the Safeguarding page tells parents to contact the Club Secretary.
 
+## FAQs, documents, ground info and committee
+
+- **Club settings → FAQs**: the questions parents ask most. The first five also show on the home page. To link a page, write `[text](/join/)`.
+- **Club settings → Documents & policies**: upload the club's own policies as PDFs (safeguarding, anti-bullying, equality, photography & social media, constitution). They appear on the *Documents & policies* page; until then it says they're being finalised.
+- **Club settings → Club details → Ground**: parking, toilets, accessibility, a "good to know" note and the what3words for the pitches. They show on the *Getting there* page as soon as they're filled in.
+- **Club settings → Club details → Contacts**: each committee role can have a phone and an email (e.g. a welfare@ address). Empty roles show as "To be confirmed".
+- **Club settings → Sponsors**: name, level, website, logo and a short description.
+
 ## Adding a new team
 
 1. Find the team on FA Full-Time and open its page. The address contains `teamID=` (and `divisionseason=`). Copy those numbers.

@@ -60,6 +60,12 @@ export function parseTeamPage(html, team) {
     const score = parseScore($(tr).find('td.score').text());
     const venueRaw = cleanVenue($(tds[tds.length - 1]).text());
     const isHome = home.toLowerCase() === team.name.toLowerCase();
+    // Club badges Full-Time shows beside each team (first logo cell = home, second = away). Teams without one have none.
+    const logos = $(tr).find('td.team-logo');
+    const logo = (i) => {
+      const src = logos.eq(i).find('img').attr('src');
+      return src && /^https:\/\/resources\.thefa\.com\//.test(src) ? src : null;
+    };
     out.push({
       id: idMatch ? `ft-${idMatch[1]}` : `ft-${team.slug}-${date}`,
       teamSlug: team.slug,
@@ -71,6 +77,8 @@ export function parseTeamPage(html, team) {
       isHome,
       ...score,
       venueRaw,
+      homeLogo: logo(0),
+      awayLogo: logo(1),
       source: 'fulltime',
       sourceUrl: link || null,
     });

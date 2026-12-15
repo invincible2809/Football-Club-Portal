@@ -18,7 +18,11 @@
     "area": "Castle Bromwich, Birmingham",
     "postcode": "B36 9PB",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arden+Hall+Playing+Fields+Castle+Bromwich+B36+9PB",
-    "parking": null
+    "parking": null,
+    "toilets": null,
+    "accessibility": null,
+    "notes": null,
+    "what3words": null
   },
   "contacts": {
     "chairman": {

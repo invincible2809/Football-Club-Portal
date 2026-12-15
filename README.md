@@ -9,7 +9,10 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (curr
 
 | Page | What it does |
 |---|---|
-| Home | Hero, next match with countdown, upcoming fixtures, teams, news, join/volunteer calls to action |
+| Home | Hero, next match with both club badges and countdown, upcoming fixtures, teams, news, parent FAQs, join/volunteer calls to action, sponsors |
+| Getting there | Home ground with map links, pitches used and parking/toilets/accessibility notes; every away ground with map links |
+| Committee | Who does what, with phone/email per role; team managers (no phone numbers) |
+| Documents & policies | FA codes of conduct and safeguarding guidance, plus the club's own policy PDFs uploaded in /admin/ |
 | Teams / team pages | One page per team with fixtures, played games, calendar subscription and Full-Time link |
 | Fixtures | Every team's fixtures, filterable by team and upcoming/played |
 | Tables | Explains development football (no tables) and links to Full-Time |
@@ -54,6 +57,7 @@ The **Import fixtures from FA Full-Time** GitHub Action runs it every morning an
 
 - It never deletes fixtures (Full-Time only shows recent results), and keeps existing data if Full-Time can't be reached.
 - Fixtures edited by hand can be marked `"locked": true` so the import won't overwrite them.
+- Opponents' club badges come from the same Full-Time page (`homeLogo`/`awayLogo`) and load from The FA's image server; if one is missing the club's initials show instead.
 - Full-Time status codes: `X - X` played (no score – development football), `P - P` postponed, `A - A` abandoned, `C - C` cancelled. Anything else is shown as "Check status" and logged as a warning.
 - Adding a team: add it to `content/teams.json` with its Full-Time team ID (and division-season ID) – fixtures appear after the next import.
 
@@ -141,6 +145,9 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Any teams outside U8, with their Full-Time IDs
 - [x] High-res club badge (received Dec 2026)
 - [ ] Training times and managers for each team
+- [ ] Club policies as PDFs (safeguarding, anti-bullying, equality, photography & social media, constitution) for *Documents & policies*
+- [ ] Ground details: parking, toilets, accessibility, what3words (*Getting there*)
+- [ ] Role emails (e.g. welfare@) once the domain is set up
 - [ ] Club's own domain (optional) – castlebromwichlionsfc.co.uk planned
 
 Sample news articles are marked `sample: true` and say "[Sample article – replace or delete]".

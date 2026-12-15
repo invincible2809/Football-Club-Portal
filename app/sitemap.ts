@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = club.siteUrl;
-  const pages = ['', 'teams', 'fixtures', 'tables', 'news', 'gallery', 'join', 'volunteer', 'safeguarding', 'sponsors', 'about', 'contact', 'privacy'];
+  const pages = ['', 'teams', 'fixtures', 'tables', 'news', 'gallery', 'join', 'volunteer', 'safeguarding', 'sponsors', 'about', 'contact', 'privacy', 'committee', 'club-documents', 'getting-there'];
   return [
     ...pages.map((p) => ({ url: `${base}/${p ? `${p}/` : ''}` })),
     ...teams.map((t) => ({ url: `${base}/teams/${t.slug}/` })),

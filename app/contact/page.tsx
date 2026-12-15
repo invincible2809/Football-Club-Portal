@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { club } from '@/lib/data';
 import { PageHeader, Section, Card } from '@/components/ui';
@@ -26,6 +27,9 @@ export default function ContactPage() {
         <aside className="space-y-4">
           <Card>
             <h2 className="font-display text-xl uppercase">Committee</h2>
+            <Link className="text-sm text-lion-blue underline dark:text-blue-300" href="/committee/">
+              Who to contact about what →
+            </Link>
             <ul className="mt-2 space-y-2 text-sm">
               {[
                 ['Chairman', chairman],
@@ -58,9 +62,9 @@ export default function ContactPage() {
               <br />
               {club.ground.postcode}
             </p>
-            <a className="mt-2 inline-block text-sm underline" href={club.ground.mapUrl} target="_blank" rel="noopener noreferrer">
-              Get directions
-            </a>
+            <Link className="mt-2 inline-block text-sm underline" href="/getting-there/">
+              Directions, pitches & parking
+            </Link>
           </Card>
           <Card>
             <h2 className="mb-3 font-display text-xl uppercase">Follow us</h2>

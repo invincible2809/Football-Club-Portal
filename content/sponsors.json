@@ -1,6 +1,12 @@
 {
-  "_note": "SAMPLE DATA – replace with real sponsors. Set sample to false on real entries.",
   "sponsors": [
-    { "name": "Your Business Here", "tier": "Kit sponsor", "url": null, "logo": null, "sample": true }
+    {
+      "name": "Page Air Conditioning & Refrigeration",
+      "tier": "Club sponsor",
+      "url": "https://pageairconditioning.co.uk/",
+      "logo": "/images/sponsors/page-air-conditioning.png",
+      "blurb": "Domestic and commercial air conditioning and refrigeration – installation, maintenance and repairs. Based in North Solihull, covering the Midlands.",
+      "sample": false
+    }
   ]
 }
