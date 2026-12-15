@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, emptyLog, fixtureReminder, newsMessage, newsToShare, venueName, weekendDates } from './lib/facebook.mjs';
 
-const venues = [{ match: 'CASTLE BROMWICH PLAYING FIELDS', name: 'Arden Hall Playing Fields (home)', postcode: 'B36 9EY', isHome: true }];
+const venues = [{ match: 'CASTLE BROMWICH PLAYING FIELDS', name: 'Arden Hall Playing Fields (home)', postcode: 'B36 9PB', isHome: true }];
 const teams = [{ slug: 'u8-cubs', ageGroup: 'U8', nickname: 'Cubs' }];
 const site = 'https://example.org/';
 
