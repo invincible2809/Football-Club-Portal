@@ -42,7 +42,7 @@ export default function Home() {
               {club.accreditation.label}
             </p>
           </div>
-          <Crest size={260} className="mx-auto hidden ring-8 md:block" />
+          <Crest size={300} className="mx-auto hidden md:block" />
         </div>
       </section>
 

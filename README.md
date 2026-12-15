@@ -45,7 +45,7 @@ Everything editable is in `content/`. Committee members edit it through `/admin/
 | `content/venues.json` | Maps Full-Time venue names to tidy names and postcodes |
 | `content/news/*.md` | News articles (Markdown with a short header) |
 | `content/sponsors.json`, `content/gallery.json` | Sponsors and photo albums |
-| `public/images/crest.png` | Club crest – **placeholder cropped from Facebook; replace with the high-res file** |
+| `public/images/crest.png` | Club badge (shield, transparent background). Icons and the share image are made from it |
 
 ## Fixtures from FA Full-Time
 
@@ -139,7 +139,7 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Facebook page URL (`facebook.com/<page>`) for the news-page feed
 - [ ] Accreditation date and other timeline milestones
 - [ ] Any teams outside U8, with their Full-Time IDs
-- [ ] High-res club crest file
+- [x] High-res club badge (received Dec 2026)
 - [ ] Training times and managers for each team
 - [ ] Club's own domain (optional) – castlebromwichlionsfc.co.uk planned
 
