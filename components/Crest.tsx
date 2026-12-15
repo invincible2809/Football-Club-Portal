@@ -5,7 +5,7 @@ export default function Crest({ size = 48, className = '' }: { size?: number; cl
     <img
       src="/images/crest.png"
       alt="Castle Bromwich Lions FC badge"
-      width={Math.round((size * 403) / 600)}
+      width={Math.round((size * 555) / 600)}
       height={size}
       className={`drop-shadow ${className}`}
     />

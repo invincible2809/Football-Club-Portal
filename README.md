@@ -143,7 +143,7 @@ These are not yet known. They're `null` in `content/club.json`, hidden on the si
 - [ ] Facebook page URL (`facebook.com/<page>`) for the news-page feed
 - [ ] Accreditation date and other timeline milestones
 - [ ] Any teams outside U8, with their Full-Time IDs
-- [x] High-res club badge (received Dec 2026)
+- [x] Official club badge (received Dec 2026)
 - [ ] Training times and managers for each team
 - [ ] Club policies as PDFs (safeguarding, anti-bullying, equality, photography & social media, constitution) for *Documents & policies*
 - [ ] Ground details: parking, toilets, accessibility, what3words (*Getting there*)
