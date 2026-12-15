@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, club } from '@/lib/data';
+import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, club, teamSponsors, teamAlbums, upcomingEvents } from '@/lib/data';
 import { FixtureList } from '@/components/Fixture';
 import { PageHeader, Section, Card, ButtonLink, Notice } from '@/components/ui';
+import SponsorLogo from '@/components/SponsorLogo';
+import Album from '@/components/Album';
+import EventCard from '@/components/EventCard';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,6 +24,9 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   const ft = fulltimeTeamUrl(team);
   const upcoming = upcomingFixtures(team.slug);
   const past = pastFixtures(team.slug);
+  const sponsorsOfTeam = teamSponsors(team.slug);
+  const albums = teamAlbums(team.slug);
+  const teamEvents = upcomingEvents().filter((e) => e.team === team.slug);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SportsTeam',
@@ -41,6 +47,29 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
             <h2 className="mb-3 font-display text-2xl font-bold uppercase">Fixtures</h2>
             <FixtureList items={upcoming} showTeam={false} empty="No upcoming fixtures right now." />
           </section>
+          {teamEvents.length > 0 && (
+            <section>
+              <h2 className="mb-3 font-display text-2xl font-bold uppercase">Team events</h2>
+              <ul className="space-y-3">
+                {teamEvents.map((e) => (
+                  <li key={e.title + e.date}>
+                    <EventCard event={e} compact />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {albums.length > 0 && (
+            <section>
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+                <h2 className="font-display text-2xl font-bold uppercase">Photos</h2>
+                <Link className="text-sm font-semibold text-lion-blue underline dark:text-blue-300" href={`/gallery/#${team.slug}`}>
+                  All {team.nickname} photos ({albums.reduce((n, a) => n + a.photos.length, 0)})
+                </Link>
+              </div>
+              <Album album={albums[0]} limit={8} headingLevel="h3" />
+            </section>
+          )}
           <section>
             <h2 className="mb-3 font-display text-2xl font-bold uppercase">Played</h2>
             <FixtureList items={past} showTeam={false} empty="No games played yet this season." />
@@ -53,6 +82,34 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           )}
         </div>
         <aside className="space-y-4">
+          {sponsorsOfTeam.length > 0 ? (
+            <Card className="border-lion-gold">
+              <h2 className="font-display text-sm uppercase tracking-widest text-lion-red">Proudly sponsored by</h2>
+              <ul className="mt-3 space-y-4">
+                {sponsorsOfTeam.map((sp) => (
+                  <li key={sp.name}>
+                    <SponsorLogo sponsor={sp} height={64} />
+                    <p className="mt-2 text-xs font-semibold uppercase text-gray-600 dark:text-gray-400">{sp.tier}</p>
+                    {!sp.logo ? null : sp.url ? (
+                      <a href={sp.url} className="font-semibold underline" target="_blank" rel="noopener sponsored">
+                        {sp.name}
+                      </a>
+                    ) : (
+                      <p className="font-semibold">{sp.name}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ) : (
+            <Card className="border-dashed border-lion-gold">
+              <h2 className="font-display text-xl uppercase">Sponsor the {team.nickname}</h2>
+              <p className="mt-2 text-sm">Put your business on the {team.nickname}&apos; shirts and on this page for the season.</p>
+              <Link className="mt-2 inline-block text-sm font-semibold text-lion-blue underline dark:text-blue-300" href="/sponsors/#packages">
+                See sponsorship packages
+              </Link>
+            </Card>
+          )}
           <Card>
             <h2 className="font-display text-xl uppercase">Team info</h2>
             <dl className="mt-3 space-y-2 text-sm">

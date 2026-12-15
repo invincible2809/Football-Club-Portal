@@ -70,3 +70,19 @@ export function Check({ name, children, required }: { name: string; children: Re
     </label>
   );
 }
+
+export function Select({ label, name, options, hint }: { label: string; name: string; options: string[]; hint?: string }) {
+  return (
+    <label className="block text-sm font-semibold">
+      {label}
+      <select name={name} className="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-900">
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      {hint && <span className="mt-1 block font-normal text-gray-600 dark:text-gray-400">{hint}</span>}
+    </label>
+  );
+}

@@ -43,6 +43,14 @@ collections:
           - { label: Founded, name: founded, widget: string }
           - { label: Founded year, name: foundedYear, widget: number }
           - { label: Tagline, name: tagline, widget: string }
+          - label: Home page banner photos
+            name: heroPhotos
+            widget: list
+            required: false
+            hint: "Wide action shots (landscape, at least 1600px wide). Only use photos where every child pictured has photo consent – backs to camera or no clear faces work best. Leave empty to show the club badge."
+            fields:
+              - { label: Photo, name: src, widget: image }
+              - { label: Description (no names), name: alt, widget: string }
           - { label: Description, name: description, widget: text }
           - { label: Website address, name: siteUrl, widget: string }
           - label: Accreditation
@@ -190,7 +198,44 @@ collections:
               - { label: Website, name: url, widget: string, required: false }
               - { label: Logo, name: logo, widget: image, required: false }
               - { label: Short description, name: blurb, widget: text, required: false }
+              - { label: Team (sponsors a single team – leave empty for a club sponsor), name: team, widget: relation, collection: settings, file: teams, search_fields: ["teams.*.nickname"], value_field: "teams.*.slug", display_fields: ["teams.*.ageGroup", "teams.*.nickname"], required: false }
               - { label: Sample (hidden), name: sample, widget: boolean, default: false }
+
+      - name: sponsorship
+        label: Sponsorship packages
+        file: content/sponsorship.json
+        fields:
+          - { label: Introduction, name: intro, widget: text }
+          - label: Packages
+            name: packages
+            widget: list
+            summary: "{{fields.name}} – {{fields.price}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Price (e.g. £250) – leave empty to show 'Ask us', name: price, widget: string, required: false }
+              - { label: Period (e.g. per season), name: period, widget: string, required: false }
+              - { label: What the sponsor gets, name: benefits, widget: list, field: { label: Benefit, name: benefit, widget: string } }
+
+      - name: events
+        label: Events
+        file: content/events.json
+        fields:
+          - label: Events
+            name: events
+            widget: list
+            summary: "{{fields.date}} – {{fields.title}}"
+            hint: "Presentation day, tournaments, fundraisers, socials. Past events move to 'Earlier this season' automatically."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Date, name: date, widget: datetime, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD", time_format: false }
+              - { label: End date (multi-day events), name: endDate, widget: datetime, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD", time_format: false, required: false }
+              - { label: Start time (HH:MM) – leave empty for all day, name: time, widget: string, required: false, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Use 24-hour time, e.g. 10:30"] }
+              - { label: End time (HH:MM), name: endTime, widget: string, required: false, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Use 24-hour time, e.g. 13:00"] }
+              - { label: Where, name: location, widget: string, required: false }
+              - { label: Details, name: description, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+              - { label: Team (leave empty for the whole club), name: team, widget: relation, collection: settings, file: teams, search_fields: ["teams.*.nickname"], value_field: "teams.*.slug", display_fields: ["teams.*.ageGroup", "teams.*.nickname"], required: false }
+              - { label: Booking / more info link, name: link, widget: string, required: false }
+              - { label: Image (e.g. poster), name: image, widget: image, required: false }
 
       - name: faq
         label: FAQs
@@ -255,7 +300,8 @@ collections:
             hint: "Only upload photos where every child pictured has photo consent recorded. Never name children."
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Date, name: date, widget: string }
+              - { label: Date, name: date, widget: datetime, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD", time_format: false }
+              - { label: Team (leave empty for the whole club), name: team, widget: relation, collection: settings, file: teams, search_fields: ["teams.*.nickname"], value_field: "teams.*.slug", display_fields: ["teams.*.ageGroup", "teams.*.nickname"], required: false }
               - label: Photos
                 name: photos
                 widget: list

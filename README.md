@@ -14,11 +14,14 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (curr
 | Academy | Castle Lions Football Academy (development section, ages 5–11): who, when, where, cost, booking by phone/WhatsApp, Instagram, poster. Edit in admin → Club settings → Football academy |
 | Committee | Who does what, with phone/email per role; team managers (no phone numbers) |
 | Documents & policies | FA codes of conduct and safeguarding guidance, plus the club's own policy PDFs uploaded in /admin/ |
-| Teams / team pages | One page per team with fixtures, played games, calendar subscription and Full-Time link |
+| Teams / team pages | One page per team with fixtures, team events, latest photos, played games, team sponsor (or a 'Sponsor the team' box), calendar subscription and Full-Time link |
 | Fixtures | Every team's fixtures, filterable by team and upcoming/played |
 | Tables | Explains development football (no tables) and links to Full-Time |
 | News | Articles from `content/news/`, plus an opt-in Facebook feed |
-| Gallery | Photo albums (consented photos only) |
+| Gallery | Photo albums grouped by team (consented photos only) |
+| Events | Presentation day, tournaments, fundraisers, socials (`content/events.json`); next three on the home page; `/calendars/events.ics` feed |
+| Sponsors | Club and team sponsors, sponsorship packages with prices (`content/sponsorship.json`), teams still looking for a sponsor |
+| Home page photos | `heroPhotos` in `content/club.json` – cross-fading banner photos with a pause button; the badge banner shows until photos are added |
 | Join, Volunteer, Sponsors, Contact | Forms (hidden until a form endpoint is set; contact details shown instead) |
 | Safeguarding, About, Privacy | Welfare contact, codes of conduct, club timeline, committee, ground map, privacy notice |
 | `/calendars/<team>.ics` | Calendar feeds parents can subscribe to on their phones |

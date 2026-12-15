@@ -41,6 +41,7 @@ export default function Footer() {
               ['/academy/', 'Football academy (ages 5–11)'],
               ['/join/#faq', 'FAQs'],
               ['/getting-there/', 'Getting there'],
+              ['/events/', 'Events'],
               ['/committee/', 'Committee & contacts'],
               ['/club-documents/', 'Documents & policies'],
               ['/volunteer/', 'Volunteer & coach'],

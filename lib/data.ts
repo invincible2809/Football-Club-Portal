@@ -4,6 +4,8 @@ import fixturesData from '@/content/fixtures.json';
 import venuesData from '@/content/venues.json';
 import sponsorsData from '@/content/sponsors.json';
 import galleryData from '@/content/gallery.json';
+import eventsData from '@/content/events.json';
+import sponsorshipData from '@/content/sponsorship.json';
 
 export type Club = typeof club;
 export type Person = { name: string; phone?: string | null; email?: string | null } | null;
@@ -50,7 +52,33 @@ export const teams = teamsData.teams as Team[];
 export const fixtures = (fixturesData.fixtures as Fixture[]).slice().sort((a, b) => fixtureKey(a).localeCompare(fixtureKey(b)));
 export type Sponsor = { name: string; tier: string; url: string | null; logo: string | null; blurb?: string | null; team?: string | null; sample: boolean };
 export const sponsors = sponsorsData.sponsors as Sponsor[];
-export const gallery = galleryData.albums as { title: string; date: string; photos: { src: string; alt: string }[] }[];
+export type Photo = { src: string; alt: string };
+export type Album = { title: string; date: string; team?: string | null; photos: Photo[] };
+/** Albums newest first. `team` is a team slug; empty means a club-wide album. */
+export const gallery = (galleryData.albums as Album[]).slice().sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+export const teamAlbums = (slug: string) => gallery.filter((a) => a.team === slug);
+
+/** Home page banner photos (consented action shots). Empty = the plain badge banner. */
+export const heroPhotos = ((club as { heroPhotos?: Photo[] }).heroPhotos ?? []).filter((p) => p?.src);
+
+export type ClubEvent = {
+  title: string;
+  date: string; // YYYY-MM-DD
+  endDate?: string | null;
+  time?: string | null; // HH:MM
+  endTime?: string | null;
+  location?: string | null;
+  description?: string | null;
+  team?: string | null;
+  link?: string | null;
+  image?: string | null;
+};
+export const events = (eventsData.events as ClubEvent[]).slice().sort((a, b) => `${a.date}${a.time ?? ''}`.localeCompare(`${b.date}${b.time ?? ''}`));
+export const eventId = (e: ClubEvent) => `${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+export type SponsorshipPackage = { name: string; price: string | null; period?: string | null; benefits: string[] };
+export const sponsorship = sponsorshipData as { intro: string; packages: SponsorshipPackage[] };
+export const teamSponsors = (slug: string) => sponsors.filter((s) => !s.sample && s.team === slug);
 
 const venues = venuesData.venues as { match: string; name: string; postcode: string | null; isHome: boolean }[];
 
@@ -69,6 +97,9 @@ export const ageGroups = Array.from(new Set(teams.map((t) => t.ageGroup))).map((
 export function todayUK(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(now);
 }
+
+export const upcomingEvents = () => events.filter((e) => (e.endDate ?? e.date) >= todayUK());
+export const pastEvents = () => events.filter((e) => (e.endDate ?? e.date) < todayUK()).reverse();
 
 export function upcomingFixtures(teamSlug?: string) {
   const today = todayUK();

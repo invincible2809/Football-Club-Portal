@@ -1,4 +1,4 @@
-import { club, type Fixture, resolveVenue, getTeam } from './data';
+import { club, type Fixture, type ClubEvent, eventId, resolveVenue, getTeam } from './data';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const esc = (s: string) => s.replace(/[\;,]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
@@ -15,7 +15,7 @@ function event(f: Fixture) {
   return [
     'BEGIN:VEVENT',
     `UID:${f.id}@castlebromwichlions`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    stamp(),
     `DTSTART;TZID=Europe/London:${start}`,
     `DTEND;TZID=Europe/London:${end}`,
     `SUMMARY:${esc(`${team?.nickname ?? ''} ${f.isHome ? 'v' : '@'} ${f.isHome ? f.away : f.home}`.trim())}`,
@@ -26,7 +26,34 @@ function event(f: Fixture) {
   ].filter(Boolean);
 }
 
-export function buildCalendar(name: string, list: Fixture[]) {
+const stamp = () => `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+const day = (iso: string) => iso.replace(/-/g, '');
+
+function clubEvent(e: ClubEvent) {
+  const lines = ['BEGIN:VEVENT', `UID:event-${eventId(e)}@castlebromwichlions`, stamp()];
+  if (e.time) {
+    const start = `${day(e.date)}T${e.time.replace(':', '')}00`;
+    const endTime = e.endTime ?? `${String(Math.min(23, Number(e.time.slice(0, 2)) + 2)).padStart(2, '0')}${e.time.slice(3, 5)}`;
+    lines.push(`DTSTART;TZID=Europe/London:${start}`, `DTEND;TZID=Europe/London:${day(e.endDate ?? e.date)}T${endTime.replace(':', '')}00`);
+  } else {
+    // All-day: DTEND is the day after the last day.
+    const [y, m, d] = (e.endDate ?? e.date).split('-').map(Number);
+    const next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+    lines.push(`DTSTART;VALUE=DATE:${day(e.date)}`, `DTEND;VALUE=DATE:${day(next)}`);
+  }
+  lines.push(`SUMMARY:${esc(e.title)}`);
+  if (e.location) lines.push(`LOCATION:${esc(e.location)}`);
+  const desc = [e.description?.replace(/[*_`#>]/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)'), e.link].filter(Boolean).join('\n');
+  if (desc) lines.push(`DESCRIPTION:${esc(desc)}`);
+  lines.push('END:VEVENT');
+  return lines;
+}
+
+export function buildEventsCalendar(list: ClubEvent[]) {
+  return wrap(`${club.name} – club events`, list.flatMap(clubEvent));
+}
+
+function wrap(name: string, body: string[]) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -34,7 +61,11 @@ export function buildCalendar(name: string, list: Fixture[]) {
     'CALSCALE:GREGORIAN',
     `X-WR-CALNAME:${esc(name)}`,
     'X-WR-TIMEZONE:Europe/London',
-    ...list.flatMap(event),
+    ...body,
     'END:VCALENDAR',
   ].join('\r\n');
+}
+
+export function buildCalendar(name: string, list: Fixture[]) {
+  return wrap(name, list.flatMap(event));
 }

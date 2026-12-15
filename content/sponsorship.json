@@ -1,0 +1,45 @@
+{
+  "intro": "Sponsoring the Lions puts your business in front of hundreds of local families every week – on shirts, on matchday and online – and keeps football affordable for every child in Castle Bromwich.",
+  "packages": [
+    {
+      "name": "Team kit sponsor",
+      "price": null,
+      "period": "per season",
+      "benefits": [
+        "Your logo on one team's match shirts for the season",
+        "“Sponsored by” with your logo and link on that team's web page",
+        "Your logo on the Sponsors page and the home page",
+        "A thank-you post on the club's Facebook page"
+      ]
+    },
+    {
+      "name": "Training wear sponsor",
+      "price": null,
+      "period": "per season",
+      "benefits": [
+        "Your logo on a team's training tops or coats",
+        "Your logo and link on the Sponsors page",
+        "A thank-you post on the club's Facebook page"
+      ]
+    },
+    {
+      "name": "Matchday & equipment sponsor",
+      "price": null,
+      "period": "one-off",
+      "benefits": [
+        "Help buy goals, balls, bibs and first-aid kits",
+        "Your logo and link on the Sponsors page",
+        "A thank-you post on the club's Facebook page"
+      ]
+    },
+    {
+      "name": "Website partner",
+      "price": null,
+      "period": "per season",
+      "benefits": [
+        "Your logo and link on the home page and Sponsors page",
+        "A short description of your business"
+      ]
+    }
+  ]
+}

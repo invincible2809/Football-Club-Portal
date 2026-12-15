@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, ageGroups, upcomingFixtures, pastFixtures, getTeam, opponent, opponentLogo, resolveVenue, formatDate, sponsors } from '@/lib/data';
+import { club, ageGroups, upcomingFixtures, pastFixtures, getTeam, opponent, opponentLogo, resolveVenue, formatDate, sponsors, heroPhotos, upcomingEvents } from '@/lib/data';
 import { getPosts } from '@/lib/news';
 import Crest from '@/components/Crest';
 import TeamBadge from '@/components/TeamBadge';
@@ -8,6 +8,8 @@ import Countdown from '@/components/Countdown';
 import { FixtureList } from '@/components/Fixture';
 import { ButtonLink, Card, MoreLink, Section } from '@/components/ui';
 import SponsorLogo from '@/components/SponsorLogo';
+import HeroSlides from '@/components/HeroSlides';
+import EventCard from '@/components/EventCard';
 
 export default function Home() {
   const upcoming = upcomingFixtures();
@@ -16,14 +18,22 @@ export default function Home() {
   const nextVenue = next ? resolveVenue(next) : null;
   const posts = getPosts().slice(0, 3);
   const recent = pastFixtures().slice(0, 4);
+  const events = upcomingEvents().slice(0, 3);
+  const hasPhotos = heroPhotos.length > 0;
 
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-lion-blueDark text-white">
-        <div className="absolute inset-0 bg-gradient-to-b from-lion-blue to-lion-blueDark md:bg-[linear-gradient(115deg,#163A7A_0%,#1F4FA3_55%,#D7262B_55%,#A81B20_100%)]" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-2 bg-lion-red md:hidden" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-16 md:grid-cols-[1fr_auto]">
+        {hasPhotos ? (
+          <HeroSlides photos={heroPhotos} />
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-b from-lion-blue to-lion-blueDark md:bg-[linear-gradient(115deg,#163A7A_0%,#1F4FA3_55%,#D7262B_55%,#A81B20_100%)]" aria-hidden />
+            <div className="absolute inset-x-0 bottom-0 h-2 bg-lion-red md:hidden" aria-hidden />
+          </>
+        )}
+        <div className={`relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:py-16 md:grid-cols-[1fr_auto] ${hasPhotos ? 'md:min-h-[520px]' : ''}`}>
           <div>
             <p className="font-display text-lg uppercase tracking-[0.2em] text-lion-gold">Est. {club.foundedYear} · {club.league.shortName}</p>
             <h1 className="mt-2 font-display text-5xl font-bold uppercase leading-none sm:text-7xl">
@@ -45,7 +55,7 @@ export default function Home() {
               {club.accreditation.label}
             </p>
           </div>
-          <Crest size={300} className="mx-auto hidden md:block" />
+          {!hasPhotos && <Crest size={300} className="mx-auto hidden md:block" />}
         </div>
       </section>
 
@@ -139,6 +149,18 @@ export default function Home() {
           </p>
         </Section>
       </div>
+
+      {events.length > 0 && (
+        <Section title="Club events" action={<MoreLink href="/events/">All events</MoreLink>}>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {events.map((e) => (
+              <li key={e.title + e.date}>
+                <EventCard event={e} compact />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section title="Questions from parents" action={<MoreLink href="/join/#faq">Joining info</MoreLink>}>
         <Faq limit={5} />

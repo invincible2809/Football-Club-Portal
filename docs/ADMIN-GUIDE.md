@@ -37,6 +37,20 @@ The three starter articles are samples – edit or delete them.
 
 Use **Club settings → Gallery**. Only upload photos where **every child pictured has photo consent** recorded on their registration. Describe the photo without naming anyone (e.g. "U8 Cubs celebrating after the game").
 
+Pick the **Team** on an album and it also shows on that team's page (newest album first). Leave it empty for club-wide albums.
+
+**Home page banner photos:** Club settings → Club details → *Home page banner photos*. Use 2–5 wide (landscape) action shots, at least 1600px wide. Backs to camera or no clear faces work best. Until you add any, the home page shows the club badge.
+
+## Events
+
+**Club settings → Events**: add presentation day, tournaments, fundraisers and socials with a date, optional times, place and details. Pick a team for team-only events (they also show on that team's page). The next three show on the home page, and parents can subscribe to all events in their phone calendar from the Events page. Past events move to "Earlier this season" by themselves.
+
+## Sponsors
+
+**Club settings → Sponsors**: add each sponsor with its logo. Pick a **Team** for a team (kit) sponsor – they then appear on that team's page as "Proudly sponsored by". Leave Team empty for a club sponsor.
+
+**Club settings → Sponsorship packages**: set the price of each package (e.g. "£250") and what the sponsor gets. Leave the price empty to show "Ask us".
+
 ## Updating club details
 
 **Club settings → Club details** holds contacts, fees, social links and the club timeline. Leave a field empty if it isn't known yet – the website simply hides it.
