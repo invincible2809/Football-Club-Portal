@@ -20,7 +20,10 @@ export default function VolunteerPage() {
       <PageHeader title="Volunteer with us" intro="Grassroots football runs on volunteers. No experience needed: just enthusiasm and a few hours a week." />
       <Section title="Roles we need">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {roles.map(([title, text]) => (
+          {roles
+            // Hide a committee role once someone holds it.
+            .filter(([title]) => !(title === 'Club Welfare Officer' && club.contacts.welfareOfficer))
+            .map(([title, text]) => (
             <li key={title}>
               <Card className="h-full">
                 <h3 className="font-display text-xl uppercase text-lion-blueDark dark:text-white">{title}</h3>
