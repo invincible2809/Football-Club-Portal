@@ -16,7 +16,7 @@ const checks = [
   [club.social.facebookPagePluginUrl, 'Facebook page URL for the news feed'],
   [club.accreditation.date, 'Accreditation date (timeline)'],
   [club.ground.parking, 'Ground: parking info (Getting there page)'],
-  [club.ground.toilets, 'Ground: toilets & changing (Getting there page)'],
+  [club.ground.toilets, 'Ground: toilets (Getting there page)'],
   [club.ground.what3words, 'Ground: what3words for the pitches (Getting there page)'],
 ];
 const missing = checks.filter(([v]) => v == null || v === '');

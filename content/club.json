@@ -15,14 +15,46 @@
   "ground": {
     "name": "Arden Hall Playing Fields",
     "alsoKnownAs": "Castle Bromwich Playing Fields",
-    "area": "Castle Bromwich, Birmingham",
-    "postcode": "B36 9PB",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arden+Hall+Playing+Fields+Castle+Bromwich+B36+9PB",
-    "parking": null,
-    "toilets": null,
+    "area": "Water Orton Road, Castle Bromwich, Birmingham",
+    "postcode": "B36 9EY",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arden+Hall+Playing+Fields+Water+Orton+Road+Castle+Bromwich+B36+9EY",
+    "mapImage": "/images/ground-map.jpg",
+    "parking": "Car park on site. Turn in at the entrance on Water Orton Road next to Arden Hall and follow the drive up to the car park. Cars and their contents are left at the owner's risk.",
+    "toilets": "Toilets are in the pavilion building, next to the car park.",
+    "firstAid": "An AED (defibrillator) and a bleed kit are at the car park, on the side of the pavilion.",
     "accessibility": null,
-    "notes": null,
-    "what3words": null
+    "notes": "Spectators please stay behind the respect barrier. Show respect to players, managers, coaches, referees, park keepers, other spectators and members of the public, and please put any rubbish in the bins.",
+    "what3words": null,
+    "pitches": [
+      {
+        "name": "Pitch 1A",
+        "format": "5v5"
+      },
+      {
+        "name": "Pitch 1B",
+        "format": "5v5"
+      },
+      {
+        "name": "Pitch 2",
+        "format": "9v9"
+      },
+      {
+        "name": "Pitch 3",
+        "format": "5v5"
+      },
+      {
+        "name": "Pitch 4",
+        "format": "7v7"
+      },
+      {
+        "name": "Pitch 5",
+        "format": "11v11"
+      },
+      {
+        "name": "Pitch 6",
+        "format": "3v3 (three small pitches)"
+      }
+    ]
   },
   "contacts": {
     "chairman": {

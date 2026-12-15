@@ -62,10 +62,18 @@ collections:
               - { label: Postcode, name: postcode, widget: string }
               - { label: Map link, name: mapUrl, widget: string }
               - { label: Parking info, name: parking, widget: text, required: false }
-              - { label: Toilets & changing, name: toilets, widget: text, required: false }
+              - { label: Toilets, name: toilets, widget: text, required: false }
+              - { label: AED & bleed kit, name: firstAid, widget: text, required: false }
               - { label: Accessibility, name: accessibility, widget: text, required: false }
               - { label: Good to know (e.g. which entrance to use), name: notes, widget: text, required: false }
               - { label: what3words (e.g. ///word.word.word), name: what3words, widget: string, required: false }
+              - { label: Ground map image, name: mapImage, widget: image, required: false }
+              - label: Pitches
+                name: pitches
+                widget: list
+                required: false
+                summary: "{{fields.name}} – {{fields.format}}"
+                fields: [{ label: Pitch name (as on Full-Time), name: name, widget: string }, { label: Format (e.g. 5v5), name: format, widget: string }]
           - label: Contacts
             name: contacts
             widget: object

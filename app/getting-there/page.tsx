@@ -7,8 +7,17 @@ export const metadata: Metadata = {
   description: `Directions, pitches and parking for ${club.ground.name}, ${club.ground.postcode}, home of ${club.name}, plus our away grounds.`,
 };
 
-type GroundExtras = 'parking' | 'toilets' | 'accessibility' | 'notes' | 'what3words';
-type Ground = Omit<typeof club.ground, GroundExtras> & { parking: string | null; toilets: string | null; accessibility: string | null; notes: string | null; what3words: string | null };
+type GroundExtras = 'parking' | 'toilets' | 'firstAid' | 'accessibility' | 'notes' | 'what3words' | 'mapImage' | 'pitches';
+type Ground = Omit<typeof club.ground, GroundExtras> & {
+  parking: string | null;
+  toilets: string | null;
+  firstAid: string | null;
+  accessibility: string | null;
+  notes: string | null;
+  what3words: string | null;
+  mapImage: string | null;
+  pitches: { name: string; format: string }[] | null;
+};
 const ground = club.ground as unknown as Ground;
 const maps = (q: string) => ({
   google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`,
@@ -18,11 +27,16 @@ const maps = (q: string) => ({
 export default function GettingTherePage() {
   const homeQuery = `${ground.name} ${ground.postcode}`;
   const homeMaps = { google: ground.mapUrl, apple: maps(homeQuery).apple };
-  const pitches = Array.from(new Set(fixtures.map(resolveVenue).filter((v) => v?.isHome && v.pitch).map((v) => v!.pitch!))).sort();
+  // Pitches our teams are drawn on (from the fixture list), e.g. "Pitch 1A".
+  const usedPitches = new Set(fixtures.map(resolveVenue).filter((v) => v?.isHome && v.pitch).map((v) => v!.pitch!.toLowerCase()));
+  const pitches = ground.pitches?.length
+    ? ground.pitches.map((p) => ({ ...p, ours: usedPitches.has(p.name.toLowerCase()) }))
+    : Array.from(usedPitches).sort().map((name) => ({ name: name.replace(/^pitch/, 'Pitch'), format: '', ours: true }));
   const nextHome = upcomingFixtures().find((f) => f.isHome && f.status === 'upcoming');
   const details: [string, string | null][] = [
     ['Parking', ground.parking],
-    ['Toilets & changing', ground.toilets],
+    ['Toilets', ground.toilets],
+    ['AED & bleed kit', ground.firstAid],
     ['Accessibility', ground.accessibility],
     ['Good to know', ground.notes],
   ];
@@ -76,12 +90,13 @@ export default function GettingTherePage() {
           <div className="space-y-4">
             {pitches.length > 0 && (
               <Card>
-                <h3 className="font-display text-xl uppercase">Pitches used</h3>
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">Your fixture shows which pitch to head for.</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
+                <h3 className="font-display text-xl uppercase">Pitch guide</h3>
+                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">Your fixture shows which pitch to head for. Pitches highlighted in gold are the ones our teams play on.</p>
+                <ul className="mt-3 divide-y divide-gray-200 text-sm dark:divide-gray-700">
                   {pitches.map((p) => (
-                    <li key={p} className="rounded-full bg-lion-gold px-3 py-1 font-display font-bold uppercase text-lion-ink">
-                      {p}
+                    <li key={p.name} className="flex items-center justify-between gap-3 py-2">
+                      <span className={p.ours ? 'rounded-full bg-lion-gold px-3 py-0.5 font-display font-bold uppercase text-lion-ink' : 'font-semibold'}>{p.name}</span>
+                      {p.format && <span className="text-gray-600 dark:text-gray-400">{p.format}</span>}
                     </li>
                   ))}
                 </ul>
@@ -99,6 +114,21 @@ export default function GettingTherePage() {
             )}
           </div>
         </div>
+        {ground.mapImage && (
+          <figure className="mt-8">
+            <a href={ground.mapImage} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border border-gray-200 shadow-sm dark:border-gray-700">
+              <img
+                src={ground.mapImage}
+                alt={`Map of ${ground.name}: the entrance is on Water Orton Road next to Arden Hall, the drive leads to the car park, the pavilion with toilets and the AED is beside the car park, and the pitches are numbered 1A to 6 across the fields.`}
+                width={1106}
+                height={1422}
+                loading="lazy"
+                className="mx-auto h-auto w-full max-w-3xl"
+              />
+            </a>
+            <figcaption className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">Ground map – tap to open full size.</figcaption>
+          </figure>
+        )}
       </Section>
       {away.length > 0 && (
         <Section title="Away grounds">
