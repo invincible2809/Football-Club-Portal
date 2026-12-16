@@ -3,7 +3,7 @@
 The official website for **Castle Bromwich Lions FC** (youth), an England Football Accredited (1 Star) club playing in the
 Central Warwickshire Youth Football League (CWYFL). Founded June 2024. Home ground: Arden Hall Playing Fields, B36 9PB.
 
-Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (currently also live at https://castlebromwichlionsfc.vercel.app until the move is finished). Every page is pre-built as static HTML into `out/`; the only server code is the GitHub login for the admin area, in `functions/api/` (Cloudflare Pages Functions). The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
+Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (live at https://castlebromwichlionsfc.pages.dev; the old Vercel copy is being retired). Every page is pre-built as static HTML into `out/`; the only server code is the GitHub login for the admin area, in `functions/api/` (Cloudflare Pages Functions). The brief it was built from is in [`PORTAL_PROMPT.md`](PORTAL_PROMPT.md).
 
 ## What's on the site
 
