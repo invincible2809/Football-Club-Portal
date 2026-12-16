@@ -4,7 +4,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 type Props = { name: string; endpoint: string | null; fallback: ReactNode; children: ReactNode; submitLabel?: string };
 
 /**
- * Posts form data to `formEndpoint` from content/club.json (e.g. Formspree or Basin).
+ * Posts form data to `formEndpoint` from content/club.json (`/api/submit` for our own function, or e.g. Formspree).
  * While no endpoint is configured the form is not shown; visitors see `fallback` contact details instead,
  * so no personal data is collected anywhere it can't be stored safely.
  */
@@ -35,6 +35,7 @@ export default function Form({ name, endpoint, fallback, children, submitLabel =
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {children}
+      <input name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
       {state === 'error' && (
         <p role="alert" className="text-lion-red">
           Sorry, something went wrong. Please try again or contact us on Facebook.
