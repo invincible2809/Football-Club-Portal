@@ -90,7 +90,7 @@
     "name": null,
     "note": null
   },
-  "formEndpoint": null,
+  "formEndpoint": "/api/submit",
   "league": {
     "name": "Central Warwickshire Youth Football League",
     "shortName": "CWYFL",
