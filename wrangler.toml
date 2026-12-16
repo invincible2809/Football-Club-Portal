@@ -2,3 +2,7 @@
 name = "castlebromwichlionsfc"
 pages_build_output_dir = "out"
 compatibility_date = "2026-11-01"
+
+# Inbox that receives website form submissions (not a credential). RESEND_API_KEY is a dashboard Secret, never committed.
+[vars]
+FORM_TO_EMAIL = "castlebromwichlionsfc@gmail.com"
