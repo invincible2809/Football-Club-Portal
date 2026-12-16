@@ -82,8 +82,10 @@ has a hard credit cap that daily rebuilds would use up.)
    `*.pages.dev` address once the project exists, and again when the club's own domain is added (*Custom domains* tab).
 3. **Daily redeploy:** *Settings → Builds → Deploy hooks* → create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*,
    save it as `DEPLOY_HOOK_URL`. The daily import then rebuilds even when fixtures didn't change, so "upcoming" and "played" move over.
-4. **Forms:** create a free form endpoint (e.g. Formspree) and paste its URL into *Club settings → Form endpoint*. Until then forms are
-   hidden and visitors see phone/Facebook contact details instead.
+4. **Forms:** `functions/api/submit.js` emails each submission via [Resend](https://resend.com). Create a Resend API key, then in *Settings →
+   Variables and Secrets* add `RESEND_API_KEY` and `FORM_TO_EMAIL` (the club inbox, as *Secret*); optionally `FORM_FROM_EMAIL` once the club's
+   domain is verified in Resend (until then Resend only delivers to the account owner's email). Retry the deployment, then set
+   *Club settings → Form endpoint* to `/api/submit`. Until then forms are hidden and visitors see phone/Facebook contact details instead.
 5. **GitHub default branch:** set it to `main` (GitHub → *Settings → General*), otherwise the daily import workflow won't run.
 
 Test locally exactly as Cloudflare serves it: `npm run build && npx wrangler pages dev out`.
