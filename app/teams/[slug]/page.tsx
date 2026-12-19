@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, club, teamSponsors, teamAlbums, upcomingEvents } from '@/lib/data';
+import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, fulltimeDivisionUrl, teamLeague, teamLabel, club, teamSponsors, teamAlbums, upcomingEvents } from '@/lib/data';
 import { FixtureList } from '@/components/Fixture';
 import { PageHeader, Section, Card, ButtonLink, Notice } from '@/components/ui';
 import SponsorLogo from '@/components/SponsorLogo';
@@ -15,13 +15,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = getTeam((await params).slug);
-  return t ? { title: `${t.ageGroup} ${t.nickname}`, description: `Fixtures, training and team info for ${t.name}.` } : {};
+  return t ? { title: teamLabel(t), description: `Fixtures, ${t.showScores ? 'results, ' : ''}training and team info for ${t.name} (${teamLeague(t).shortName}${t.division ? ` ${t.division}` : ''}).` } : {};
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ slug: string }> }) {
   const team = getTeam((await params).slug);
   if (!team) notFound();
   const ft = fulltimeTeamUrl(team);
+  const league = teamLeague(team);
+  const label = teamLabel(team);
   const upcoming = upcomingFixtures(team.slug);
   const past = pastFixtures(team.slug);
   const sponsorsOfTeam = teamSponsors(team.slug);
@@ -40,7 +42,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <PageHeader kicker={`${team.ageGroup} · ${club.league.shortName}`} title={team.nickname} intro={team.name} />
+      <PageHeader kicker={[team.ageGroup, league.shortName, team.division, team.matchFormat].filter(Boolean).join(' · ')} title={team.nickname} intro={team.name} />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
           <section>
@@ -64,20 +66,29 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
               <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                 <h2 className="font-display text-2xl font-bold uppercase">Photos</h2>
                 <Link className="text-sm font-semibold text-lion-blue underline dark:text-blue-300" href={`/gallery/#${team.slug}`}>
-                  All {team.nickname} photos ({albums.reduce((n, a) => n + a.photos.length, 0)})
+                  All {label} photos ({albums.reduce((n, a) => n + a.photos.length, 0)})
                 </Link>
               </div>
               <Album album={albums[0]} limit={8} headingLevel="h3" />
             </section>
           )}
           <section>
-            <h2 className="mb-3 font-display text-2xl font-bold uppercase">Played</h2>
+            <h2 className="mb-3 font-display text-2xl font-bold uppercase">{team.showScores ? 'Results' : 'Played'}</h2>
             <FixtureList items={past} showTeam={false} empty="No games played yet this season." />
           </section>
           {team.format === 'development' && (
             <Notice>
               {team.ageGroup} football is development football: no scores or league tables are published. The focus is on learning, fun and
               everyone getting game time.
+            </Notice>
+          )}
+          {team.format === 'competitive' && (fulltimeDivisionUrl(team) ?? ft) && (
+            <Notice>
+              The {label} play competitive football in {league.shortName} {team.division ?? ''}.{' '}
+              <a className="font-semibold underline" href={(fulltimeDivisionUrl(team) ?? ft)!} target="_blank" rel="noopener noreferrer">
+                See the league table on FA Full-Time
+              </a>
+              .
             </Notice>
           )}
         </div>
@@ -103,8 +114,8 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
             </Card>
           ) : (
             <Card className="border-dashed border-lion-gold">
-              <h2 className="font-display text-xl uppercase">Sponsor the {team.nickname}</h2>
-              <p className="mt-2 text-sm">Put your business on the {team.nickname}&apos; shirts and on this page for the season.</p>
+              <h2 className="font-display text-xl uppercase">Sponsor the {label}</h2>
+              <p className="mt-2 text-sm">Put your business on the {label} shirts and on this page for the season.</p>
               <Link className="mt-2 inline-block text-sm font-semibold text-lion-blue underline dark:text-blue-300" href="/sponsors/#packages">
                 See sponsorship packages
               </Link>
@@ -113,6 +124,16 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           <Card>
             <h2 className="font-display text-xl uppercase">Team info</h2>
             <dl className="mt-3 space-y-2 text-sm">
+              <div>
+                <dt className="font-semibold">Matches</dt>
+                <dd>
+                  {[team.matchDay, team.matchFormat].filter(Boolean).join(', ') || 'Weekends'} in the{' '}
+                  <a className="underline" href={league.url} target="_blank" rel="noopener noreferrer">
+                    {league.name}
+                  </a>
+                  {team.division ? ` (${team.division})` : ''}
+                </dd>
+              </div>
               <div>
                 <dt className="font-semibold">Training</dt>
                 <dd>{team.training ?? 'Details shared with registered families – ask the club.'}</dd>
@@ -133,7 +154,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           </Card>
           <Card>
             <h2 className="font-display text-xl uppercase">Never miss a game</h2>
-            <p className="mt-2 text-sm">Subscribe to the {team.nickname} calendar on your phone. It updates automatically.</p>
+            <p className="mt-2 text-sm">Subscribe to the {label} calendar on your phone. It updates automatically.</p>
             <div className="mt-3 flex flex-col gap-2">
               <ButtonLink href={`/calendars/${team.slug}.ics`} variant="blue">
                 Add to calendar

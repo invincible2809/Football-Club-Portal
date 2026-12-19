@@ -153,6 +153,10 @@ collections:
               - { label: Full-Time division-season ID, name: fulltimeDivisionSeasonId, widget: string, required: false }
               - { label: Format, name: format, widget: select, options: [development, competitive] }
               - { label: Show scores, name: showScores, widget: boolean, default: false }
+              - { label: Match format (e.g. 5v5), name: matchFormat, widget: string, required: false }
+              - { label: Division (competitive teams, e.g. Division 2), name: division, widget: string, required: false }
+              - { label: League (leave empty for the CWYFL), name: league, widget: select, options: ["MJPL"], required: false }
+              - { label: Match day, name: matchDay, widget: select, options: ["Saturday", "Sunday"], required: false }
               - { label: Training times, name: training, widget: string, required: false }
               - { label: Manager (first name + surname is fine for adults), name: manager, widget: string, required: false }
 

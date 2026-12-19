@@ -12,5 +12,5 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const id = (await params).file.replace(/\.ics$/, '');
   const f = fixtures.find((x) => x.id === id)!;
   const team = getTeam(f.teamSlug);
-  return new Response(buildCalendar(`CB Lions ${team?.nickname ?? ''}`, [f]), { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } });
+  return new Response(buildCalendar(`CB Lions ${team ? `${team.ageGroup} ${team.nickname}` : ''}`, [f]), { headers: { 'Content-Type': 'text/calendar; charset=utf-8' } });
 }

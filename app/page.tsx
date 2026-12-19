@@ -145,7 +145,7 @@ export default function Home() {
         <Section title="Recently played" action={<MoreLink href="/fixtures/">Results</MoreLink>} className="w-full">
           <FixtureList items={recent} />
           <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-            Our U8 teams play development football, so scores aren&apos;t recorded – it&apos;s all about learning and enjoying the game.
+            Our development teams don&apos;t record scores – it&apos;s all about learning and enjoying the game. Results are shown for our competitive teams.
           </p>
         </Section>
       </div>

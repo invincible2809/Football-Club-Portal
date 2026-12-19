@@ -16,15 +16,18 @@ export function parseDate(ddmmyy) {
  * Turn Full-Time's score cell into a status.
  *   "VS"     -> upcoming
  *   "X - X"  -> played, no score recorded (development football)
- *   "3 - 1"  -> played with score
+ *   "3 - 1"  -> played with score (a trailing half-time score, "3 - 1 (HT 2-0)", is ignored)
+ *   "H - W" / "A - W" -> played, walkover to the home / away team
  *   "P - P"  -> postponed, "A - A" -> abandoned, "C - C" / "V - V" -> cancelled/void
  *   anything else -> unknown (flag to an admin)
  */
 export function parseScore(text) {
   const t = clean(text).toUpperCase();
   if (t === 'VS' || t === '') return { status: 'upcoming', homeScore: null, awayScore: null };
-  const num = /^(\d+)\s*-\s*(\d+)$/.exec(t);
+  const num = /^(\d+)\s*-\s*(\d+)(?:\s*\(HT[^)]*\))?$/.exec(t);
   if (num) return { status: 'played', homeScore: Number(num[1]), awayScore: Number(num[2]) };
+  const wo = { 'H - W': 'home', 'A - W': 'away' }[t.replace(/\s*-\s*/, ' - ')];
+  if (wo) return { status: 'played', homeScore: null, awayScore: null, walkover: wo };
   const codes = { 'X - X': 'played', 'P - P': 'postponed', 'A - A': 'abandoned', 'C - C': 'cancelled', 'V - V': 'cancelled' };
   const norm = t.replace(/\s*-\s*/, ' - ');
   if (codes[norm]) return { status: codes[norm], homeScore: null, awayScore: null };
@@ -57,6 +60,8 @@ export function parseTeamPage(html, team) {
     const home = clean($(tr).find('td.home-team').text());
     const away = clean($(tr).find('td.road-team').text());
     if (!date || !home || !away) return;
+    // Leagues hold dates with "21 Day Notice" placeholder rows until a real fixture is arranged.
+    if (/^21 day notice/i.test(home) || /^21 day notice/i.test(away)) return;
     const score = parseScore($(tr).find('td.score').text());
     const venueRaw = cleanVenue($(tds[tds.length - 1]).text());
     const isHome = home.toLowerCase() === team.name.toLowerCase();

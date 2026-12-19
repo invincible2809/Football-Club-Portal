@@ -19,6 +19,10 @@ export type Team = {
   fulltimeDivisionSeasonId: string | null;
   format: 'development' | 'competitive';
   showScores: boolean;
+  matchFormat?: string | null; // e.g. 5v5
+  division?: string | null; // competitive teams, e.g. Division 2
+  league?: string | null; // key in club.otherLeagues; empty = the club's main league
+  matchDay?: string | null; // Saturday / Sunday
   training: string | null;
   manager: string | null;
 };
@@ -38,6 +42,7 @@ export type Fixture = {
   homeScore: number | null;
   awayScore: number | null;
   venueRaw: string | null;
+  walkover?: 'home' | 'away'; // walkover awarded to that side
   homeLogo?: string | null; // club badge URLs from FA Full-Time
   awayLogo?: string | null;
   source: string;
@@ -158,6 +163,21 @@ export const statusLabel: Record<FixtureStatus, string> = {
   cancelled: 'Cancelled',
   unknown: 'Check status',
 };
+
+export type League = { name: string; shortName: string; url: string };
+/** The league a team plays in (most teams play in the club's main league). */
+export function teamLeague(t: Team): League {
+  const other = (club as { otherLeagues?: Record<string, League> }).otherLeagues ?? {};
+  return (t.league && other[t.league]) || (club.league as League);
+}
+/** Every league the club's teams play in, main league first. */
+export const leagues = Array.from(new Map(teams.map((t) => teamLeague(t)).map((l) => [l.shortName, l])).values());
+export const teamLabel = (t: Team) => `${t.ageGroup} ${t.nickname}`;
+
+/** Full-Time division page (fixtures and league table) when the division is known. */
+export function fulltimeDivisionUrl(t: Team) {
+  return t.fulltimeDivisionSeasonId ? `https://fulltime.thefa.com/index.html?divisionseason=${t.fulltimeDivisionSeasonId}` : null;
+}
 
 export function fulltimeTeamUrl(t: Team) {
   if (!t.fulltimeTeamId) return null;
