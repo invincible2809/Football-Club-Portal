@@ -25,13 +25,23 @@ test('parses fixtures and results from a Full-Time team page', () => {
   assert.equal(scored.awayScore, 1);
 });
 
+test('skips "21 Day Notice" placeholder rows', () => {
+  const placeholder = html.replaceAll('Hampton U8 Reds AOB', '21 Day Notice (No 1)');
+  const f = parseTeamPage(placeholder, team);
+  assert.equal(f.length, 2);
+  assert.ok(!f.some((x) => /21 Day Notice/.test(x.home + x.away)));
+});
+
 test('maps Full-Time status codes', () => {
   assert.equal(parseScore('VS').status, 'upcoming');
   assert.equal(parseScore(' X - X ').status, 'played');
   assert.equal(parseScore('P - P').status, 'postponed');
   assert.equal(parseScore('A - A').status, 'abandoned');
   assert.equal(parseScore('C - C').status, 'cancelled');
-  assert.equal(parseScore('H - W').status, 'unknown');
+  assert.equal(parseScore('H - X').status, 'unknown');
+  assert.deepEqual([parseScore('A - W').status, parseScore('A - W').walkover], ['played', 'away'], 'walkover');
+  const ht = parseScore('5 - 1 (HT 5-1)');
+  assert.deepEqual([ht.status, ht.homeScore, ht.awayScore], ['played', 5, 1], 'half-time score is ignored');
 });
 
 test('parses dates and venues', () => {

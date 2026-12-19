@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { schoolYear, ageGroupFor, yearLabel, seasonLabel } from '@/lib/age.mjs';
 
-type T = { slug: string; ageGroup: string; nickname: string };
+type T = { slug: string; ageGroup: string; nickname: string; matchDay?: string | null; league: string };
 type Props = { teams: T[]; academy: { name: string; from: number; to: number; when: string; cost: string | null } };
 
 /** Date of birth → school year, age group and the club's options for that child. Nothing is stored or sent. */
@@ -56,7 +56,7 @@ export default function TeamFinder({ teams, academy }: Props) {
                 <strong className="text-lion-gold">
                   {t.ageGroup} {t.nickname}
                 </strong>{' '}
-                – Sunday matches.{' '}
+                – {t.matchDay ?? 'Weekend'} matches in the {t.league}.{' '}
                 <Link className="underline" href={`/teams/${t.slug}/`}>
                   Team page
                 </Link>

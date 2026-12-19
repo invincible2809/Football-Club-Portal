@@ -18,7 +18,7 @@ function event(f: Fixture) {
     stamp(),
     `DTSTART;TZID=Europe/London:${start}`,
     `DTEND;TZID=Europe/London:${end}`,
-    `SUMMARY:${esc(`${team?.nickname ?? ''} ${f.isHome ? 'v' : '@'} ${f.isHome ? f.away : f.home}`.trim())}`,
+    `SUMMARY:${esc(`${team ? `${team.ageGroup} ${team.nickname}` : ''} ${f.isHome ? 'v' : '@'} ${f.isHome ? f.away : f.home}`.trim())}`,
     venue ? `LOCATION:${esc([venue.name, venue.pitch, venue.postcode].filter(Boolean).join(', '))}` : '',
     `DESCRIPTION:${esc(`${f.home} v ${f.away}${f.sourceUrl ? `\n${f.sourceUrl}` : ''}`)}`,
     `STATUS:${status}`,

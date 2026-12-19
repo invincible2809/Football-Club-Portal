@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, safeguardingContact } from '@/lib/data';
+import { club, leagues, safeguardingContact } from '@/lib/data';
 import academy from '@/content/academy.json';
 import Crest from './Crest';
 import { SocialLinks } from './Social';
@@ -19,7 +19,7 @@ export default function Footer() {
             </p>
           </div>
           <p className="mt-4 text-sm">{club.accreditation.label}</p>
-          <p className="text-sm">Members of the {club.league.name}</p>
+          <p className="text-sm">Members of the {leagues.map((l) => l.name).join(' and the ')}</p>
         </div>
         <div>
           <h2 className="font-display text-lg uppercase text-white">Home ground</h2>

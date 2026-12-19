@@ -107,7 +107,7 @@ export default function GettingTherePage() {
                 <h3 className="font-display text-xl uppercase">Next home match</h3>
                 <p className="mt-1 text-sm">
                   {formatDate(nextHome.date, { weekday: 'long', day: 'numeric', month: 'long' })}
-                  {nextHome.time ? `, ${nextHome.time}` : ''} – {getTeam(nextHome.teamSlug)?.nickname} v {nextHome.away}
+                  {nextHome.time ? `, ${nextHome.time}` : ''} – {getTeam(nextHome.teamSlug)?.ageGroup} {getTeam(nextHome.teamSlug)?.nickname} v {nextHome.away}
                   {resolveVenue(nextHome)?.pitch ? ` (${resolveVenue(nextHome)!.pitch})` : ''}
                 </p>
               </Card>

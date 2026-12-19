@@ -110,9 +110,16 @@
     },
     {
       "date": "September 2026",
-      "title": "Four U8 teams in the CWYFL",
-      "text": "The Colts, Cubs, Lions and Spitfires kick off the 2026/27 season."
+      "title": "12 teams in the 2026/27 season",
+      "text": "From U7 to U16: nine development teams and three competitive teams (U12, U15 and U16), playing in the CWYFL and the Midland Junior Premier League."
     }
   ],
-  "heroPhotos": []
+  "heroPhotos": [],
+  "otherLeagues": {
+    "MJPL": {
+      "name": "Midland Junior Premier League",
+      "shortName": "MJPL",
+      "url": "https://fulltime.thefa.com/index.html?league=1182044"
+    }
+  }
 }

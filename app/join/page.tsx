@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { club, teams } from '@/lib/data';
+import { club, teams, ageGroups, leagues } from '@/lib/data';
 import { PageHeader, Section, Card } from '@/components/ui';
 import Faq, { FaqJsonLd } from '@/components/Faq';
 import Form, { Field, Check } from '@/components/Form';
@@ -91,7 +91,7 @@ export default function JoinPage() {
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               <li>A free trial session with your age group</li>
               <li>DBS-checked, FA-qualified coaches</li>
-              <li>Sunday morning development games in the {club.league.shortName}</li>
+              <li>Weekend matches from {ageGroups[0]?.age} to {ageGroups[ageGroups.length - 1]?.age} in the {leagues.map((l) => l.shortName).join(' and ')}</li>
               <li>Home games at {club.ground.name}</li>
             </ul>
           </Card>

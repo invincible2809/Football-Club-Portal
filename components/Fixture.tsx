@@ -17,7 +17,9 @@ export function StatusBadge({ status }: { status: Fixture['status'] }) {
 
 export function scoreText(f: Fixture) {
   const team = getTeam(f.teamSlug);
-  if (f.status !== 'played' || !team?.showScores || f.homeScore == null) return null;
+  if (f.status !== 'played' || !team?.showScores) return null;
+  if (f.walkover) return (f.walkover === 'home') === f.isHome ? 'W/O win' : 'W/O loss';
+  if (f.homeScore == null) return null;
   return `${f.homeScore} – ${f.awayScore}`;
 }
 
@@ -64,7 +66,7 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
       <div className="flex shrink-0 items-center gap-3">
         {score ? <span className="font-display text-2xl font-bold">{score}</span> : <StatusBadge status={f.status} />}
         {f.status === 'upcoming' && (
-          <a href={`/calendars/match/${f.id}.ics`} className="text-sm text-lion-blue underline dark:text-blue-300" aria-label={`Add ${team?.nickname} v ${opponent(f)} to calendar`}>
+          <a href={`/calendars/match/${f.id}.ics`} className="text-sm text-lion-blue underline dark:text-blue-300" aria-label={`Add ${team ? `${team.ageGroup} ${team.nickname}` : ''} v ${opponent(f)} to calendar`}>
             + Calendar
           </a>
         )}
