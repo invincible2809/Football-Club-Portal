@@ -9,7 +9,8 @@ export default function Countdown({ date, time }: { date: string; time: string |
     const id = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(id);
   }, []);
-  if (now == null) return null;
+  // Reserve the countdown's height before it mounts so the next-match bar doesn't jump.
+  if (now == null) return <div className="h-[4.5rem] w-52" aria-hidden />;
   // Kick-off is UK time; Nov–Mar is GMT, Apr–Oct BST. Work out the offset for that date.
   const local = new Date(`${date}T${time ?? '10:00'}:00Z`);
   const ukHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', hour12: false }).format(local));
@@ -21,7 +22,7 @@ export default function Countdown({ date, time }: { date: string; time: string |
   const h = Math.floor((diff % 86_400_000) / 3_600_000);
   const m = Math.floor((diff % 3_600_000) / 60_000);
   return (
-    <dl className="flex gap-3" aria-label="Time until kick-off">
+    <dl className="flex gap-3" role="timer" aria-label="Time until kick-off">
       {[
         ['days', d],
         ['hrs', h],
