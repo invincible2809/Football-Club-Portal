@@ -4,3 +4,7 @@
 
 /admin/*
   X-Robots-Tag: noindex
+
+# PRE-LAUNCH: keeps every page out of search results. Delete this block when the site goes live.
+/*
+  X-Robots-Tag: noindex, nofollow
