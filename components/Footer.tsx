@@ -17,9 +17,10 @@ export default function Footer() {
             <ul className="flex flex-wrap items-center gap-4">
               {sponsors
                 .filter((s) => !s.sample)
+                .sort((a, b) => Number(!!a.team) - Number(!!b.team))
                 .map((s) => (
                   <li key={s.name}>
-                    <SponsorLogo sponsor={s} height={44} />
+                    <SponsorLogo sponsor={s} height={s.team ? 36 : 56} />
                   </li>
                 ))}
             </ul>
