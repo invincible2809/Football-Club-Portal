@@ -3,6 +3,7 @@ import teamsData from '@/content/teams.json';
 import fixturesData from '@/content/fixtures.json';
 import venuesData from '@/content/venues.json';
 import sponsorsData from '@/content/sponsors.json';
+import { sponsorSlug } from '@/lib/sponsor-slug.mjs';
 import galleryData from '@/content/gallery.json';
 import eventsData from '@/content/events.json';
 import sponsorshipData from '@/content/sponsorship.json';
@@ -57,6 +58,8 @@ export const teams = teamsData.teams as Team[];
 export const fixtures = (fixturesData.fixtures as Fixture[]).slice().sort((a, b) => fixtureKey(a).localeCompare(fixtureKey(b)));
 export type Sponsor = { name: string; tier: string; url: string | null; logo: string | null; blurb?: string | null; team?: string | null; sample: boolean };
 export const sponsors = sponsorsData.sponsors as Sponsor[];
+/** Sponsor links go through /go/<slug> so clicks are counted (functions/go/[slug].js). */
+export const sponsorHref = (s: Sponsor) => `/go/${sponsorSlug(s.name)}`;
 export type Photo = { src: string; alt: string };
 export type Album = { title: string; date: string; team?: string | null; photos: Photo[] };
 /** Albums newest first. `team` is a team slug; empty means a club-wide album. */

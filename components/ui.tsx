@@ -14,9 +14,9 @@ export function PageHeader({ title, intro, kicker }: { title: string; intro?: Re
   );
 }
 
-export function Section({ title, children, action, className = '' }: { title?: string; children: ReactNode; action?: ReactNode; className?: string }) {
+export function Section({ title, children, action, className = '', id }: { title?: string; children: ReactNode; action?: ReactNode; className?: string; id?: string }) {
   return (
-    <section className={`mx-auto max-w-6xl px-4 py-8 ${className}`}>
+    <section id={id} className={`mx-auto max-w-6xl scroll-mt-24 px-4 py-8 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           {title && <h2 className="font-display text-3xl font-bold uppercase text-lion-blueDark dark:text-white">{title}</h2>}
@@ -32,10 +32,12 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   return <div className={`rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 ${className}`}>{children}</div>;
 }
 
-export function ButtonLink({ href, children, variant = 'red' }: { href: string; children: ReactNode; variant?: 'red' | 'blue' | 'outline' }) {
+export function ButtonLink({ href, children, variant = 'red' }: { href: string; children: ReactNode; variant?: 'red' | 'blue' | 'outline' | 'light' }) {
   const styles = {
     red: 'bg-lion-red text-white hover:bg-lion-redDark',
     blue: 'bg-lion-blue text-white hover:bg-lion-blueDark',
+    // Solid main button on a red or blue panel, where `red` would disappear.
+    light: 'bg-white text-lion-blueDark hover:bg-gray-100',
     outline: 'border-2 border-current hover:bg-white/10',
   }[variant];
   const external = href.startsWith('http');
@@ -60,7 +62,7 @@ export function MoreLink({ href, children }: { href: string; children: ReactNode
 }
 
 export function Notice({ children }: { children: ReactNode }) {
-  return <div className="rounded-lg border-l-4 border-lion-blue bg-blue-50 p-4 text-sm text-gray-800 dark:bg-blue-950 dark:text-gray-100">{children}</div>;
+  return <div className="rounded-lg border border-lion-blue/30 bg-blue-50 p-4 text-sm text-gray-800 dark:bg-blue-950 dark:text-blue-50">{children}</div>;
 }
 
 export function Prose({ children }: { children: ReactNode }) {

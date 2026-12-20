@@ -55,7 +55,7 @@ export default function TeamsPage() {
       </Section>
       <div id="teams" className="scroll-mt-24" />
       {ageGroups.map((g) => (
-        <Section key={g.age} title={g.age}>
+        <Section key={g.age} id={`age-${g.age.toLowerCase()}`} title={g.age}>
           <ul className="grid gap-4 sm:grid-cols-2">
             {g.teams.map((t) => {
               const next = upcomingFixtures(t.slug).find((f) => f.status === 'upcoming');
