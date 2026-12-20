@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { club, leagues, safeguardingContact } from '@/lib/data';
+import { club, leagues, safeguardingContact, sponsors } from '@/lib/data';
+import SponsorLogo from './SponsorLogo';
 import academy from '@/content/academy.json';
 import Crest from './Crest';
 import { SocialLinks } from './Social';
@@ -9,6 +10,25 @@ export default function Footer() {
   return (
     <footer className="mt-16 bg-lion-ink text-gray-200">
       <div className="h-1 bg-gradient-to-r from-lion-red via-lion-gold to-lion-blue" aria-hidden />
+      {sponsors.some((s) => !s.sample) && (
+        <div className="border-b border-white/10">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+            <h2 className="font-display text-lg uppercase text-white">Proudly supported by</h2>
+            <ul className="flex flex-wrap items-center gap-4">
+              {sponsors
+                .filter((s) => !s.sample)
+                .map((s) => (
+                  <li key={s.name}>
+                    <SponsorLogo sponsor={s} height={44} />
+                  </li>
+                ))}
+            </ul>
+            <Link className="text-sm text-lion-gold underline" href="/sponsors/">
+              Become a sponsor
+            </Link>
+          </div>
+        </div>
+      )}
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">

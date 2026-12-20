@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, ageGroups, teams, teamLeague, upcomingFixtures, pastFixtures, getTeam, opponent, opponentLogo, resolveVenue, formatDate, sponsors, heroPhotos, upcomingEvents } from '@/lib/data';
+import { club, ageGroups, teams, teamLeague, upcomingFixtures, pastFixtures, getTeam, opponent, opponentLogo, resolveVenue, formatDate, heroPhotos, upcomingEvents } from '@/lib/data';
 import academy from '@/content/academy.json';
 import { getPosts } from '@/lib/news';
 import Crest from '@/components/Crest';
@@ -9,7 +9,7 @@ import Faq, { FaqJsonLd } from '@/components/Faq';
 import Countdown from '@/components/Countdown';
 import { FixtureList } from '@/components/Fixture';
 import { ButtonLink, Card, MoreLink, Section } from '@/components/ui';
-import SponsorLogo from '@/components/SponsorLogo';
+import SponsorsBand from '@/components/SponsorsBand';
 import HeroSlides from '@/components/HeroSlides';
 import EventCard from '@/components/EventCard';
 
@@ -153,6 +153,8 @@ export default function Home() {
         <FixtureList items={upcoming.slice(0, 4)} empty="No fixtures scheduled right now – check back soon." />
       </Section>
 
+      <SponsorsBand />
+
       <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2">
         <Section title="Latest news" action={<MoreLink href="/news/">All news</MoreLink>} className="w-full">
           <ul className="space-y-3">
@@ -196,19 +198,6 @@ export default function Home() {
         <FaqJsonLd />
       </Section>
 
-      {sponsors.some((s) => !s.sample) && (
-        <Section title="Our sponsors">
-          <ul className="flex flex-wrap items-center gap-6">
-            {sponsors
-              .filter((s) => !s.sample)
-              .map((s) => (
-                <li key={s.name}>
-                  <SponsorLogo sponsor={s} />
-                </li>
-              ))}
-          </ul>
-        </Section>
-      )}
     </>
   );
 }
