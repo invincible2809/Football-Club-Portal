@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import type { Sponsor } from '@/lib/data';
+import { sponsorHref, type Sponsor } from '@/lib/data';
 
 /** Sponsor logo on a white tile (logos are usually made for white backgrounds), linked to their website. */
 export default function SponsorLogo({ sponsor: s, height = 64 }: { sponsor: Sponsor; height?: number }) {
@@ -10,7 +10,7 @@ export default function SponsorLogo({ sponsor: s, height = 64 }: { sponsor: Spon
   );
   const cls = 'inline-flex items-center rounded-xl bg-white p-3 shadow-sm ring-1 ring-gray-200 transition hover:shadow-md';
   return s.url ? (
-    <a href={s.url} target="_blank" rel="noopener sponsored" className={cls} title={`${s.name} – visit their website`}>
+    <a href={sponsorHref(s)} target="_blank" rel="noopener sponsored" className={cls} title={`${s.name} – visit their website`}>
       {inner}
     </a>
   ) : (

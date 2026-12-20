@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, fulltimeDivisionUrl, teamLeague, teamLabel, club, teamSponsors, teamAlbums, upcomingEvents } from '@/lib/data';
+import { teams, getTeam, upcomingFixtures, pastFixtures, fulltimeTeamUrl, fulltimeDivisionUrl, teamLeague, teamLabel, club, teamSponsors, sponsorHref, teamAlbums, upcomingEvents } from '@/lib/data';
 import { FixtureList } from '@/components/Fixture';
 import { PageHeader, Section, Card, ButtonLink, Notice } from '@/components/ui';
 import SponsorLogo from '@/components/SponsorLogo';
@@ -102,7 +102,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                     <SponsorLogo sponsor={sp} height={64} />
                     <p className="mt-2 text-xs font-semibold uppercase text-gray-600 dark:text-gray-400">{sp.tier}</p>
                     {!sp.logo ? null : sp.url ? (
-                      <a href={sp.url} className="font-semibold underline" target="_blank" rel="noopener sponsored">
+                      <a href={sponsorHref(sp)} className="font-semibold underline" target="_blank" rel="noopener sponsored">
                         {sp.name}
                       </a>
                     ) : (

@@ -1,14 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { sponsors, getTeam, type Sponsor } from '@/lib/data';
+import { sponsors, sponsorHref, getTeam, type Sponsor } from '@/lib/data';
 import { MoreLink, Section } from '@/components/ui';
 
 const card = 'group block h-full rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-700 dark:bg-gray-900';
 
 function Wrap({ s, className, children }: { s: Sponsor; className: string; children: ReactNode }) {
   return s.url ? (
-    <a href={s.url} target="_blank" rel="noopener sponsored" className={className}>
+    <a href={sponsorHref(s)} target="_blank" rel="noopener sponsored" className={className}>
       {children}
     </a>
   ) : (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { club, sponsors, sponsorship, teams, getTeam, type Sponsor } from '@/lib/data';
+import { club, sponsors, sponsorHref, sponsorship, teams, getTeam, type Sponsor } from '@/lib/data';
 import { PageHeader, Section, Card } from '@/components/ui';
 import Form, { Field, Select } from '@/components/Form';
 import ContactFallback from '@/components/ContactFallback';
@@ -28,7 +28,7 @@ function SponsorCard({ s }: { s: Sponsor }) {
         )}
       </p>
       {!s.logo ? null : s.url ? (
-        <a href={s.url} className="text-lg font-semibold underline" target="_blank" rel="noopener sponsored">
+        <a href={sponsorHref(s)} className="text-lg font-semibold underline" target="_blank" rel="noopener sponsored">
           {s.name}
         </a>
       ) : (

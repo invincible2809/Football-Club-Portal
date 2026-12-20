@@ -6,3 +6,8 @@ compatibility_date = "2026-11-01"
 # Inbox that receives website form submissions (not a credential). RESEND_API_KEY is a dashboard Secret, never committed.
 [vars]
 FORM_TO_EMAIL = "castlebromwichlionsfc@gmail.com"
+
+# Counts clicks on sponsor links (see functions/go/[slug].js). Read with: npx wrangler kv key list --binding SPONSOR_CLICKS --remote
+[[kv_namespaces]]
+binding = "SPONSOR_CLICKS"
+id = "9a989e9c0db6409ba4930b7c49e36d1d"
