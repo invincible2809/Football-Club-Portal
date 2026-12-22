@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Crest from './Crest';
+import shop from '@/content/shop.json';
 
 const nav = [
   { href: '/teams/', label: 'Teams' },
@@ -10,6 +11,7 @@ const nav = [
   { href: '/fixtures/', label: 'Fixtures' },
   { href: '/news/', label: 'News' },
   { href: '/gallery/', label: 'Gallery' },
+  ...(shop.enabled ? [{ href: '/shop/', label: 'Shop' }] : []),
   { href: '/about/', label: 'About' },
   { href: '/safeguarding/', label: 'Safeguarding' },
   { href: '/contact/', label: 'Contact' },

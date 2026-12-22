@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
   const form = String(data.get('form') || 'website').slice(0, 40);
   const lines = [];
   for (const [key, value] of data.entries()) {
-    if (key === '_gotcha' || key === 'form' || typeof value !== 'string') continue;
+    if (key === '_gotcha' || key === 'form' || typeof value !== 'string' || !value.trim()) continue;
     lines.push(`${key}: ${value.slice(0, MAX_FIELD)}`);
   }
   if (!lines.length) return json({ error: 'Empty form.' }, 400);

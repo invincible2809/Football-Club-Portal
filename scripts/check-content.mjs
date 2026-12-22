@@ -12,6 +12,7 @@ const { documents } = await read('documents.json');
 const { events } = await read('events.json');
 const { albums } = await read('gallery.json');
 const { honours } = await read('honours.json');
+const shop = await read('shop.json');
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8').catch(() => '');
 const newsDir = new URL('../content/news/', import.meta.url);
 const { readdir } = await import('node:fs/promises');
@@ -35,7 +36,6 @@ const groups = {
   'Committee: money': [
     [empty(club.fees), 'Fees and subs'],
     [empty(club.paymentUrl), 'Payment method or link'],
-    [packages.some((p) => empty(p.price)), `Sponsorship package prices (${packages.filter((p) => empty(p.price)).length} of ${packages.length} have none)`],
   ],
   'Team managers': [
     [missingOn('manager') > 0, `Manager for ${missingOn('manager')} of ${n} teams`],
@@ -58,6 +58,8 @@ const groups = {
     [samples.length > 0, `News: ${samples.length} sample article${samples.length === 1 ? '' : 's'} to replace or delete`],
   ],
   'Launch (developer)': [
+    [!shop.enabled, 'Club shop is built but hidden: add the products and prices, then switch it on in Club settings → Club shop'],
+    [shop.enabled && shop.products.some((p) => p.sample || empty(p.price)), 'Club shop: sample products or missing prices'],
     [empty(club.formEndpoint), 'Form endpoint: online forms are hidden until it is set', true],
     [/X-Robots-Tag:\s*noindex,\s*nofollow/.test(headers), 'Still hidden from search engines: delete the PRE-LAUNCH block in public/_headers when the club is ready'],
     [/\.pages\.dev/.test(club.siteUrl ?? ''), "Still on the .pages.dev address: connect the club's own domain (and update siteUrl, public/cms-config.yml)"],

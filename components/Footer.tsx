@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { club, leagues, safeguardingContact, sponsors } from '@/lib/data';
+import { club, leagues, safeguardingContact, shop, sponsors } from '@/lib/data';
 import SponsorLogo from './SponsorLogo';
 import academy from '@/content/academy.json';
 import Crest from './Crest';
@@ -67,6 +67,7 @@ export default function Footer() {
               ['/committee/', 'Committee & contacts'],
               ['/club-documents/', 'Documents & policies'],
               ['/volunteer/', 'Volunteer & coach'],
+              ...(shop.enabled ? [['/shop/', 'Club shop']] : []),
               ['/sponsors/', 'Sponsors'],
               ['/honours/', 'Honours'],
               ['/tables/', 'League tables'],

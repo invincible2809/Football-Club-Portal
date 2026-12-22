@@ -281,6 +281,26 @@ collections:
               - { label: Details, name: detail, widget: text, required: false }
               - { label: Photo (trophy or team – consent needed), name: image, widget: image, required: false }
 
+      - name: shop
+        label: Club shop
+        file: content/shop.json
+        fields:
+          - { label: Show the shop on the website (it stays hidden until this is on), name: enabled, widget: boolean, default: false }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: Note above the order form, name: orderNote, widget: text }
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.name}} {{fields.price}}"
+            hint: "Add every item with a price and the sizes you offer. Delete the sample items first."
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Price (e.g. £25), name: price, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { label: Photo (no children's faces without consent), name: image, widget: image, required: false }
+              - { label: Sizes, name: sizes, widget: list, default: ["Youth 5-6", "Youth 7-8", "Youth 9-10", "Youth 11-12", "Youth 13", "Adult S", "Adult M", "Adult L", "Adult XL"] }
+              - { label: Sample item (turns off when you edit and untick), name: sample, widget: boolean, default: false, required: false }
+
       - name: academy
         label: Football academy
         file: content/academy.json

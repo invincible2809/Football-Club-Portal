@@ -1,0 +1,39 @@
+{
+  "enabled": false,
+  "intro": "Order club kit and merchandise. Send us your order and a club volunteer will confirm the total and how to pay and collect.",
+  "orderNote": "Please allow time for kit to be ordered in. We will confirm sizes and dates with you before you pay.",
+  "products": [
+    {
+      "name": "Match shirt",
+      "price": null,
+      "description": "Home shirt with the club crest.",
+      "image": null,
+      "sizes": ["Youth 5-6", "Youth 7-8", "Youth 9-10", "Youth 11-12", "Youth 13", "Adult S", "Adult M", "Adult L", "Adult XL"],
+      "sample": true
+    },
+    {
+      "name": "Training top",
+      "price": null,
+      "description": "Lightweight top for training.",
+      "image": null,
+      "sizes": ["Youth 5-6", "Youth 7-8", "Youth 9-10", "Youth 11-12", "Youth 13", "Adult S", "Adult M", "Adult L", "Adult XL"],
+      "sample": true
+    },
+    {
+      "name": "Shorts",
+      "price": null,
+      "description": "Match and training shorts.",
+      "image": null,
+      "sizes": ["Youth 5-6", "Youth 7-8", "Youth 9-10", "Youth 11-12", "Youth 13", "Adult S", "Adult M", "Adult L", "Adult XL"],
+      "sample": true
+    },
+    {
+      "name": "Socks",
+      "price": null,
+      "description": "Match socks in the club colours.",
+      "image": null,
+      "sizes": ["Youth", "Adult"],
+      "sample": true
+    }
+  ]
+}

@@ -73,6 +73,12 @@ export default function SponsorsPage() {
       <div id="packages" className="scroll-mt-24">
         <Section title="Sponsorship packages">
           <p className="mb-6 max-w-3xl text-gray-700 dark:text-gray-300">{sponsorship.intro}</p>
+          {sponsorship.packages.some((p) => !p.price) && club.contacts.secretary?.phone && (
+            <p className="mb-6 max-w-3xl font-semibold">
+              For prices, please contact our Club Secretary, {club.contacts.secretary.name}, on{' '}
+              <a className="text-lion-blue underline dark:text-blue-300" href={`tel:${club.contacts.secretary.phone.replace(/\s/g, '')}`}>{club.contacts.secretary.phone}</a>.
+            </p>
+          )}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sponsorship.packages.map((p) => (
               <li key={p.name}>

@@ -7,6 +7,7 @@ import { sponsorSlug } from '@/lib/sponsor-slug.mjs';
 import galleryData from '@/content/gallery.json';
 import eventsData from '@/content/events.json';
 import sponsorshipData from '@/content/sponsorship.json';
+import shopData from '@/content/shop.json';
 
 export type Club = typeof club;
 export type Person = { name: string; phone?: string | null; email?: string | null } | null;
@@ -194,3 +195,7 @@ export function safeguardingContact() {
   const w = club.contacts.welfareOfficer as Person;
   return w ? { role: 'Club Welfare Officer', person: w, fallback: false } : { role: 'Club Secretary', person: club.contacts.secretary as Person, fallback: true };
 }
+
+export type Product = { name: string; price: string | null; description: string | null; image: string | null; sizes: string[]; sample?: boolean };
+/** The club shop is built but hidden until `enabled` is true in content/shop.json (Club settings → Club shop in the admin area). */
+export const shop = shopData as { enabled: boolean; intro: string; orderNote: string; products: Product[] };

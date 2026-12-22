@@ -49,7 +49,11 @@ Pick the **Team** on an album and it also shows on that team's page (newest albu
 
 **Club settings → Honours**: add a trophy, tournament win or award with the season (e.g. 2026/27), an optional team and an optional photo. Club milestones (founded, accreditation, new teams) are the **Timeline** in Club details – they show on the About and Honours pages.
 
-## Club shop and social media
+## Club shop (order requests)
+
+**Club settings → Club shop**. The shop is built but hidden. To open it: delete the sample products, add the real ones with a price and the sizes offered, then switch on *Show the shop on the website*. A Shop link then appears in the menu and footer. Visitors send an order request that is emailed to the club (the same way as the other forms). Nothing is paid on the site: a volunteer confirms the total and how to pay and collect. If the club sells through another supplier instead, use the shop link below and leave this switched off.
+
+## Club shop link and social media
 
 **Club settings → Club details → Club shop**: paste the link to the club's kit or merchandise shop. It then appears in the footer and on the Join page. Leave it empty to hide it.
 
