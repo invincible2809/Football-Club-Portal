@@ -3,6 +3,7 @@ import Link from 'next/link';
 import academyData from '@/content/academy.json';
 import { club } from '@/lib/data';
 import { PageHeader, Section, Card, ButtonLink } from '@/components/ui';
+import Crest from '@/components/Crest';
 
 type Academy = {
   name: string;
@@ -51,7 +52,7 @@ export default function AcademyPage() {
       <Section>
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
           <Card className="grid items-center gap-6 sm:grid-cols-[180px_1fr]">
-            <img src={academy.badge} alt={`${academy.name} badge`} width={161} height={240} className="mx-auto h-auto w-32 sm:w-full" />
+            <Crest size={170} className="mx-auto" />
             <div>
               <p className="font-display text-3xl font-bold uppercase text-lion-blueDark dark:text-white">{academy.slogan}</p>
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
