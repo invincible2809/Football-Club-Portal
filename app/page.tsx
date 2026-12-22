@@ -113,7 +113,7 @@ export default function Home() {
           href="/academy/"
           className="mt-6 flex items-center gap-4 rounded-xl border-2 border-lion-gold bg-lion-ink p-4 text-white shadow transition hover:-translate-y-0.5 sm:p-5"
         >
-          <Crest size={80} className="shrink-0" />
+          <img src="/images/academy-badge-2026.png" alt="" width={55} height={80} className="h-20 w-auto shrink-0" />
           <span>
             <span className="block font-display text-sm uppercase tracking-widest text-lion-gold">Ages 5–11 · Boys &amp; girls</span>
             <span className="block font-display text-2xl font-bold uppercase sm:text-3xl">Castle Lions Football Academy</span>
