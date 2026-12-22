@@ -1,4 +1,23 @@
 {
   "_note": "Only add photos where every child pictured has photo consent recorded. Set 'team' to show an album on that team's page too.",
-  "albums": []
+  "albums": [
+    {
+      "title": "Remembrance",
+      "date": "November 2026",
+      "team": null,
+      "photos": [
+        { "src": "/images/gallery/remembrance-older-team.jpg", "alt": "An older Lions team and three coaches in front of a goal, holding a poppy wreath" },
+        { "src": "/images/gallery/remembrance-young-team.jpg", "alt": "A younger Lions team and three coaches with a Lest We Forget banner and a poppy wreath" },
+        { "src": "/images/gallery/remembrance-memorial.jpg", "alt": "Two Lions players in club kit holding a poppy wreath at the war memorial" }
+      ]
+    },
+    {
+      "title": "Our young Lions",
+      "date": "2026/27 season",
+      "team": null,
+      "photos": [
+        { "src": "/images/gallery/young-lions-team.jpg", "alt": "A group of young Lions players in black kit, smiling and posing together on the training pitch" }
+      ]
+    }
+  ]
 }
