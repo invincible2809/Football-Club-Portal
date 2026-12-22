@@ -49,7 +49,6 @@ const groups = {
   'Social media and club history': [
     [empty(club.social.facebookPagePluginUrl), 'Facebook page address for the news feed'],
     [empty(club.accreditation.date), 'Date of the FA Accreditation (timeline)'],
-    [empty(club.shop?.url), 'Club shop link, if the club has one'],
   ],
   'Content still to add (admin area)': [
     [albums.length === 0, 'Gallery: photos where every child has consent recorded'],
