@@ -10,7 +10,8 @@
   "accreditation": {
     "label": "England Football Accredited – 1 Star",
     "stars": 1,
-    "date": null
+    "date": "2026-11-08",
+    "season": "2026-27"
   },
   "ground": {
     "name": "Arden Hall Playing Fields",
@@ -115,6 +116,11 @@
       "date": "September 2026",
       "title": "12 teams in the 2026/27 season",
       "text": "From U7 to U16: nine development teams and three competitive teams (U12, U15 and U16), playing in the CWYFL and the Midland Junior Premier League."
+    },
+    {
+      "date": "November 2026",
+      "title": "Accreditation renewed",
+      "text": "England Football approves the club's accreditation renewal for the 2026-27 season."
     }
   ],
   "heroPhotos": [],

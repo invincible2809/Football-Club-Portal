@@ -59,7 +59,8 @@ collections:
             fields:
               - { label: Label, name: label, widget: string }
               - { label: Stars, name: stars, widget: number }
-              - { label: Date awarded, name: date, widget: string, required: false }
+              - { label: Date approved (YYYY-MM-DD), name: date, widget: string, required: false }
+              - { label: Season (e.g. 2026-27), name: season, widget: string, required: false }
           - label: Ground
             name: ground
             widget: object

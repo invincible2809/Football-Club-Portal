@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { club } from '@/lib/data';
+import { club, formatDate } from '@/lib/data';
 import { PageHeader, Section, Card, MoreLink } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'About the Club', description: `${club.name} was founded in ${club.founded} and plays in the ${club.league.name}.` };
@@ -35,6 +35,12 @@ export default function AboutPage() {
             </span>{' '}
             <strong>{club.accreditation.label}</strong>
           </p>
+          {club.accreditation.date && (
+            <p className="mt-1 text-sm font-semibold text-lion-red">
+              {club.accreditation.season ? `${club.accreditation.season} renewal approved` : 'Approved'} on{' '}
+              {formatDate(club.accreditation.date, { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+          )}
           <p className="mt-2 text-sm">
             England Football Accreditation recognises clubs that meet The FA&apos;s standards for safeguarding, coaching, inclusion and club
             management.
