@@ -23,9 +23,9 @@
     "parking": "Car park on site. Turn in at the entrance on Water Orton Road next to Arden Hall and follow the drive up to the car park. Cars and their contents are left at the owner's risk.",
     "toilets": "Toilets are in the pavilion building, next to the car park.",
     "firstAid": "An AED (defibrillator) and a bleed kit are at the car park, on the side of the pavilion.",
-    "accessibility": null,
+    "accessibility": "The car park has disabled parking bays. The drive from Water Orton Road is surfaced and the path from the car park is step-free. The pitches are about a 5 minute walk from the car park, and the grass can be muddy and sticky in winter. If you have access needs, contact the club before your visit and we will help.",
     "notes": "Spectators please stay behind the respect barrier. Show respect to players, managers, coaches, referees, park keepers, other spectators and members of the public, and please put any rubbish in the bins.",
-    "what3words": null,
+    "what3words": "///fakes.monkey.many",
     "pitches": [
       {
         "name": "Pitch 1A",
@@ -75,10 +75,10 @@
       "phone": "07810 015315"
     }
   },
-  "email": null,
+  "email": "admin@castlebromwichfc.co.uk",
   "social": {
     "facebook": "https://www.facebook.com/share/1DMu8eeUUJ/",
-    "facebookPagePluginUrl": null,
+    "facebookPagePluginUrl": "https://www.facebook.com/61560340123756",
     "instagram": null,
     "tiktok": null,
     "youtube": null
@@ -87,7 +87,7 @@
     "news": true,
     "fixtureReminders": true
   },
-  "fees": null,
+  "fees": "Fees and subs are paid through the Team Fee app. Ask your team manager or a committee member for the amount and how to join your team on the app.",
   "paymentUrl": null,
   "shop": {
     "url": null,

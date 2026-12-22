@@ -140,14 +140,14 @@ The API version defaults to v27.0; override with an `FB_GRAPH_VERSION` secret/va
 
 ## Pending club details (TBD)
 
-These are not yet known. They're `null` in `content/club.json`, hidden on the site, and listed as warnings on every build (`npm run check:content`):
+These are not yet known. They're `null` in `content/club.json`, hidden on the site, and listed as warnings on every build. Run `npm run check:content` any time for the full list, grouped by who can supply each item:
 
-- [ ] Club Welfare Officer – **safeguarding requirement**; the site shows the Secretary until it's set
+- [x] Club Welfare Officer – set
 - [ ] Treasurer
 - [ ] Club email address
 - [ ] Fees & subs, and payment method / link
-- [ ] Form endpoint (enables online forms)
-- [ ] Instagram and TikTok links
+- [x] Form endpoint (online forms on via `/api/submit`; needs the Resend key to send email)
+- [x] Social media – Facebook only (the club has no other accounts)
 - [ ] Facebook page URL (`facebook.com/<page>`) for the news-page feed
 - [ ] Accreditation date and other timeline milestones
 - [ ] Any teams outside U8, with their Full-Time IDs
