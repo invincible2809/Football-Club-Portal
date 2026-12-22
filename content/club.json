@@ -65,7 +65,10 @@
       "name": "Luke Sandford",
       "phone": "07900 561839"
     },
-    "treasurer": null,
+    "treasurer": {
+      "name": "Stephen Beechey",
+      "email": "Stephen.Beechey@sky.com"
+    },
     "welfareOfficer": {
       "name": "Hassan Saleh",
       "phone": "07810 015315"

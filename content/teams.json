@@ -14,7 +14,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Jack Sears"
     },
     {
       "slug": "u8-lions",
@@ -30,7 +30,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Rob Elmer"
     },
     {
       "slug": "u8-colts",
@@ -46,7 +46,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Steven Wintel"
     },
     {
       "slug": "u8-spitfires",
@@ -62,7 +62,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Andy Evans"
     },
     {
       "slug": "u8-cubs",
@@ -78,7 +78,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Stephanie O’Mahoney"
     },
     {
       "slug": "u8-lions-mjpl",
@@ -94,7 +94,7 @@
       "league": "MJPL",
       "matchDay": "Saturday",
       "training": null,
-      "manager": null
+      "manager": "Rob Elmer and Rob Fletcher"
     },
     {
       "slug": "u9-lions",
@@ -110,7 +110,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Daniel Mansell"
     },
     {
       "slug": "u10-lions",
@@ -126,7 +126,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Peter Bottomley"
     },
     {
       "slug": "u10-colts",
@@ -142,7 +142,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Jack Collins and Mark Baker"
     },
     {
       "slug": "u12-lions",
@@ -158,7 +158,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Luke Bathurst"
     },
     {
       "slug": "u15-colts",
@@ -174,7 +174,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Dean Parry"
     },
     {
       "slug": "u16-lions",
@@ -190,7 +190,7 @@
       "league": null,
       "matchDay": "Sunday",
       "training": null,
-      "manager": null
+      "manager": "Hassan Saleh"
     }
   ]
 }

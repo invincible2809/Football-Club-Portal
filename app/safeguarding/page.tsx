@@ -17,6 +17,12 @@ export default function SafeguardingPage() {
               {club.name} follows The FA&apos;s safeguarding policy and procedures. All coaches, managers and volunteers who work with children hold
               an FA-approved DBS check and complete FA safeguarding training.
             </p>
+            <p>
+              <a href="/documents/safeguarding-children-policy.pdf" target="_blank" rel="noopener noreferrer">
+                <strong>Read our Safeguarding Children Policy (PDF)</strong>
+              </a>{' '}
+              – plus codes of conduct and other policies in our <Link href="/club-documents/">documents library</Link>.
+            </p>
             <h2>Worried about a child?</h2>
             <p>
               If you have a concern about the welfare of a child at the club, please speak to our {sg.role} straight away. If a child is in immediate

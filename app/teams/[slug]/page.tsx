@@ -139,7 +139,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                 <dd>{team.training ?? 'Details shared with registered families – ask the club.'}</dd>
               </div>
               <div>
-                <dt className="font-semibold">Manager</dt>
+                <dt className="font-semibold">{team.manager?.includes(' and ') ? 'Managers' : 'Manager'}</dt>
                 <dd>{team.manager ?? 'Contact the club secretary.'}</dd>
               </div>
               <div>
