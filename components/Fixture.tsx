@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { type Fixture, getTeam, resolveVenue, formatDate, statusLabel, opponent, opponentLogo } from '@/lib/data';
+import { type Fixture, getTeam, resolveVenue, formatDate, statusLabel, opponent, opponentLogo, todayUK } from '@/lib/data';
 import TeamBadge from './TeamBadge';
 
 const badge: Record<string, string> = {
@@ -28,6 +28,8 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
   const venue = resolveVenue(f);
   const score = scoreText(f);
   const cancelled = ['cancelled', 'postponed', 'abandoned'].includes(f.status);
+  // Date has passed but Full-Time has no result yet, so it is not "upcoming" any more.
+  const awaiting = f.status === 'upcoming' && f.date < todayUK();
   return (
     <li className="flex flex-col gap-2 border-b border-gray-200 py-3 last:border-0 dark:border-gray-700 sm:flex-row sm:items-center sm:gap-4">
       <div className="w-36 shrink-0 whitespace-nowrap text-sm">
@@ -64,8 +66,14 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
         )}
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {score ? <span className="font-display text-2xl font-bold">{score}</span> : <StatusBadge status={f.status} />}
-        {f.status === 'upcoming' && (
+        {score ? (
+          <span className="font-display text-2xl font-bold">{score}</span>
+        ) : awaiting ? (
+          <span className="rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-semibold uppercase text-gray-800 dark:bg-gray-700 dark:text-gray-100">Result awaited</span>
+        ) : (
+          <StatusBadge status={f.status} />
+        )}
+        {f.status === 'upcoming' && !awaiting && (
           <a href={`/calendars/match/${f.id}.ics`} className="text-sm text-lion-blue underline dark:text-blue-300" aria-label={`Add ${team ? `${team.ageGroup} ${team.nickname}` : ''} v ${opponent(f)} to calendar`}>
             + Calendar
           </a>
