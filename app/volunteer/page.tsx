@@ -11,7 +11,6 @@ const roles = [
   ['Team manager', 'Organise fixtures, communicate with parents and support the coaches.'],
   ['Club Welfare Officer', 'Lead on safeguarding and make sure the club follows FA safeguarding policy. Full FA training provided.'],
   ['Matchday helper', 'Set up pitches and goals, run the refreshments, welcome visiting teams.'],
-  ['Committee member', 'Help run the club – treasurer, fundraising, kit, social media.'],
 ] as const;
 
 export default function VolunteerPage() {
