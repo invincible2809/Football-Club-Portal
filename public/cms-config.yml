@@ -61,6 +61,7 @@ collections:
               - { label: Stars, name: stars, widget: number }
               - { label: Date approved (YYYY-MM-DD), name: date, widget: string, required: false }
               - { label: Season (e.g. 2026-27), name: season, widget: string, required: false }
+              - { label: Certificate PDF, name: certificate, widget: file, required: false }
           - label: Ground
             name: ground
             widget: object
@@ -336,7 +337,7 @@ collections:
             hint: "Upload the club's own policies as PDFs (or link to an official page). Name them clearly, e.g. 'Safeguarding children policy'."
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Category, name: category, widget: select, options: ["Club policies", "Safeguarding", "Codes of conduct", "Forms"] }
+              - { label: Category, name: category, widget: select, options: ["Accreditation", "Club policies", "Safeguarding", "Codes of conduct", "Forms"] }
               - { label: Short description, name: description, widget: text, required: false }
               - { label: PDF file, name: file, widget: file, required: false, media_folder: /public/documents, public_folder: /documents }
               - { label: Or a link, name: url, widget: string, required: false }

@@ -20,7 +20,8 @@ export function scoreText(f: Fixture) {
   if (f.status !== 'played' || !team?.showScores) return null;
   if (f.walkover) return (f.walkover === 'home') === f.isHome ? 'W/O win' : 'W/O loss';
   if (f.homeScore == null) return null;
-  return `${f.homeScore} – ${f.awayScore}`;
+  // Rows read "our team v/@ opponent", so show our score first (Full-Time stores home first).
+  return f.isHome ? `${f.homeScore} – ${f.awayScore}` : `${f.awayScore} – ${f.homeScore}`;
 }
 
 export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: boolean }) {
@@ -28,7 +29,7 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
   const venue = resolveVenue(f);
   const score = scoreText(f);
   const cancelled = ['cancelled', 'postponed', 'abandoned'].includes(f.status);
-  // Date has passed but Full-Time has no result yet, so it is not "upcoming" any more.
+  // Date has passed but Full-Time has not updated the match yet (result, postponement or call-off).
   const awaiting = f.status === 'upcoming' && f.date < todayUK();
   return (
     <li className="flex flex-col gap-2 border-b border-gray-200 py-3 last:border-0 dark:border-gray-700 sm:flex-row sm:items-center sm:gap-4">
@@ -69,7 +70,7 @@ export function FixtureRow({ f, showTeam = true }: { f: Fixture; showTeam?: bool
         {score ? (
           <span className="font-display text-2xl font-bold">{score}</span>
         ) : awaiting ? (
-          <span className="rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-semibold uppercase text-gray-800 dark:bg-gray-700 dark:text-gray-100">Result awaited</span>
+          <span className="rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-semibold uppercase text-gray-800 dark:bg-gray-700 dark:text-gray-100">Awaiting update</span>
         ) : (
           <StatusBadge status={f.status} />
         )}

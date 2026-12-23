@@ -29,10 +29,8 @@ export default function AboutPage() {
       </Section>
       <Section title="Accreditation">
         <Card className="max-w-3xl">
+          <img src="/images/accredited-club-badge.png" alt="Accredited Club, part of England Football" width={1380} height={500} className="mb-3 h-16 w-auto" />
           <p className="text-lg">
-            <span className="text-2xl text-lion-gold" aria-hidden>
-              ★
-            </span>{' '}
             <strong>{club.accreditation.label}</strong>
           </p>
           {club.accreditation.date && (
@@ -45,6 +43,13 @@ export default function AboutPage() {
             England Football Accreditation recognises clubs that meet The FA&apos;s standards for safeguarding, coaching, inclusion and club
             management.
           </p>
+          {club.accreditation.certificate && (
+            <p className="mt-3">
+              <a href={club.accreditation.certificate} className="font-semibold text-lion-blue underline dark:text-blue-300">
+                View our accreditation certificate (PDF)
+              </a>
+            </p>
+          )}
         </Card>
       </Section>
       <Section title="Committee" action={<MoreLink href="/committee/">Who to contact</MoreLink>}>

@@ -19,7 +19,7 @@ export default function Home() {
   const nextTeam = next ? getTeam(next.teamSlug) : null;
   const nextVenue = next ? resolveVenue(next) : null;
   const posts = getPosts().slice(0, 3);
-  const recent = pastFixtures().slice(0, 3);
+  const recent = pastFixtures().filter((f) => f.status === 'played').slice(0, 3);
   const events = upcomingEvents().slice(0, 3);
   const hasPhotos = heroPhotos.length > 0;
   const ageRange = `${ageGroups[0]?.age}–${ageGroups[ageGroups.length - 1]?.age}`;
@@ -51,12 +51,14 @@ export default function Home() {
                 Volunteer with us
               </Link>
             </div>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-black/40 px-4 py-2 text-base">
-              <span className="text-lion-gold" aria-hidden>
-                ★
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={club.accreditation.certificate ?? '/about/'} className="rounded-lg bg-white p-2 shadow-sm" title="View our accreditation certificate">
+                <img src="/images/accredited-club-badge.png" alt={`${club.accreditation.label}, ${club.accreditation.season ?? ''} season`} width={1380} height={500} className="h-12 w-auto" />
+              </a>
+              <span className="rounded-full bg-black/40 px-4 py-2 text-base">
+                {club.accreditation.season ? `${club.accreditation.season} season · ` : ''}Est. {club.foundedYear}
               </span>
-              {club.accreditation.label} · Est. {club.foundedYear}
-            </p>
+            </div>
           </div>
           {!hasPhotos && <Crest size={300} className="mx-auto hidden md:block" />}
         </div>
