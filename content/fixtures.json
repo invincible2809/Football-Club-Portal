@@ -124,7 +124,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/2887.jpg",
       "source": "fulltime",
-      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30651125"
+      "sourceUrl": "/displayFixture.html?id=30651125"
     },
     {
       "id": "ft-30618941",
@@ -755,7 +755,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/89020.jpg",
       "source": "fulltime",
-      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30902998",
+      "sourceUrl": "/displayFixture.html?id=30902998",
       "walkover": "away"
     },
     {
@@ -1566,7 +1566,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/53009.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "source": "fulltime",
-      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31035457"
+      "sourceUrl": "/displayFixture.html?id=31035457"
     },
     {
       "id": "ft-31069782",
@@ -2971,6 +2971,24 @@
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/14138.jpg",
       "source": "fulltime",
       "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31268174"
+    },
+    {
+      "id": "ft-31282613",
+      "teamSlug": "u16-lions",
+      "date": "2027-01-10",
+      "time": "10:00",
+      "type": "LCTS",
+      "home": "Castle Bromwich Lions U16 Lions",
+      "away": "Sutton Coldfield Town Juniors U16 Reds",
+      "isHome": true,
+      "status": "upcoming",
+      "homeScore": null,
+      "awayScore": null,
+      "venueRaw": "CASTLE BROMWICH PLAYING FIELDS Pitch 5",
+      "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
+      "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/61647.jpg",
+      "source": "fulltime",
+      "sourceUrl": "/displayFixture.html?id=31282613"
     }
   ]
 }
