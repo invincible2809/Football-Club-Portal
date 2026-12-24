@@ -191,15 +191,12 @@ collections:
       - name: fixtures_import
         label: Import fixtures (upload Full-Time pages)
         file: content/fulltime-upload.json
-        media_folder: /fulltime-pages
-        public_folder: /fulltime-pages
         fields:
           - label: Saved Full-Time pages
             name: pages
-            widget: file
+            widget: multipages
             required: false
-            hint: "1) Open each team's page on fulltime.thefa.com in your browser. 2) File > Save Page As > 'Web Page, HTML Only'. 3) Choose all the saved .html files here (several at once is fine) and click Publish. A few minutes later the new fixtures and results appear on the site, and these files are removed automatically. Pages that can't be matched to one of our teams are skipped."
-            allow_multiple: true
+            hint: "1) Open each team's page on fulltime.thefa.com in your browser. 2) File > Save Page As > 'Web Page, HTML Only'. 3) Click 'Choose files' and select ALL the saved .html files at once, then click Publish. A few minutes later the new fixtures and results appear on the site. Pages that can't be matched to one of our teams are skipped."
 
       - name: venues
         label: Venues

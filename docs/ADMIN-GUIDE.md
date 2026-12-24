@@ -15,7 +15,7 @@ FA Full-Time blocks automatic copying, so fixtures and results are brought in fr
 
 1. In your browser, open each team's page on **fulltime.thefa.com** (the team links are on the club's Full-Time page).
 2. Choose **File → Save Page As…** and pick **Web Page, HTML Only**. Save all the teams' pages into one folder.
-3. In `/admin/` go to **Club settings → Import fixtures (upload Full-Time pages)**, add all the saved `.html` files (several at once is fine) and click **Publish**.
+3. In `/admin/` go to **Club settings → Import fixtures (upload Full-Time pages)**, click **Choose files**, select all the saved `.html` files at once, check the list shows every page, and click **Publish**.
 4. A few minutes later the fixtures and results are on the site, and the uploaded files are removed automatically. Each page is matched to its team by the team names on it; any page that can't be matched is skipped (see the **Import fixtures from uploaded Full-Time pages** run under the repository's *Actions* tab).
 
 For a one-off change (for example a late venue change), edit the fixture under **Club settings → Fixtures** and tick **Locked**, so the next import doesn't undo it.

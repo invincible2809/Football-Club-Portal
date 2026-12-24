@@ -1,9 +1,9 @@
 name: Import fixtures from uploaded Full-Time pages
-# Runs when saved Full-Time pages are uploaded in /admin/ (Import fixtures). They land in fulltime-pages/.
+# Runs when saved Full-Time pages are uploaded in /admin/ (Import fixtures); the admin widget writes them to content/fulltime-upload.json.
 on:
   push:
     branches: [main]
-    paths: ['fulltime-pages/**']
+    paths: ['content/fulltime-upload.json']
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -19,13 +19,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Import the uploaded pages
+        run: node scripts/import-fulltime.mjs --from-upload
+      - name: Commit the fixtures and clear the upload
         run: |
-          if ! ls fulltime-pages/*.htm* >/dev/null 2>&1; then echo "No uploaded pages."; exit 0; fi
-          node scripts/import-fulltime.mjs --from fulltime-pages
-      - name: Commit the fixtures and clear the uploads
-        run: |
-          git rm -q --ignore-unmatch fulltime-pages/*
-          printf '{\n  "pages": []\n}\n' > content/fulltime-upload.json
+          printf '{\n  "pages": ""\n}\n' > content/fulltime-upload.json
           git add content/fixtures.json content/fulltime-upload.json
           if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
           git config user.name "fixtures-bot"

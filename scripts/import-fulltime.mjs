@@ -3,7 +3,8 @@
 // and merges them into content/fixtures.json. Run daily by .github/workflows/import-fulltime.yml.
 // If Full-Time can't be reached for a team, that team's existing fixtures are left untouched.
 // Full-Time blocks automated requests, so the usual route is:  node scripts/import-fulltime.mjs --from <folder>
-// where <folder> holds team pages saved from a browser (.html). Each file is matched to a team by the team names on the page.
+// where <folder> holds team pages saved from a browser (.html), or  --from-upload [file]  to read the pages uploaded in /admin/
+// (content/fulltime-upload.json). Each page is matched to a team by the team names on it.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseTeamPage, mergeFixtures, detectTeam } from './lib/fulltime.mjs';
@@ -27,20 +28,35 @@ const apply = (team, parsed, label) => {
   console.log(`✔ ${label}: ${parsed.length} fixtures for ${team.name}`);
 };
 
-let attempts = 0;
+const uploadIdx = process.argv.indexOf('--from-upload');
+const uploadFile = uploadIdx > -1 && process.argv[uploadIdx + 1]?.[0] !== '-' ? process.argv[uploadIdx + 1] : 'content/fulltime-upload.json';
+
+// Pages we were handed (a folder of saved files, or the JSON the admin upload widget writes).
+let pages = null;
 if (fromDir) {
   const files = (await readdir(fromDir)).filter((f) => /\.html?$/i.test(f)).sort();
   if (!files.length) throw new Error(`No .html files found in ${fromDir}`);
-  for (const file of files) {
+  pages = await Promise.all(files.map(async (name) => ({ name, html: await readFile(join(fromDir, name), 'utf8') })));
+} else if (uploadIdx > -1) {
+  const { pages: raw } = JSON.parse(await readFile(new URL(uploadFile, root), 'utf8'));
+  pages = raw ? JSON.parse(raw) : [];
+  if (!pages.length) {
+    console.log('No uploaded pages to import.');
+    process.exit(0);
+  }
+}
+
+let attempts = 0;
+if (pages) {
+  for (const { name, html } of pages) {
     attempts++;
     try {
-      const html = await readFile(join(fromDir, file), 'utf8');
       const team = detectTeam(html, teams);
       if (!team) throw new Error('could not tell which team this page is for');
-      apply(team, parseTeamPage(html, team), file);
+      apply(team, parseTeamPage(html, team), name);
     } catch (err) {
       failures++;
-      console.warn(`✖ ${file}: ${err.message} – skipped`);
+      console.warn(`✖ ${name}: ${err.message} – skipped`);
     }
   }
 } else {
