@@ -31,6 +31,7 @@ jobs:
       # Create a build/deploy hook in your host and save its URL as the DEPLOY_HOOK_URL secret:
       #   Cloudflare Pages: project → Settings → Builds → Deploy hooks
       - name: Trigger daily redeploy
+        if: always() # still rebuild when the import fails (Full-Time blocks GitHub's servers with a 403)
         env:
           HOOK: ${{ secrets.DEPLOY_HOOK_URL || secrets.VERCEL_DEPLOY_HOOK }}
         run: |
