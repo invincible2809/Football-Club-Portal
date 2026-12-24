@@ -74,3 +74,8 @@ test('detectTeam matches a saved page to our team by the names in its fixtures',
   assert.equal(detectTeam(html, [teams[0]]), null, 'no match means no guess');
   assert.equal(detectTeam(html, [teams[1], { slug: 'dup', name: teams[1].name }]), null, 'a tie means no guess');
 });
+
+test('keeps source links absolute even when the saved page uses relative links', () => {
+  const relative = html.replaceAll('https://fulltime.thefa.com/displayFixture.html', '/displayFixture.html');
+  assert.ok(parseTeamPage(relative, team).every((f) => f.sourceUrl.startsWith('https://fulltime.thefa.com/displayFixture.html?id=')));
+});

@@ -124,7 +124,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/2887.jpg",
       "source": "fulltime",
-      "sourceUrl": "/displayFixture.html?id=30651125"
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30651125"
     },
     {
       "id": "ft-30618941",
@@ -755,7 +755,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/89020.jpg",
       "source": "fulltime",
-      "sourceUrl": "/displayFixture.html?id=30902998",
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=30902998",
       "walkover": "away"
     },
     {
@@ -1566,7 +1566,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/53009.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "source": "fulltime",
-      "sourceUrl": "/displayFixture.html?id=31035457"
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31035457"
     },
     {
       "id": "ft-31069782",
@@ -2988,7 +2988,7 @@
       "homeLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/55108.jpg",
       "awayLogo": "https://resources.thefa.com/images/ftimages/data/league4385806/61647.jpg",
       "source": "fulltime",
-      "sourceUrl": "/displayFixture.html?id=31282613"
+      "sourceUrl": "https://fulltime.thefa.com/displayFixture.html?id=31282613"
     }
   ]
 }

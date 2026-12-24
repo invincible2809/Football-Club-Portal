@@ -85,7 +85,8 @@ export function parseTeamPage(html, team) {
       homeLogo: logo(0),
       awayLogo: logo(1),
       source: 'fulltime',
-      sourceUrl: link || null,
+      // Pages saved from a browser keep relative links, so always store the full address.
+      sourceUrl: link ? new URL(link, 'https://fulltime.thefa.com/').href : null,
     });
   });
   return out;
