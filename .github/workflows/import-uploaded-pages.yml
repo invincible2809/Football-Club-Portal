@@ -1,0 +1,34 @@
+name: Import fixtures from uploaded Full-Time pages
+# Runs when saved Full-Time pages are uploaded in /admin/ (Import fixtures). They land in fulltime-pages/.
+on:
+  push:
+    branches: [main]
+    paths: ['fulltime-pages/**']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: import-uploaded-pages
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Import the uploaded pages
+        run: |
+          if ! ls fulltime-pages/*.htm* >/dev/null 2>&1; then echo "No uploaded pages."; exit 0; fi
+          node scripts/import-fulltime.mjs --from fulltime-pages
+      - name: Commit the fixtures and clear the uploads
+        run: |
+          git rm -q --ignore-unmatch fulltime-pages/*
+          printf '{\n  "pages": []\n}\n' > content/fulltime-upload.json
+          git add content/fixtures.json content/fulltime-upload.json
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git config user.name "fixtures-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update fixtures from uploaded Full-Time pages"
+          git push

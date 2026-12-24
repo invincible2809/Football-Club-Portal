@@ -145,7 +145,7 @@ collections:
           - label: Teams
             name: teams
             widget: list
-            hint: "Add a team, then paste its Full-Time team ID. Fixtures import automatically the next morning."
+            hint: "Add a team with its name exactly as on Full-Time. Its fixtures appear after the next 'Import fixtures' upload."
             fields:
               - { label: URL slug (e.g. u9-tigers), name: slug, widget: string }
               - { label: Full name (as on Full-Time), name: name, widget: string }
@@ -170,7 +170,7 @@ collections:
             name: fixtures
             widget: list
             summary: "{{fields.date}} {{fields.home}} v {{fields.away}}"
-            hint: "Fixtures import from Full-Time every day. Tick 'Locked' on any fixture you change by hand so the import doesn't overwrite it."
+            hint: "Full-Time blocks automatic imports, so update fixtures with 'Import fixtures' (upload saved Full-Time pages) or edit them here. Tick 'Locked' on any fixture you change by hand so an import doesn't overwrite it."
             fields:
               - { label: ID, name: id, widget: string }
               - { label: Team slug, name: teamSlug, widget: string }
@@ -187,6 +187,19 @@ collections:
               - { label: Source, name: source, widget: string }
               - { label: Source link, name: sourceUrl, widget: string, required: false }
               - { label: Locked (don't overwrite from Full-Time), name: locked, widget: boolean, required: false, default: false }
+
+      - name: fixtures_import
+        label: Import fixtures (upload Full-Time pages)
+        file: content/fulltime-upload.json
+        media_folder: /fulltime-pages
+        public_folder: /fulltime-pages
+        fields:
+          - label: Saved Full-Time pages
+            name: pages
+            widget: file
+            required: false
+            hint: "1) Open each team's page on fulltime.thefa.com in your browser. 2) File > Save Page As > 'Web Page, HTML Only'. 3) Choose all the saved .html files here (several at once is fine) and click Publish. A few minutes later the new fixtures and results appear on the site, and these files are removed automatically. Pages that can't be matched to one of our teams are skipped."
+            allow_multiple: true
 
       - name: venues
         label: Venues

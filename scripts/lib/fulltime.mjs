@@ -108,3 +108,21 @@ export function mergeFixtures(existing, imported) {
   }
   return list.sort((a, b) => (a.date + (a.time ?? '')).localeCompare(b.date + (b.time ?? '')));
 }
+
+/**
+ * Work out which of our teams a saved Full-Time page belongs to: the team whose name appears most often
+ * as the home or away side. Returns null when no team matches or two teams tie (so we never guess).
+ */
+export function detectTeam(html, teams) {
+  const $ = cheerio.load(html);
+  const names = $('.fixtures-table tbody tr, .results-table tbody tr')
+    .map((_, tr) => [[clean($(tr).find('td.home-team').text()).toLowerCase(), clean($(tr).find('td.road-team').text()).toLowerCase()]])
+    .get()
+    .flat();
+  const scored = teams
+    .map((t) => ({ team: t, n: names.filter((x) => x === t.name.toLowerCase()).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  if (!scored.length || (scored[1] && scored[1].n === scored[0].n)) return null;
+  return scored[0].team;
+}

@@ -9,12 +9,18 @@ You don't need any technical knowledge to update the website. Everything is done
 
 Every change you save goes live on the website within a couple of minutes.
 
-## Fixtures – mostly automatic
+## Fixtures – upload saved Full-Time pages
 
-Fixtures and results are copied from **FA Full-Time** every morning. You don't need to type them in.
+FA Full-Time blocks automatic copying, so fixtures and results are brought in from pages you save yourself. About 5 minutes a week:
 
-- If something is wrong on our site, check Full-Time first: fixing it there fixes it here the next morning.
-- If you must change a fixture by hand (for example a late venue change), edit it under **Club settings → Fixtures** and tick **Locked**, so the daily update doesn't undo your change.
+1. In your browser, open each team's page on **fulltime.thefa.com** (the team links are on the club's Full-Time page).
+2. Choose **File → Save Page As…** and pick **Web Page, HTML Only**. Save all the teams' pages into one folder.
+3. In `/admin/` go to **Club settings → Import fixtures (upload Full-Time pages)**, add all the saved `.html` files (several at once is fine) and click **Publish**.
+4. A few minutes later the fixtures and results are on the site, and the uploaded files are removed automatically. Each page is matched to its team by the team names on it; any page that can't be matched is skipped (see the **Import fixtures from uploaded Full-Time pages** run under the repository's *Actions* tab).
+
+For a one-off change (for example a late venue change), edit the fixture under **Club settings → Fixtures** and tick **Locked**, so the next import doesn't undo it.
+
+Developers: the same import runs locally with `npm run import:fulltime -- --from <folder>`.
 
 ## Writing a news article
 
@@ -87,7 +93,7 @@ Most urgent: **Club Welfare Officer**. Until it's filled in, the Safeguarding pa
 
 1. Find the team on FA Full-Time and open its page. The address contains `teamID=` (and `divisionseason=`). Copy those numbers.
 2. In **Club settings → Teams**, add the team with its name exactly as on Full-Time, nickname, age group and the IDs.
-3. Its fixtures appear the next morning.
+3. Its fixtures appear after the next fixtures upload (see *Fixtures* above).
 
 ## Who can do what
 

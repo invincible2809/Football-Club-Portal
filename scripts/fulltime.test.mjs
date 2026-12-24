@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseTeamPage, parseScore, parseDate, cleanVenue, mergeFixtures } from './lib/fulltime.mjs';
+import { parseTeamPage, parseScore, parseDate, cleanVenue, mergeFixtures, detectTeam } from './lib/fulltime.mjs';
 
 const html = readFileSync(new URL('./__fixtures__/team-page.html', import.meta.url), 'utf8');
 const team = { slug: 'u8-spitfires', name: 'Castle Bromwich Lions U8 Spitfires' };
@@ -63,4 +63,14 @@ test('merge replaces seed records, keeps old games and respects locks', () => {
   assert.ok(merged.some((f) => f.id === 'seed-u8-spitfires-2026-09-06'));
   assert.equal(merged.find((f) => f.id === 'ft-31164620').status, 'cancelled');
   assert.deepEqual(merged.map((f) => f.date), [...merged.map((f) => f.date)].sort());
+});
+
+test('detectTeam matches a saved page to our team by the names in its fixtures', () => {
+  const teams = [
+    { slug: 'u8-cubs', name: 'Castle Bromwich Lions U8 Cubs' },
+    { slug: 'u8-spitfires', name: 'Castle Bromwich Lions U8 Spitfires' },
+  ];
+  assert.equal(detectTeam(html, teams)?.slug, 'u8-spitfires');
+  assert.equal(detectTeam(html, [teams[0]]), null, 'no match means no guess');
+  assert.equal(detectTeam(html, [teams[1], { slug: 'dup', name: teams[1].name }]), null, 'a tie means no guess');
 });
