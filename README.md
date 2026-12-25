@@ -27,7 +27,7 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (live
 | Join, Volunteer, Sponsors, Contact | Forms (hidden until a form endpoint is set; contact details shown instead) |
 | Safeguarding, About, Privacy | Welfare contact, codes of conduct, club timeline, committee, ground map, privacy notice |
 | `/calendars/<team>.ics` | Calendar feeds parents can subscribe to on their phones |
-| `/admin/` | Browser-based editor for committee members (Decap CMS) |
+| `/admin/` | Browser-based editor for the website maintainer (Decap CMS). The club sends updates to the maintainer rather than editing the site itself |
 
 ## Getting started (developers)
 
@@ -44,7 +44,7 @@ Needs Node 20 or newer.
 
 ## Where the content lives
 
-Everything editable is in `content/`. Committee members edit it through `/admin/`; developers can edit the files directly.
+Everything editable is in `content/`. The website maintainer edits it through `/admin/` or directly in the files; the club sends its updates to the maintainer.
 
 | File | Contents |
 |---|---|
@@ -97,7 +97,7 @@ next deploy – no code change. It's cookie-free and anonymous, so no cookie ban
 
 ### Admin login (`/admin/`)
 
-Committee members log in to the editor with a **GitHub account**, and need write access to the repository (GitHub → *Settings → Collaborators*).
+The website maintainer logs in to the editor with a **GitHub account** that has write access to the repository. The admin portal stays with the maintainer: club officials don't get logins – they send updates to the maintainer.
 
 1. On GitHub: *Settings → Developer settings → OAuth Apps → New OAuth App*.
    - Homepage URL: the live site address
@@ -167,4 +167,4 @@ Sample news articles are marked `sample: true` and say "[Sample article – repl
 - Team managers' phone numbers aren't published; enquiries go through the club.
 - No advertising cookies. Visitor numbers come from **Cloudflare Web Analytics**, which is cookie-free and anonymous. The Facebook feed only loads when a visitor clicks to load it.
 
-See [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md) for the volunteer guide.
+See [`docs/ADMIN-GUIDE.md`](docs/ADMIN-GUIDE.md) for the admin portal guide (for the website maintainer).

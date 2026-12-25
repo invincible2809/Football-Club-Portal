@@ -87,7 +87,7 @@ export default function SponsorsPage() {
               <li key={p.name}>
                 <Card className="flex h-full flex-col border-t-4 border-t-lion-gold">
                   <h3 className="font-display text-2xl uppercase leading-tight text-lion-blueDark dark:text-white">{p.name}</h3>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400">Can include</p>
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400">What you get</p>
                   <ul className="mt-2 flex-1 space-y-2 text-sm">
                     {p.includes.map((b) => (
                       <li key={b} className="flex gap-2">

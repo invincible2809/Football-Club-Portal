@@ -1,5 +1,5 @@
-# Decap CMS – lets committee members edit the website in a browser at /admin/.
-# Committee members log in with their GitHub account (they need write access to the repo).
+# Decap CMS – the website maintainer's editor for the website, in a browser at /admin/.
+# The club sends updates to the maintainer; only the maintainer logs in (GitHub account with write access to the repo).
 # Login is handled by functions/api/auth + functions/api/callback (Cloudflare Pages Functions). See README → "Admin login".
 backend:
   name: github
@@ -240,7 +240,7 @@ collections:
             hint: "Ways a business can support the club. These are options, not priced packages – no prices are shown."
             fields:
               - { label: Name (e.g. Team kit sponsor), name: name, widget: string }
-              - { label: What it can include, name: includes, widget: list, field: { label: Item, name: item, widget: string } }
+              - { label: What you get, name: includes, widget: list, field: { label: Item, name: item, widget: string } }
       - name: events
         label: Events
         file: content/events.json

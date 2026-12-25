@@ -1,10 +1,10 @@
-# Website guide for club volunteers
+# Admin portal guide
 
-You don't need any technical knowledge to update the website. Everything is done in your web browser.
+The admin portal is used by the **website maintainer** to keep the site up to date. The club doesn't log in itself: committee members send their updates (news, photos, fixtures changes, documents, contacts) to the maintainer, who makes the changes here. Everything is done in a web browser.
 
 ## Logging in
 
-1. You need a free **GitHub** account (github.com). Send your GitHub username to whoever looks after the site so they can give you access.
+1. You need a free **GitHub** account (github.com) with write access to the website's repository.
 2. Go to **your-website-address/admin/** and click **Login with GitHub**.
 
 Every change you save goes live on the website within a couple of minutes.
@@ -95,9 +95,9 @@ Most urgent: **Club Welfare Officer**. Until it's filled in, the Safeguarding pa
 2. In **Club settings → Teams**, add the team with its name exactly as on Full-Time, nickname, age group and the IDs.
 3. Its fixtures appear after the next fixtures upload (see *Fixtures* above).
 
-## Who can do what
+## Who has access
 
-Everyone invited to the admin area can edit everything. Only give access to committee members, and remove people when they leave a role (GitHub → repository Settings → Collaborators). If you'd like coaches to have access to their own team only, that needs a different setup – ask whoever looks after the site.
+The admin portal stays with the website maintainer. Anyone with access can edit everything, so don't give club officials or coaches logins – they send updates to the maintainer. If that ever changes, add people under GitHub → repository Settings → Collaborators, and remove them when they leave a role.
 
 ## Help
 
