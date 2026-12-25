@@ -22,7 +22,7 @@ Built with **Next.js + Tailwind CSS**. Hosted free on **Cloudflare Pages** (live
 | News | Articles from `content/news/`, plus an opt-in Facebook feed |
 | Gallery | Photo albums grouped by team (consented photos only) |
 | Events | Presentation day, tournaments, fundraisers, socials (`content/events.json`); next three on the home page; `/calendars/events.ics` feed |
-| Sponsors | Club and team sponsors, sponsorship packages with prices (`content/sponsorship.json`), teams still looking for a sponsor |
+| Sponsors | Club and team sponsors, ways to sponsor – options, not priced packages (`content/sponsorship.json`), teams still looking for a sponsor |
 | Home page photos | `heroPhotos` in `content/club.json` – cross-fading banner photos with a pause button; the badge banner shows until photos are added |
 | Join, Volunteer, Sponsors, Contact | Forms (hidden until a form endpoint is set; contact details shown instead) |
 | Safeguarding, About, Privacy | Welfare contact, codes of conduct, club timeline, committee, ground map, privacy notice |

@@ -85,8 +85,9 @@ export type ClubEvent = {
 export const events = (eventsData.events as ClubEvent[]).slice().sort((a, b) => `${a.date}${a.time ?? ''}`.localeCompare(`${b.date}${b.time ?? ''}`));
 export const eventId = (e: ClubEvent) => `${e.date}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
-export type SponsorshipPackage = { name: string; price: string | null; period?: string | null; benefits: string[] };
-export const sponsorship = sponsorshipData as { intro: string; packages: SponsorshipPackage[] };
+export type SponsorshipOption = { name: string; includes: string[] };
+/** Ways a business can sponsor the club – shown as options, not priced packages. */
+export const sponsorship = sponsorshipData as { intro: string; note?: string | null; options: SponsorshipOption[] };
 export const teamSponsors = (slug: string) => sponsors.filter((s) => !s.sample && s.team === slug);
 
 const venues = venuesData.venues as { match: string; name: string; postcode: string | null; isHome: boolean }[];

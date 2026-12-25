@@ -116,8 +116,8 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
             <Card className="border-dashed border-lion-gold">
               <h2 className="font-display text-xl uppercase">Sponsor the {label}</h2>
               <p className="mt-2 text-sm">Put your business on the {label} shirts and on this page for the season.</p>
-              <Link className="mt-2 inline-block text-sm font-semibold text-lion-blue underline dark:text-blue-300" href="/sponsors/#packages">
-                See sponsorship packages
+              <Link className="mt-2 inline-block text-sm font-semibold text-lion-blue underline dark:text-blue-300" href="/sponsors/#ways-to-sponsor">
+                See ways to sponsor
               </Link>
             </Card>
           )}

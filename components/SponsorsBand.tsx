@@ -71,7 +71,7 @@ export default function SponsorsBand() {
               <span className="font-display text-sm uppercase tracking-widest text-lion-red">Your business here</span>
               <span className="mt-1 block font-display text-xl font-bold uppercase text-lion-blueDark dark:text-white">Sponsor a team</span>
               <span className="mt-1 block text-sm text-gray-700 dark:text-gray-300">Put your name in front of hundreds of local families every week.</span>
-              <span className="mt-2 block text-sm font-semibold text-lion-blue dark:text-blue-300">See the packages →</span>
+              <span className="mt-2 block text-sm font-semibold text-lion-blue dark:text-blue-300">See ways to sponsor →</span>
             </Link>
           </li>
         </ul>

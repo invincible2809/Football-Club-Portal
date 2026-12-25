@@ -228,20 +228,19 @@ collections:
               - { label: Sample (hidden), name: sample, widget: boolean, default: false }
 
       - name: sponsorship
-        label: Sponsorship packages
+        label: Ways to sponsor
         file: content/sponsorship.json
         fields:
           - { label: Introduction, name: intro, widget: text }
-          - label: Packages
-            name: packages
+          - { label: Note (e.g. every sponsorship is arranged individually), name: note, widget: text, required: false }
+          - label: Options
+            name: options
             widget: list
-            summary: "{{fields.name}} – {{fields.price}}"
+            summary: "{{fields.name}}"
+            hint: "Ways a business can support the club. These are options, not priced packages – no prices are shown."
             fields:
-              - { label: Name, name: name, widget: string }
-              - { label: Price (e.g. £250) – leave empty to show 'Ask us', name: price, widget: string, required: false }
-              - { label: Period (e.g. per season), name: period, widget: string, required: false }
-              - { label: What the sponsor gets, name: benefits, widget: list, field: { label: Benefit, name: benefit, widget: string } }
-
+              - { label: Name (e.g. Team kit sponsor), name: name, widget: string }
+              - { label: What it can include, name: includes, widget: list, field: { label: Item, name: item, widget: string } }
       - name: events
         label: Events
         file: content/events.json

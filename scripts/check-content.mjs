@@ -7,7 +7,6 @@ import { readFile } from 'node:fs/promises';
 const read = async (f) => JSON.parse(await readFile(new URL(`../content/${f}`, import.meta.url), 'utf8'));
 const club = await read('club.json');
 const { teams } = await read('teams.json');
-const { packages } = await read('sponsorship.json');
 const { documents } = await read('documents.json');
 const { events } = await read('events.json');
 const { albums } = await read('gallery.json');

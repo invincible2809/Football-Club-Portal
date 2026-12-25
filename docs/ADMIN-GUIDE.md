@@ -73,7 +73,7 @@ Pick the **Team** on an album and it also shows on that team's page (newest albu
 
 **Club settings → Sponsors**: add each sponsor with its logo. Pick a **Team** for a team (kit) sponsor – they then appear on that team's page as "Proudly sponsored by". Leave Team empty for a club sponsor.
 
-**Club settings → Sponsorship packages**: set the price of each package (e.g. "£250") and what the sponsor gets. Leave the price empty to show "Ask us".
+**Club settings → Ways to sponsor**: the sponsorship options shown on the Sponsors page and what each can include. They're options to start a conversation, not priced packages – no prices are shown on the site.
 
 ## Updating club details
 

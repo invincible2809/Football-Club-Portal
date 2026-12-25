@@ -8,7 +8,7 @@ import SponsorLogo from '@/components/SponsorLogo';
 
 export const metadata: Metadata = {
   title: 'Sponsors',
-  description: `Sponsor a team at ${club.name}: kit, training wear, equipment and website packages. Support grassroots football in Castle Bromwich.`,
+  description: `Ways to sponsor ${club.name}: team kit, training wear, matchday equipment or the website. Support grassroots football in Castle Bromwich.`,
 };
 
 function SponsorCard({ s }: { s: Sponsor }) {
@@ -70,26 +70,26 @@ export default function SponsorsPage() {
         </Section>
       )}
 
-      <div id="packages" className="scroll-mt-24">
-        <Section title="Sponsorship packages">
-          <p className="mb-6 max-w-3xl text-gray-700 dark:text-gray-300">{sponsorship.intro}</p>
-          {sponsorship.packages.some((p) => !p.price) && club.contacts.secretary?.phone && (
+      <div id="ways-to-sponsor" className="scroll-mt-24">
+        {/* Old links pointed at #packages. */}
+        <span id="packages" className="block scroll-mt-24" aria-hidden />
+        <Section title="Ways to sponsor">
+          <p className="mb-3 max-w-3xl text-gray-700 dark:text-gray-300">{sponsorship.intro}</p>
+          {sponsorship.note && <p className="mb-6 max-w-3xl text-gray-700 dark:text-gray-300">{sponsorship.note}</p>}
+          {club.contacts.secretary?.phone && (
             <p className="mb-6 max-w-3xl font-semibold">
-              For prices, please contact our Club Secretary, {club.contacts.secretary.name}, on{' '}
+              To talk about sponsoring, please contact our Club Secretary, {club.contacts.secretary.name}, on{' '}
               <a className="text-lion-blue underline dark:text-blue-300" href={`tel:${club.contacts.secretary.phone.replace(/\s/g, '')}`}>{club.contacts.secretary.phone}</a>.
             </p>
           )}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {sponsorship.packages.map((p) => (
+            {sponsorship.options.map((p) => (
               <li key={p.name}>
                 <Card className="flex h-full flex-col border-t-4 border-t-lion-gold">
                   <h3 className="font-display text-2xl uppercase leading-tight text-lion-blueDark dark:text-white">{p.name}</h3>
-                  <p className="mt-2">
-                    <span className="font-display text-3xl font-bold text-lion-red">{p.price ?? 'Ask us'}</span>
-                    {p.price && p.period && <span className="text-sm text-gray-600 dark:text-gray-400"> {p.period}</span>}
-                  </p>
-                  <ul className="mt-3 flex-1 space-y-2 text-sm">
-                    {p.benefits.map((b) => (
+                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400">Can include</p>
+                  <ul className="mt-2 flex-1 space-y-2 text-sm">
+                    {p.includes.map((b) => (
                       <li key={b} className="flex gap-2">
                         <span className="text-lion-red" aria-hidden>
                           ✓
@@ -125,7 +125,7 @@ export default function SponsorsPage() {
             <Field label="Business name" name="business" required />
             <Field label="Email" name="email" type="email" required />
             <Field label="Phone" name="phone" type="tel" />
-            <Select label="Package you're interested in" name="package" options={['Not sure yet', ...sponsorship.packages.map((p) => p.name)]} />
+            <Select label="What interests you?" name="interest" options={['Not sure yet', ...sponsorship.options.map((p) => p.name)]} />
             <Select label="Team (optional)" name="team" options={['Any team / the whole club', ...teams.map((t) => `${t.ageGroup} ${t.nickname}`)]} />
             <Field label="Message" name="message" as="textarea" />
           </Form>
