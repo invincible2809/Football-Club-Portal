@@ -1,32 +1,37 @@
 {
-  "name": "Castle Bromwich Lions FC",
-  "shortName": "CB Lions",
-  "nickname": "The Lions",
+  "timeline": [
+    {
+      "date": "June 2024",
+      "title": "Club founded",
+      "text": "Castle Bromwich Lions FC is formed to give local children a friendly, well-run place to play football."
+    },
+    {
+      "date": null,
+      "title": "FA 1-Star Accreditation",
+      "text": "The club earns England Football Accredited status (1 Star)."
+    },
+    {
+      "date": "September 2026",
+      "title": "12 teams in the 2026/27 season",
+      "text": "From U7 to U16: nine development teams and three competitive teams (U12, U15 and U16), playing in the CWYFL and the Midland Junior Premier League."
+    },
+    {
+      "date": "November 2026",
+      "title": "Accreditation renewed",
+      "text": "England Football approves the club's accreditation renewal for the 2026-27 season."
+    }
+  ],
   "founded": "June 2024",
-  "foundedYear": 2024,
-  "tagline": "Say hello to our best season yet.",
-  "description": "Castle Bromwich Lions Football Club with multiple youth teams playing in the CWYFL.",
-  "siteUrl": "https://castlebromwichlionsfc.co.uk",
-  "accreditation": {
-    "label": "England Football Accredited – 1 Star",
-    "stars": 1,
-    "date": "2026-11-08",
-    "season": "2026-27",
-    "certificate": "/documents/accreditation-certificate-2026-27.pdf"
-  },
+  "shortName": "CB Lions",
   "ground": {
+    "notes": "Spectators please stay behind the respect barrier. Show respect to players, managers, coaches, referees, park keepers, other spectators and members of the public, and please put any rubbish in the bins.",
+    "toilets": "Toilets are in the pavilion building, next to the car park.",
     "name": "Arden Hall Playing Fields",
-    "alsoKnownAs": "Castle Bromwich Playing Fields",
+    "firstAid": "An AED (defibrillator) and a bleed kit are at the car park, on the side of the pavilion.",
     "area": "Water Orton Road, Castle Bromwich, Birmingham",
     "postcode": "B36 9PB",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arden+Hall+Playing+Fields+Water+Orton+Road+Castle+Bromwich+B36+9PB",
-    "mapImage": "/images/ground-map.jpg",
-    "parking": "Car park on site. Turn in at the entrance on Water Orton Road next to Arden Hall and follow the drive up to the car park. Cars and their contents are left at the owner's risk.",
-    "toilets": "Toilets are in the pavilion building, next to the car park.",
-    "firstAid": "An AED (defibrillator) and a bleed kit are at the car park, on the side of the pavilion.",
+    "alsoKnownAs": "Castle Bromwich Playing Fields",
     "accessibility": "The car park has disabled parking bays. The drive from Water Orton Road is surfaced and the path from the car park is step-free. The pitches are about a 5 minute walk from the car park, and the grass can be muddy and sticky in winter. If you have access needs, contact the club before your visit and we will help.",
-    "notes": "Spectators please stay behind the respect barrier. Show respect to players, managers, coaches, referees, park keepers, other spectators and members of the public, and please put any rubbish in the bins.",
-    "what3words": "///fakes.monkey.many",
     "pitches": [
       {
         "name": "Pitch 1A",
@@ -56,7 +61,30 @@
         "name": "Pitch 6",
         "format": "3v3 (three small pitches)"
       }
-    ]
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arden+Hall+Playing+Fields+Water+Orton+Road+Castle+Bromwich+B36+9PB",
+    "parking": "Car park on site. Turn in at the entrance on Water Orton Road next to Arden Hall and follow the drive up to the car park. Cars and their contents are left at the owner's risk.",
+    "what3words": "///fakes.monkey.many",
+    "mapImage": "/images/ground-map.jpg"
+  },
+  "siteUrl": "https://castlebromwichlionsfc.co.uk",
+  "paymentUrl": null,
+  "name": "Castle Bromwich Lions FC",
+  "fees": "Fees and subs are paid through the Team Fee app. Ask your team manager or a committee member for the amount and how to join your team on the app.",
+  "social": {
+    "facebook": "https://www.facebook.com/share/1DMu8eeUUJ/",
+    "facebookPagePluginUrl": "https://www.facebook.com/61560340123756",
+    "instagram": null,
+    "tiktok": null,
+    "youtube": null
+  },
+  "nickname": "The Lions",
+  "tagline": "Say hello to our best season yet.",
+  "league": {
+    "name": "Central Warwickshire Youth Football League",
+    "shortName": "CWYFL",
+    "fulltimeLeagueId": "4385806",
+    "url": "https://fulltime.thefa.com/index.html?league=4385806"
   },
   "contacts": {
     "chairman": {
@@ -76,61 +104,33 @@
       "phone": "07810 015315"
     }
   },
-  "email": "secretary@castlebromwichlionsfc.co.uk",
-  "social": {
-    "facebook": "https://www.facebook.com/share/1DMu8eeUUJ/",
-    "facebookPagePluginUrl": "https://www.facebook.com/61560340123756",
-    "instagram": null,
-    "tiktok": null,
-    "youtube": null
-  },
-  "facebookPosting": {
-    "news": true,
-    "fixtureReminders": true
-  },
-  "fees": "Fees and subs are paid through the Team Fee app. Ask your team manager or a committee member for the amount and how to join your team on the app.",
-  "paymentUrl": null,
-  "shop": {
-    "url": null,
-    "name": null,
-    "note": null
-  },
-  "formEndpoint": "/api/submit",
-  "turnstileSiteKey": null,
-  "league": {
-    "name": "Central Warwickshire Youth Football League",
-    "shortName": "CWYFL",
-    "fulltimeLeagueId": "4385806",
-    "url": "https://fulltime.thefa.com/index.html?league=4385806"
-  },
-  "timeline": [
-    {
-      "date": "June 2024",
-      "title": "Club founded",
-      "text": "Castle Bromwich Lions FC is formed to give local children a friendly, well-run place to play football."
-    },
-    {
-      "date": null,
-      "title": "FA 1-Star Accreditation",
-      "text": "The club earns England Football Accredited status (1 Star)."
-    },
-    {
-      "date": "September 2026",
-      "title": "12 teams in the 2026/27 season",
-      "text": "From U7 to U16: nine development teams and three competitive teams (U12, U15 and U16), playing in the CWYFL and the Midland Junior Premier League."
-    },
-    {
-      "date": "November 2026",
-      "title": "Accreditation renewed",
-      "text": "England Football approves the club's accreditation renewal for the 2026-27 season."
-    }
-  ],
-  "heroPhotos": [],
+  "turnstileSiteKey": "0x4AAAAAAHCcvmTdmJerilzC",
   "otherLeagues": {
     "MJPL": {
       "name": "Midland Junior Premier League",
       "shortName": "MJPL",
       "url": "https://fulltime.thefa.com/index.html?league=1182044"
     }
-  }
+  },
+  "shop": {
+    "url": null,
+    "name": null,
+    "note": null
+  },
+  "formEndpoint": "/api/submit",
+  "accreditation": {
+    "label": "England Football Accredited – 1 Star",
+    "stars": 1,
+    "date": "2026-11-08",
+    "season": "2026-27",
+    "certificate": "/documents/accreditation-certificate-2026-27.pdf"
+  },
+  "heroPhotos": [],
+  "facebookPosting": {
+    "news": true,
+    "fixtureReminders": true
+  },
+  "email": "secretary@castlebromwichlionsfc.co.uk",
+  "description": "Castle Bromwich Lions Football Club with multiple youth teams playing in the CWYFL.",
+  "foundedYear": 2024
 }
