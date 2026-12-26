@@ -65,6 +65,14 @@ test('merge replaces seed records, keeps old games and respects locks', () => {
   assert.deepEqual(merged.map((f) => f.date), [...merged.map((f) => f.date)].sort());
 });
 
+test('merge drops a stale walkover when Full-Time later shows a real score', () => {
+  const old = { id: 'ft-1', teamSlug: 't', date: '2026-11-01', source: 'fulltime', status: 'played', homeScore: null, awayScore: null, walkover: 'home' };
+  const fresh = { id: 'ft-1', teamSlug: 't', date: '2026-11-01', source: 'fulltime', status: 'played', homeScore: 3, awayScore: 1 };
+  const [merged] = mergeFixtures([old], [fresh]);
+  assert.equal(merged.homeScore, 3);
+  assert.equal(merged.walkover, undefined);
+});
+
 test('detectTeam matches a saved page to our team by the names in its fixtures', () => {
   const teams = [
     { slug: 'u8-cubs', name: 'Castle Bromwich Lions U8 Cubs' },

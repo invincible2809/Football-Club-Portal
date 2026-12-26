@@ -97,6 +97,7 @@ export function parseTeamPage(html, team) {
  * - Never deletes: Full-Time only shows recent results, so older games must be kept.
  * - Imported fixtures replace the existing record with the same id, or a seed/manual
  *   record for the same team and date.
+ * - A walkover from an earlier import is cleared unless the new record has one too.
  * - Manual edits flagged `"locked": true` are never overwritten.
  */
 export function mergeFixtures(existing, imported) {
@@ -105,7 +106,7 @@ export function mergeFixtures(existing, imported) {
     let i = list.findIndex((e) => e.id === f.id);
     if (i === -1) i = list.findIndex((e) => e.source !== 'fulltime' && e.teamSlug === f.teamSlug && e.date === f.date);
     if (i === -1) list.push(f);
-    else if (!list[i].locked) list[i] = { ...list[i], ...f, venueRaw: f.venueRaw ?? list[i].venueRaw };
+    else if (!list[i].locked) list[i] = { ...list[i], walkover: undefined, ...f, venueRaw: f.venueRaw ?? list[i].venueRaw };
   }
   return list.sort((a, b) => (a.date + (a.time ?? '')).localeCompare(b.date + (b.time ?? '')));
 }
