@@ -1,23 +1,20 @@
+import { matchTimes } from './ics-time.mjs';
 import { club, type Fixture, type ClubEvent, eventId, resolveVenue, getTeam } from './data';
 
-const pad = (n: number) => String(n).padStart(2, '0');
 const esc = (s: string) => s.replace(/[\;,]/g, (m) => `\\${m}`).replace(/\n/g, '\\n');
 
 function event(f: Fixture) {
   const team = getTeam(f.teamSlug);
   const venue = resolveVenue(f);
-  const [y, m, d] = f.date.split('-').map(Number);
-  const [hh, mm] = (f.time ?? '10:00').split(':').map(Number);
-  const start = `${y}${pad(m)}${pad(d)}T${pad(hh)}${pad(mm)}00`;
-  const endDate = new Date(Date.UTC(y, m - 1, d, hh, mm + 90));
-  const end = `${endDate.getUTCFullYear()}${pad(endDate.getUTCMonth() + 1)}${pad(endDate.getUTCDate())}T${pad(endDate.getUTCHours())}${pad(endDate.getUTCMinutes())}00`;
+  const { start, end } = matchTimes(f.date, f.time);
   const status = f.status === 'cancelled' || f.status === 'postponed' || f.status === 'abandoned' ? 'CANCELLED' : 'CONFIRMED';
   return [
     'BEGIN:VEVENT',
     `UID:${f.id}@castlebromwichlions`,
     stamp(),
-    `DTSTART;TZID=Europe/London:${start}`,
-    `DTEND;TZID=Europe/London:${end}`,
+    // Floating local times: no VTIMEZONE block is needed, so Outlook shows the right hour too.
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
     `SUMMARY:${esc(`${team ? `${team.ageGroup} ${team.nickname}` : ''} ${f.isHome ? 'v' : '@'} ${f.isHome ? f.away : f.home}`.trim())}`,
     venue ? `LOCATION:${esc([venue.name, venue.pitch, venue.postcode].filter(Boolean).join(', '))}` : '',
     `DESCRIPTION:${esc(`${f.home} v ${f.away}${f.sourceUrl ? `\n${f.sourceUrl}` : ''}`)}`,
@@ -34,7 +31,7 @@ function clubEvent(e: ClubEvent) {
   if (e.time) {
     const start = `${day(e.date)}T${e.time.replace(':', '')}00`;
     const endTime = e.endTime ?? `${String(Math.min(23, Number(e.time.slice(0, 2)) + 2)).padStart(2, '0')}${e.time.slice(3, 5)}`;
-    lines.push(`DTSTART;TZID=Europe/London:${start}`, `DTEND;TZID=Europe/London:${day(e.endDate ?? e.date)}T${endTime.replace(':', '')}00`);
+    lines.push(`DTSTART:${start}`, `DTEND:${day(e.endDate ?? e.date)}T${endTime.replace(':', '')}00`);
   } else {
     // All-day: DTEND is the day after the last day.
     const [y, m, d] = (e.endDate ?? e.date).split('-').map(Number);

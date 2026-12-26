@@ -2,7 +2,7 @@
 // Lists what is still missing from the site: club details marked TBD (null), empty sections and launch steps.
 // Run `npm run check:content` for the list, grouped by who can supply each item. It also runs before every build;
 // in GitHub Actions each item shows as a warning on the run.
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const read = async (f) => JSON.parse(await readFile(new URL(`../content/${f}`, import.meta.url), 'utf8'));
 const club = await read('club.json');
@@ -14,7 +14,6 @@ const { honours } = await read('honours.json');
 const shop = await read('shop.json');
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8').catch(() => '');
 const newsDir = new URL('../content/news/', import.meta.url);
-const { readdir } = await import('node:fs/promises');
 const samples = [];
 for (const f of (await readdir(newsDir)).filter((n) => n.endsWith('.md'))) if (/^sample:\s*true/m.test(await readFile(new URL(f, newsDir), 'utf8'))) samples.push(f);
 
