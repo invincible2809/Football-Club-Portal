@@ -1,6 +1,7 @@
 // Emails a website form submission to the club via Resend. Cloudflare Pages Function.
 // Needs RESEND_API_KEY and FORM_TO_EMAIL (secrets); FORM_FROM_EMAIL is optional – see README → "Online forms".
 const MAX_FIELD = 5000;
+const MAX_FIELDS = 30; // our longest form has far fewer; stops a script padding a request with thousands of fields
 
 export async function onRequestPost({ request, env }) {
   if (!env.RESEND_API_KEY || !env.FORM_TO_EMAIL) {
@@ -13,6 +14,8 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ error: 'Bad request.' }, 400);
   }
+
+  if ([...data.keys()].length > MAX_FIELDS) return json({ error: 'Bad request.' }, 400);
 
   // Honeypot: real visitors never see this field. Pretend success so bots don't retry.
   if (data.get('_gotcha')) return json({ ok: true });

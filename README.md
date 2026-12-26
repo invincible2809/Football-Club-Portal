@@ -105,7 +105,7 @@ The website maintainer logs in to the editor with a **GitHub account** that has 
 2. Copy the **Client ID**, generate a **Client secret**.
 3. In Cloudflare, Pages project → *Settings → Variables and Secrets*, add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`
    (type *Secret*, Production), then retry the latest deployment.
-4. Optional: if the repository is public, add `GITHUB_OAUTH_SCOPE` = `public_repo` so the login asks for less access.
+4. The login asks GitHub for `public_repo` only. If the repository is ever made private, set `GITHUB_OAUTH_SCOPE` = `repo`.
 
 ## Facebook posting
 

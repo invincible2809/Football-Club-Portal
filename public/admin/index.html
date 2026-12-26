@@ -9,7 +9,8 @@
   <link href="/cms-config.yml" type="text/yaml" rel="cms-config-url" />
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@3.6.2/dist/decap-cms.js"></script>
+  <!-- Pinned + integrity-checked: this page holds a GitHub token. When bumping the version, recompute the hash (openssl dgst -sha384 -binary file | openssl base64 -A). -->
+  <script src="https://unpkg.com/decap-cms@3.6.2/dist/decap-cms.js" integrity="sha384-1hvX8PC5VhQOlHqBG8JXI41MQZQRzX9rq7OBaXLASzH6ppzXdQrpcUD8DZtKhBuw" crossorigin="anonymous"></script>
   <script src="/admin/multipages-widget.js"></script>
 </body>
 </html>
