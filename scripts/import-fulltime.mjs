@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Imports fixtures and results for every team in content/teams.json from FA Full-Time
-// and merges them into content/fixtures.json. Run daily by .github/workflows/import-fulltime.yml.
-// If Full-Time can't be reached for a team, that team's existing fixtures are left untouched.
-// Full-Time blocks automated requests, so the usual route is:  node scripts/import-fulltime.mjs --from <folder>
+// and merges them into content/fixtures.json. If Full-Time can't be reached for a team, that team's existing fixtures are left untouched.
+// Full-Time blocks automated requests (a bot check answers HTTP 403), so the usual route is:
+//   npm run fulltime:open   (opens every team page; save each with Cmd+S into one folder), then  node scripts/import-fulltime.mjs --from <folder>
 // where <folder> holds team pages saved from a browser (.html), or  --from-upload [file]  to read the pages uploaded in /admin/
 // (content/fulltime-upload.json). Each page is matched to a team by the team names on it.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { parseTeamPage, mergeFixtures, detectTeam } from './lib/fulltime.mjs';
+import { parseTeamPage, mergeFixtures, detectTeam, teamUrl } from './lib/fulltime.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = async (p) => JSON.parse(await readFile(new URL(p, root), 'utf8'));
@@ -61,11 +61,9 @@ if (pages) {
   }
 } else {
   for (const team of teams) {
-    if (!team.fulltimeTeamId) continue;
+    const url = teamUrl(team);
+    if (!url) continue;
     attempts++;
-    const url = team.fulltimeDivisionSeasonId
-      ? `https://fulltime.thefa.com/displayTeam.html?divisionseason=${team.fulltimeDivisionSeasonId}&teamID=${team.fulltimeTeamId}`
-      : `https://fulltime.thefa.com/displayTeam.html?id=${team.fulltimeTeamId}`;
     try {
       const res = await fetch(url, { headers: { 'user-agent': 'club-website-fixture-import/1.0' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

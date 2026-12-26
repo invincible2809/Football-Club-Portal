@@ -59,7 +59,13 @@ Everything editable is in `content/`. The website maintainer edits it through `/
 ## Fixtures from FA Full-Time
 
 `scripts/import-fulltime.mjs` reads each team's Full-Time page and merges the fixtures into `content/fixtures.json`.
-The **Import fixtures from FA Full-Time** GitHub Action runs it every morning and commits any changes, then triggers a fresh deploy.
+Full-Time blocks automated downloads (a Cloudflare bot check answers HTTP 403), so the pages are saved by a person:
+
+1. `npm run fulltime:open` opens every team's Full-Time page in your browser.
+2. Save each one (Cmd+S, *Web Page, HTML Only*) into one folder.
+3. `npm run import:fulltime -- --from <folder>`, then commit `content/fixtures.json`. Or upload the saved pages in `/admin/` → Import fixtures, and the GitHub Action does steps 3 for you.
+
+The **Daily redeploy** GitHub Action only triggers a fresh deploy each morning, so "upcoming" and "played" move over.
 
 - It never deletes fixtures (Full-Time only shows recent results), and keeps existing data if Full-Time can't be reached.
 - Fixtures edited by hand can be marked `"locked": true` so the import won't overwrite them.
@@ -81,7 +87,7 @@ has a hard credit cap that daily rebuilds would use up.)
 2. **Site address:** set in `content/club.json` (`siteUrl`) and `public/cms-config.yml` (`base_url`, `site_url`). Change all three to the
    `*.pages.dev` address once the project exists, and again when the club's own domain is added (*Custom domains* tab).
 3. **Daily redeploy:** *Settings → Builds → Deploy hooks* → create a hook for `main`. In GitHub, *Settings → Secrets and variables → Actions*,
-   save it as `DEPLOY_HOOK_URL`. The daily import then rebuilds even when fixtures didn't change, so "upcoming" and "played" move over.
+   save it as `DEPLOY_HOOK_URL`. The daily redeploy rebuilds even when fixtures didn't change, so "upcoming" and "played" move over.
 4. **Forms:** `functions/api/submit.js` emails each submission via [Resend](https://resend.com). Create a Resend API key, then in *Settings →
    Variables and Secrets* add `RESEND_API_KEY` (as *Secret*). The recipient inbox, `FORM_TO_EMAIL`, is set in `wrangler.toml`; optionally add
    `FORM_FROM_EMAIL` once the club's domain is verified in Resend (until then Resend only delivers to the account owner's email). Retry the deployment, then set

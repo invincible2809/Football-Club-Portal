@@ -40,6 +40,14 @@ export function cleanVenue(text) {
   return t || null;
 }
 
+/** The Full-Time page for one of our teams (null when the team has no Full-Time ID). */
+export const teamUrl = (team) =>
+  !team.fulltimeTeamId
+    ? null
+    : team.fulltimeDivisionSeasonId
+      ? `https://fulltime.thefa.com/displayTeam.html?divisionseason=${team.fulltimeDivisionSeasonId}&teamID=${team.fulltimeTeamId}`
+      : `https://fulltime.thefa.com/displayTeam.html?id=${team.fulltimeTeamId}`;
+
 /**
  * Parse a Full-Time team page.
  * @param {string} html

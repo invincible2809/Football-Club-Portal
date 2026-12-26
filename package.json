@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/*.test.mjs",
     "import:fulltime": "node scripts/import-fulltime.mjs",
+    "fulltime:open": "node scripts/open-fulltime-pages.mjs",
     "prebuild": "node scripts/check-content.mjs",
     "check:content": "node scripts/check-content.mjs"
   },
