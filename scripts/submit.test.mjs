@@ -36,3 +36,11 @@ test('more than 30 fields is rejected', async () => {
   const many = Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`f${i}`, 'v']));
   assert.equal((await onRequestPost({ request: post(many), env: { ...env, TURNSTILE_SECRET: '' } })).status, 400);
 });
+
+test('FORM_TO_EMAIL may list several addresses, separated by commas', async () => {
+  const sent = [];
+  globalThis.fetch = fakeFetch(true, sent);
+  const res = await onRequestPost({ request: post({ message: 'hi' }), env: { ...env, TURNSTILE_SECRET: '', FORM_TO_EMAIL: 'a@x.test, b@x.test ,' } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(sent[0].to, ['a@x.test', 'b@x.test']);
+});

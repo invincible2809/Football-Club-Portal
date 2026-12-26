@@ -47,7 +47,7 @@ export async function onRequestPost({ request, env }) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env.FORM_FROM_EMAIL || 'Castle Lions website <onboarding@resend.dev>',
-      to: [env.FORM_TO_EMAIL],
+      to: env.FORM_TO_EMAIL.split(',').map((a) => a.trim()).filter(Boolean), // one address, or several separated by commas
       subject: `Website form: ${form}`,
       text: lines.join('\n'),
       ...(/^\S+@\S+$/.test(replyTo) && { reply_to: replyTo }),
