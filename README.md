@@ -92,6 +92,9 @@ has a hard credit cap that daily rebuilds would use up.)
    Variables and Secrets* add `RESEND_API_KEY` (as *Secret*). The recipient inbox, `FORM_TO_EMAIL`, is set in `wrangler.toml`; optionally add
    `FORM_FROM_EMAIL` once the club's domain is verified in Resend (until then Resend only delivers to the account owner's email). Retry the deployment, then set
    *Club settings → Form endpoint* to `/api/submit`. Until then forms are hidden and visitors see phone/Facebook contact details instead.
+   **Stop spam (recommended):** in the Cloudflare dashboard go to *Turnstile → Add widget* (free, hostname = the site's domain). Copy the **site key** into
+   *Club settings → Turnstile site key*, and add the **secret key** as a Pages secret named `TURNSTILE_SECRET`. Forms then show a "Verify you are human"
+   box and `/api/submit` rejects requests without a passing token. With neither set, forms work as before (but anyone can flood them).
 5. **GitHub default branch:** set it to `main` (GitHub → *Settings → General*), otherwise the daily import workflow won't run.
 
 Test locally exactly as Cloudflare serves it: `npm run build && npx wrangler pages dev out`.

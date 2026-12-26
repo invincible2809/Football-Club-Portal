@@ -122,6 +122,7 @@ collections:
               - { label: Button text (e.g. Club shop at Kitlocker), name: name, widget: string, required: false }
               - { label: Note for parents (e.g. what kit to buy), name: note, widget: text, required: false }
           - { label: Form endpoint (e.g. Formspree URL), name: formEndpoint, widget: string, required: false }
+          - { label: Turnstile site key (public key for the forms' human check; see README), name: turnstileSiteKey, widget: string, required: false }
           - label: League
             name: league
             widget: object

@@ -96,6 +96,7 @@
     "note": null
   },
   "formEndpoint": "/api/submit",
+  "turnstileSiteKey": null,
   "league": {
     "name": "Central Warwickshire Youth Football League",
     "shortName": "CWYFL",

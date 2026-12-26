@@ -1,5 +1,7 @@
 'use client';
 import { useState, type FormEvent, type ReactNode } from 'react';
+import Script from 'next/script';
+import club from '@/content/club.json';
 
 type Props = { name: string; endpoint: string | null; fallback: ReactNode; children: ReactNode; submitLabel?: string };
 
@@ -8,6 +10,9 @@ type Props = { name: string; endpoint: string | null; fallback: ReactNode; child
  * While no endpoint is configured the form is not shown; visitors see `fallback` contact details instead,
  * so no personal data is collected anywhere it can't be stored safely.
  */
+// Public site key for Cloudflare Turnstile (content/club.json). Empty = no human check on the form.
+const siteKey = (club as { turnstileSiteKey?: string | null }).turnstileSiteKey;
+
 export default function Form({ name, endpoint, fallback, children, submitLabel = 'Send' }: Props) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   if (!endpoint) return <div className="rounded-xl border border-dashed border-gray-400 p-5 dark:border-gray-600">{fallback}</div>;
@@ -20,6 +25,7 @@ export default function Form({ name, endpoint, fallback, children, submitLabel =
     try {
       const res = await fetch(endpoint!, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       setState(res.ok ? 'sent' : 'error');
+      if (!res.ok) (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset(); // a token only works once
     } catch {
       setState('error');
     }
@@ -36,6 +42,12 @@ export default function Form({ name, endpoint, fallback, children, submitLabel =
     <form onSubmit={onSubmit} className="space-y-4">
       {children}
       <input name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
+      {siteKey && (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+          <div className="cf-turnstile" data-sitekey={siteKey} />
+        </>
+      )}
       {state === 'error' && (
         <p role="alert" className="text-lion-red">
           Sorry, something went wrong. Please try again or contact us on Facebook.
